@@ -1,6 +1,6 @@
 <title>EEG Fellows Training</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Open-source interactive training platform for EEG fellows. Theory Track, Module 1: Origin of the EEG signal.">
+<meta name="description" content="Open-source interactive training platform for EEG fellows. Theory Track, Modules 1 to 4.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -98,6 +98,50 @@ main{min-width:0; padding-block:36px 80px; padding-left:max(16px, env(safe-area-
 .tri > .stage + .stage{border-left:1px solid var(--line); border-top:0}
 .fit{font:600 26px/1 var(--f-mono)}
 .note-box{border-top:1px solid var(--line); padding:14px 16px; background:var(--accent-soft); font-size:14px}
+.tbl-wrap{overflow-x:auto; max-width:100%}
+pre.code{margin:0; padding:14px 16px; background:var(--sunk); border:1px solid var(--line); border-radius:8px; font:12.5px/1.55 var(--f-mono); color:var(--ink); white-space:pre; tab-size:4}
+pre.code.out{white-space:pre-wrap; color:var(--muted)}
+.chain{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; padding:16px}
+.chain-step{display:flex; flex-direction:column; gap:3px; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:10px 12px; cursor:pointer; font-size:13.5px; font-weight:600; color:var(--ink); min-width:112px; flex:1}
+.chain-step .n{font:500 11px var(--f-mono); color:var(--muted)}
+.chain-step small{font:500 10.5px var(--f-mono); color:var(--muted); text-transform:uppercase; letter-spacing:.04em}
+.chain-step.hw small{color:var(--pos)}
+.chain-step[aria-pressed="true"]{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+.chain-arrow{align-self:center; color:var(--muted)}
+@media (max-width:700px){ .chain-arrow{display:none} .chain-step{min-width:calc(50% - 4px)} }
+table.cmp{border-collapse:collapse; width:100%; min-width:760px; font-size:13.5px}
+table.cmp th, table.cmp td{text-align:left; vertical-align:top; padding:8px 10px; border-top:1px solid var(--line)}
+table.cmp thead th{font:600 11px/1.3 var(--f-body); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-top:0}
+table.cmp tbody th{font-weight:600; white-space:nowrap}
+table.cmp tr.hl{background:var(--accent-soft)}
+.app-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
+.app-card{display:flex; flex-direction:column; gap:6px; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:11px 12px; cursor:pointer; min-width:0}
+.app-card:hover{border-color:var(--muted)}
+.app-card[aria-pressed="true"]{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+.app-card b{font-size:14px; line-height:1.3}
+.app-card small{color:var(--muted); font-size:12px; line-height:1.35}
+.badge{align-self:flex-start; font:600 10.5px/1 var(--f-mono); letter-spacing:.04em; text-transform:uppercase; padding:4px 6px; border-radius:4px}
+.badge.std{background:color-mix(in srgb, var(--ok) 16%, transparent); color:var(--ok)}
+.badge.fda{background:color-mix(in srgb, var(--warn) 18%, transparent); color:var(--warn)}
+.badge.res{background:color-mix(in srgb, var(--neg) 15%, transparent); color:var(--neg)}
+svg.mm{display:block; width:100%; min-width:720px; height:auto}
+.mm-edge{fill:none; stroke:var(--line); stroke-width:1.6}
+.mm-edge.on{stroke:var(--accent); stroke-width:2.4}
+.mm-link{fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:4 5; opacity:.55}
+.mm-link.on{stroke:var(--accent); opacity:1; stroke-width:1.8}
+.mm-node{cursor:pointer}
+.mm-node rect{fill:var(--surface); stroke:var(--line); stroke-width:1.4}
+.mm-node text{fill:var(--ink); font:500 12.5px var(--f-body); text-anchor:middle}
+.mm-node.l0 rect{fill:var(--accent); stroke:var(--accent)} .mm-node.l0 text{fill:var(--accent-ink); font:600 15px var(--f-display)}
+.mm-node.l1 rect{fill:var(--sunk)} .mm-node.l1 text{font-weight:600; font-size:13px}
+.mm-node.known rect{stroke:var(--ok); stroke-width:2}
+.mm-node.custom rect{stroke-dasharray:4 3}
+.mm-node.sel rect{stroke:var(--accent); stroke-width:3}
+.mm-node:focus-visible{outline:none} .mm-node:focus-visible rect{stroke:var(--accent); stroke-width:3}
+.mm-ol{list-style:none; margin:2px 0 2px 18px; padding:0; border-left:1px solid var(--line)}
+.mm-ol li{padding-left:10px}
+.mm-ob{border:0; background:transparent; padding:4px 6px; border-radius:6px; cursor:pointer; text-align:left; font-size:14px; color:var(--ink)}
+.mm-ob:hover{background:var(--sunk)} .mm-ob.sel{background:var(--accent-soft); font-weight:600}
 .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px 20px; padding:16px}
 .ctl{display:flex; flex-direction:column; gap:6px; min-width:0}
 .ctl label, .ctl .lbl{font-size:12.5px; font-weight:600; display:flex; justify-content:space-between; gap:8px}
@@ -255,12 +299,33 @@ const COURSE = {
         {id:"m2-check",  title:"Misconceptions check", kind:"Quiz"},
         {id:"m2-discussion", title:"Discussion", kind:"Seminar"}
       ]},
-    { id:"m3", n:3, title:"Applications", status:"planned",
-      summary:"EEG in the context of other neuroimaging modalities, rhythm generation, and uses across pain, cognitive and motor neuroscience.",
-      points:["Advantages and disadvantages compared with other modalities","Clinically approved applications","Resting state versus task-based protocols","Sources and functional roles of each rhythm","Evoked versus induced activity","Uses in pain, cognitive and motor neuroscience"]},
-    { id:"m4", n:4, title:"Signal fundamentals", status:"planned",
-      summary:"Filters and sampling choices change the waveform you see, so every setting has to be understood and documented before it is applied.",
-      points:["Sampling, aliasing and the Nyquist frequency","Signals as sums of sinusoids; reading a power spectrum","High-pass, low-pass, band-pass and notch filters","Transition bandwidth, ringing and phase distortion","How aggressive high-pass filtering distorts slow ERP components"]},
+    { id:"m3", n:3, title:"Applications", status:"live",
+      summary:"Where EEG sits among neuroimaging methods, what its rhythms and responses reflect, how resting and task designs differ, and how EEG is used in the clinic and in pain, cognitive and motor research. The module ends with each fellow building a mental map that connects Modules 1 to 3.",
+      sections:[
+        {id:"m3",          title:"Overview", kind:"Start here"},
+        {id:"modalities",  title:"EEG among imaging methods", kind:"Lab 1"},
+        {id:"rhythms",     title:"Brain rhythms", kind:"Lab 2"},
+        {id:"protocols",   title:"Resting state and task designs", kind:"Lab 3"},
+        {id:"evoked",      title:"Evoked and induced activity", kind:"Lab 4"},
+        {id:"applications",title:"Applications explorer", kind:"Lab 5"},
+        {id:"mindmap",     title:"Your mental map", kind:"Synthesis"},
+        {id:"m3-check",    title:"Misconceptions check", kind:"Quiz"},
+        {id:"m3-discussion", title:"Discussion", kind:"Seminar"}
+      ]},
+    { id:"m4", n:4, title:"Signal fundamentals", status:"live",
+      summary:"Filters and sampling choices change the waveform you see, so every setting has to be understood and documented before it is applied. This module builds the intuition fellows need for later modules on artifacts, oscillations and ERPs.",
+      sections:[
+        {id:"m4",        title:"Overview", kind:"Start here"},
+        {id:"primer",    title:"Optional primer", kind:"Primer"},
+        {id:"sampling",  title:"Sampling and aliasing", kind:"Lab 1"},
+        {id:"spectrum",  title:"Reading a power spectrum", kind:"Lab 2"},
+        {id:"filters",   title:"Filters in frequency and time", kind:"Lab 3"},
+        {id:"hpartifact",title:"When filters create effects", kind:"Lab 4"},
+        {id:"chain",     title:"Recording chain and reporting", kind:"Lab 5"},
+        {id:"python",    title:"Python demonstrations", kind:"Code"},
+        {id:"m4-check",  title:"Misconceptions check", kind:"Quiz"},
+        {id:"m4-discussion", title:"Discussion", kind:"Seminar"}
+      ]},
     { id:"p1", n:"P1", title:"Practical: EEG data collection", status:"planned",
       summary:"Hands-on recording with the lab's nets and protocols.", points:["Net application and impedance","Recording protocols and documentation"]},
     { id:"p2", n:"P2", title:"Practical: EEG analysis", status:"planned",
@@ -2026,7 +2091,7 @@ PAGES.m2=(page)=>{
     <section class="panel"><h3>Learning objectives</h3><p style="color:var(--muted);font-size:13.5px;margin-bottom:8px">Tick each one when you can explain it to a colleague without notes.</p><div class="obj" id="objs">${objs.map((o,i)=>`<label><input type="checkbox" data-i="${i}" ${store.data.obj[keyFor('m2',i)]?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></section>
     <section class="panel"><h3>Explainer outline</h3><div class="outline">${outline.map(([id,t,d],i)=>`<a href="#${id}" data-go="${id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${t}</b><span class="d">${d}</span></span><span class="tag">${esc(SEC(id).kind)}</span></a>`).join('')}</div></section>
     <section class="panel"><h3>Prep reading</h3>
-      <div class="reading"><span class="eyebrow">Core</span><i>Analyzing Neural Time Series Data</i><span>Cohen (2014), MIT Press. The short chapters on the physics of EEG and on referencing. Read for concepts and skip the code.</span></div>
+      <div class="reading"><span class="eyebrow">Core</span><i>Analyzing Neural Time Series Data</i><span>Cohen (2014), MIT Press. Sections 2.9 and 2.10 (spatial resolution; topographical versus brain localization), 7.7 and 7.8 (spatial filtering; referencing), 22.1 and 22.3 (surface Laplacian), and 24.1, 24.2 and 24.6 (forward solution, inverse problem, limits of spatial precision). Optional: 2.3, 6.5 and 25.10. Read for concepts and skip the code.</span></div>
       <div class="reading"><span class="eyebrow">Optional deeper</span><i>Which reference should we use for EEG and ERP practice?</i><span>Yao et al. (2019), Brain Topography. <a href="https://doi.org/10.1007/s10548-019-00707-x" target="_blank" rel="noopener">doi.org/10.1007/s10548-019-00707-x</a></span></div>
       <div class="reading"><span class="eyebrow">Optional deeper</span><i>On the benefits of using surface Laplacian (current source density) methodology in electrophysiology</i><span>Kayser and Tenke (2015), International Journal of Psychophysiology. <a href="https://doi.org/10.1016/j.ijpsycho.2015.06.001" target="_blank" rel="noopener">doi.org/10.1016/j.ijpsycho.2015.06.001</a></span></div>
       <div class="reading"><span class="eyebrow">Optional deeper</span><i>EEG source imaging: a practical review of the analysis steps</i><span>Michel and Brunet (2019), Frontiers in Neurology. <a href="https://doi.org/10.3389/fneur.2019.00325" target="_blank" rel="noopener">doi.org/10.3389/fneur.2019.00325</a></span></div>
@@ -2100,6 +2165,1142 @@ PAGES['m2-discussion']=discussionPage('m2', [
   ["When would a surface Laplacian be a better choice than a reference, and what does it throw away?","reference","Lab 4"],
   ["A reviewer says an effect is \"just a reference artifact.\" What would you check first?","reading","Synthesis"]]);
 
+/* =========================================================================
+   MODULE 3 SHARED: FFT, RANDOM NUMBERS, SPECTRAL SYNTHESIS
+   ========================================================================= */
+function fftInPlace(re,im,inv){ const n=re.length;
+  for(let i=1,j=0;i<n;i++){ let bit=n>>1; for(;j&bit;bit>>=1) j^=bit; j^=bit; if(i<j){ let t=re[i]; re[i]=re[j]; re[j]=t; t=im[i]; im[i]=im[j]; im[j]=t; } }
+  for(let len=2;len<=n;len<<=1){ const ang=2*Math.PI/len*(inv?1:-1), wr=Math.cos(ang), wi=Math.sin(ang), h=len>>1;
+    for(let i=0;i<n;i+=len){ let cr=1,ci=0; for(let k=0;k<h;k++){ const a=i+k,b=a+h; const tr=re[b]*cr-im[b]*ci, ti=re[b]*ci+im[b]*cr; re[b]=re[a]-tr; im[b]=im[a]-ti; re[a]+=tr; im[a]+=ti; const nc=cr*wr-ci*wi; ci=cr*wi+ci*wr; cr=nc; } } }
+  if(inv) for(let i=0;i<n;i++){ re[i]/=n; im[i]/=n; } }
+function gauss(rng){ let u=0,v=0; while(u===0) u=rng(); v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+/* random-phase synthesis of a unit-RMS signal with amplitude spectrum ampFn(f) */
+function synth(N,fs,ampFn,rng){ const re=new Float64Array(N), im=new Float64Array(N);
+  for(let k=1;k<N/2;k++){ const a=ampFn(k*fs/N), ph=rng()*2*Math.PI; re[k]=a*Math.cos(ph); im[k]=a*Math.sin(ph); re[N-k]=re[k]; im[N-k]=-im[k]; }
+  fftInPlace(re,im,true); let s=0; for(let i=0;i<N;i++) s+=re[i]*re[i]; const r=Math.sqrt(s/N)||1; const out=new Float32Array(N); for(let i=0;i<N;i++) out[i]=re[i]/r; return out; }
+const gpk=(f,f0,bw)=>Math.exp(-0.5*((f-f0)/bw)**2);
+const apAmp=chi=>f=>f<0.4?0:Math.pow(f,-chi/2);
+
+/* =========================================================================
+   M3 LAB 1: EEG AMONG IMAGING METHODS
+   Typical working ranges, order of magnitude only.
+   ========================================================================= */
+const MODALITIES=[
+  {k:'eeg', name:'EEG', t:[0.001,0.01], s:[10,50], ly:36, kind:'elec', invasive:false, portable:true, direct:true, cost:'$',
+   measures:'Voltage at the scalp from summed postsynaptic currents in aligned pyramidal cells', depth:'Favors superficial, well-aligned cortex', time:'Milliseconds', space:'Centimeters',
+   pros:['Millisecond timing of neural activity, measured directly','Low cost, portable, works at the bedside','Tolerates combination with tDCS and TMS (with care)','Clinical standard for epilepsy, sleep and ICU monitoring'],
+   cons:['Coarse spatial resolution and an ill-posed inverse problem','Biased toward superficial, synchronous, open-field sources','Sensitive to muscle, eye and movement artifacts','Every channel depends on the reference']},
+  {k:'meg', name:'MEG', t:[0.001,0.01], s:[5,30], ly:15, kind:'elec', invasive:false, portable:false, direct:true, cost:'$$$$',
+   measures:'Magnetic fields produced by the same intracellular currents', depth:'Mostly superficial; blind to purely radial sources', time:'Milliseconds', space:'Millimeters to centimeters',
+   pros:['Same timing as EEG, less distorted by the skull','Simpler forward model than EEG','Complements EEG: sees tangential (sulcal) sources best'],
+   cons:['Shielded room and cryogenic sensors (wearable OPM systems are emerging)','Very expensive and not portable','Insensitive to radial (gyral crown) sources']},
+  {k:'ecog', name:'ECoG / sEEG', t:[0.001,0.01], s:[1,10], ly:2.2, kind:'inv', invasive:true, portable:false, direct:true, cost:'$$$$',
+   measures:'Voltage from electrodes on or in the brain, usually in epilepsy surgery candidates', depth:'Wherever electrodes are implanted', time:'Milliseconds', space:'Millimeters',
+   pros:['High signal quality, including high gamma','Millimeter precision near the contacts'],
+   cons:['Requires surgery; only in clinical populations','Coverage limited to where electrodes were placed']},
+  {k:'micro', name:'Microelectrodes (spikes, LFP)', t:[0.0001,0.001], s:[0.01,1], lr:true, kind:'inv', invasive:true, portable:false, direct:true, cost:'$$$$',
+   measures:'Action potentials of single neurons and local field potentials', depth:'A tiny volume around each contact', time:'Sub-millisecond', space:'Micrometers',
+   pros:['Single-neuron resolution','Links field potentials to spiking'],
+   cons:['Invasive; mostly animal work or rare human cases','Samples a few cells out of billions']},
+  {k:'fmri', name:'fMRI (BOLD)', t:[1,6], s:[1,3], kind:'hemo', invasive:false, portable:false, direct:false, cost:'$$$',
+   measures:'Blood-oxygen changes that follow neural activity', depth:'Whole brain, including deep structures', time:'Seconds (hemodynamic delay)', space:'Millimeters',
+   pros:['Whole-brain coverage with millimeter resolution','Reaches deep structures EEG cannot'],
+   cons:['Indirect and slow: the hemodynamic response peaks seconds later','Expensive, loud, no metal, little movement allowed']},
+  {k:'pet', name:'PET', t:[60,3600], s:[3,6], kind:'hemo', invasive:true, portable:false, direct:false, cost:'$$$$',
+   measures:'Radiotracer uptake: metabolism, blood flow or receptor binding', depth:'Whole brain', time:'Minutes', space:'Millimeters',
+   pros:['Molecular targets such as receptors and metabolism','Quantitative tracer measures'],
+   cons:['Ionizing radiation and tracer injection','Very slow; expensive']},
+  {k:'fnirs', name:'fNIRS', t:[1,6], s:[10,30], kind:'hemo', invasive:false, portable:true, direct:false, cost:'$$',
+   measures:'Light absorption by oxygenated and deoxygenated hemoglobin', depth:'Outer 1 to 2 cm of cortex', time:'Seconds (hemodynamic delay)', space:'Centimeters',
+   pros:['Portable and tolerant of movement','Easy to combine with EEG and brain stimulation'],
+   cons:['Shallow and indirect','Scalp blood flow contaminates the signal']}
+];
+function labModalities(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Show only</span><div class="chips" id="mo1f">
+      <button class="chip" data-f="invasive" aria-pressed="false" type="button">Non-invasive</button>
+      <button class="chip" data-f="portable" aria-pressed="false" type="button">Portable or bedside</button>
+      <button class="chip" data-f="direct" aria-pressed="false" type="button">Measures electrical activity directly</button></div></div>
+    <div class="stage"><canvas id="mo1c" aria-label="Methods by temporal and spatial resolution; click a method"></canvas></div>
+    <div class="lab-foot" style="border-top:0;padding-top:4px"><span class="legend"><i style="width:10px;height:10px;background:var(--accent);display:inline-block"></i>Non-invasive electrical or magnetic</span><span class="legend"><i style="width:10px;height:10px;background:var(--neg);display:inline-block"></i>Hemodynamic or metabolic</span><span class="legend"><i style="width:10px;height:10px;background:var(--pos);display:inline-block"></i>Invasive</span><span class="legend">Click a box to compare</span></div>
+    <div class="note-box" id="mo1d"></div>
+  </div>`;
+  const st=setupCanvas($('#mo1c',root),w=>Math.max(340,Math.min(480,w*0.62)));
+  const S={sel:'eeg', f:{invasive:false,portable:false,direct:false}}; let boxes=[];
+  const col=k=>k==='elec'?C.accent:k==='inv'?C.pos:C.neg;
+  function pass(m){ return (!S.f.invasive||!m.invasive)&&(!S.f.portable||m.portable)&&(!S.f.direct||m.direct); }
+  function draw(){
+    const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h);
+    const L=60,R=w-14,T=30,B=h-44; const lx=v=>L+(Math.log10(v)+4)/(Math.log10(7200)+4)*(R-L), ly=v=>B-(Math.log10(v)+2)/(Math.log10(100)+2)*(B-T);
+    cTitle(ctx,'Temporal and spatial resolution (typical working ranges, log scales)',12,18);
+    ctx.strokeStyle=C.line; ctx.lineWidth=1;
+    [[1e-4,'0.1 ms'],[1e-3,'1 ms'],[1e-2,'10 ms'],[0.1,'100 ms'],[1,'1 s'],[10,'10 s'],[60,'1 min'],[600,'10 min'],[3600,'1 h']].forEach(([v,l])=>{ const x=lx(v); ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,B); ctx.stroke(); cText(ctx,l,x,B+14,C.muted,'center'); });
+    [[0.01,'10 µm'],[0.1,'0.1 mm'],[1,'1 mm'],[10,'1 cm'],[100,'10 cm']].forEach(([v,l])=>{ const y=ly(v); ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(R,y); ctx.stroke(); cText(ctx,l,L-6,y+4,C.muted,'right'); });
+    cText(ctx,'time resolution →',R,h-6,C.muted,'right');
+    boxes=[];
+    const order=[...MODALITIES].sort((a,b)=>(a.k===S.sel)-(b.k===S.sel));
+    order.forEach(m=>{ const x0=lx(m.t[0]), x1=lx(m.t[1]), y0=ly(m.s[1]), y1=ly(m.s[0]); const on=pass(m), sel=m.k===S.sel; const c=hexRGB(col(m.kind));
+      ctx.fillStyle=rgb(c,on?(sel?0.3:0.14):0.04); ctx.strokeStyle=rgb(c,on?1:0.25); ctx.lineWidth=sel?2.8:1.3;
+      ctx.beginPath(); ctx.roundRect?ctx.roundRect(x0,y0,x1-x0,y1-y0,6):ctx.rect(x0,y0,x1-x0,y1-y0); ctx.fill(); ctx.stroke(); boxes.push({m,x0,x1,y0,y1}); });
+    MODALITIES.forEach(m=>{ const b=boxes.find(x=>x.m===m); const on=pass(m), sel=m.k===S.sel; ctx.font=(sel?'700 ':'600 ')+'12px '+BODYF(); const tw=ctx.measureText(m.name).width;
+      const y=m.ly?ly(m.ly):(b.y0+b.y1)/2; const x=m.lr?b.x1+8+tw/2:(b.x0+b.x1)/2;
+      ctx.fillStyle=rgb(hexRGB(C.surface),on?0.92:0.6); ctx.beginPath(); ctx.roundRect?ctx.roundRect(x-tw/2-6,y-10,tw+12,20,10):ctx.rect(x-tw/2-6,y-10,tw+12,20); ctx.fill();
+      ctx.fillStyle=on?C.ink:rgb(C.inkRGB,0.3); ctx.textAlign='center'; ctx.fillText(m.name,x,y+4); });
+  }
+  function detail(){ const m=MODALITIES.find(x=>x.k===S.sel);
+    $('#mo1d',root).innerHTML=`<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline"><b style="font-family:var(--f-display);font-size:18px">${esc(m.name)}</b><span class="tag">${m.invasive?'invasive':'non-invasive'}</span><span class="tag">${m.portable?'portable':'fixed site'}</span><span class="tag">relative cost ${m.cost}</span></div>
+      <p>${esc(m.measures)}. <span style="color:var(--muted)">Time: ${esc(m.time)}. Space: ${esc(m.space)}. Depth: ${esc(m.depth)}.</span></p>
+      <div class="grid2"><div><span class="eyebrow">Strengths</span><ul class="list" style="margin-top:6px">${m.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><span class="eyebrow">Limitations</span><ul class="list" style="margin-top:6px">${m.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`; }
+  const cv=$('#mo1c',root);
+  cv.addEventListener('click',e=>{ const p=ptr(e,cv); const hit=boxes.filter(b=>p.x>=b.x0-4&&p.x<=b.x1+4&&p.y>=b.y0-4&&p.y<=b.y1+4).sort((a,b)=>(a.x1-a.x0)*(a.y1-a.y0)-(b.x1-b.x0)*(b.y1-b.y0))[0]; if(hit){ S.sel=hit.m.k; draw(); detail(); } });
+  cv.style.cursor='pointer';
+  $('#mo1f',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.f; S.f[k]=!S.f[k]; b.setAttribute('aria-pressed',S.f[k]); draw(); });
+  st.onresize=draw; themeListeners.add(draw); draw(); detail();
+  const tbl=document.createElement('div'); tbl.className='panel'; tbl.innerHTML=`<h3>Side by side</h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th>Method</th><th>What it measures</th><th>Time</th><th>Space</th><th>Depth</th><th>Invasive</th><th>Portable</th><th>Cost</th></tr></thead><tbody>${MODALITIES.map(m=>`<tr${m.k==='eeg'?' class="hl"':''}><th scope="row">${esc(m.name)}</th><td>${esc(m.measures)}</td><td>${esc(m.time)}</td><td>${esc(m.space)}</td><td>${esc(m.depth)}</td><td>${m.invasive?'Yes':'No'}</td><td>${m.portable?'Yes':'No'}</td><td>${m.cost}</td></tr>`).join('')}</tbody></table></div><p style="color:var(--muted);font-size:13px;margin-top:10px">Ranges are typical and approximate. Each depends on hardware, analysis and the question.</p>`;
+  root.appendChild(tbl);
+  return ()=>{ st.destroy(); themeListeners.delete(draw); };
+}
+
+/* =========================================================================
+   M3 LAB 2: BRAIN RHYTHMS (synthetic EEG with known generators)
+   ========================================================================= */
+const RFS=128, RN=4096;
+const RGEN=[
+  {k:'alphaP',band:'alpha',f:10, bw:0.8, src:()=>[mkDip(66,-150,2.2,'radial',0,1),mkDip(66,150,2.2,'radial',0,1),mkDip(72,180,2.2,'radial',0,1)]},
+  {k:'mu',    band:'alpha',f:11, bw:0.7, src:()=>[mkDip(40,-90,2.2,'radial',0,1),mkDip(40,90,2.2,'radial',0,1)]},
+  {k:'theta', band:'theta',f:6,  bw:0.8, src:()=>[mkDip(24,0,3.2,'radial',0,1)]},
+  {k:'thetaD',band:'theta',f:5.5,bw:1.3, src:()=>[mkDip(14,-70,3,'radial',0,1),mkDip(14,70,3,'radial',0,1)]},
+  {k:'beta',  band:'beta', f:20, bw:3,   src:()=>[mkDip(38,-90,2.2,'radial',0,1),mkDip(38,90,2.2,'radial',0,1),mkDip(40,0,2.5,'radial',0,0.6)]},
+  {k:'delta', band:'delta',f:1.4,bw:0.7, src:()=>[mkDip(30,0,3.5,'radial',0,1),mkDip(40,-45,3.5,'radial',0,0.8),mkDip(40,45,3.5,'radial',0,0.8)]},
+  {k:'gamma', band:'gamma',f:40, bw:6,   src:()=>[mkDip(70,180,2,'radial',0,1)]},
+  {k:'sigma', band:'sigma',f:13, bw:0.6, src:()=>[mkDip(22,0,3,'radial',0,1),mkDip(28,180,3,'radial',0,0.7)], events:true}
+];
+const R_PRESETS={
+  ec:{label:'Eyes closed, relaxed', A:{alphaP:22,mu:6,theta:3,beta:3,delta:3,gamma:0.8}, ap:6},
+  eo:{label:'Eyes open', A:{alphaP:6,mu:6,theta:3,beta:4,delta:3,gamma:1}, ap:6},
+  move:{label:'Moving the right hand', A:{alphaP:7,mu:1.6,theta:3,beta:1.3,delta:3,gamma:1}, ap:6},
+  wm:{label:'Mental arithmetic', A:{alphaP:9,mu:5,theta:9,beta:4,delta:3,gamma:1}, ap:6},
+  drowsy:{label:'Drowsy', A:{alphaP:4,mu:3,thetaD:10,theta:2,beta:2,delta:6,gamma:0.6}, ap:7},
+  n2:{label:'Sleep stage N2', A:{alphaP:1,mu:1,thetaD:9,delta:12,beta:1.5,gamma:0.4,sigma:14}, ap:8, kc:70},
+  n3:{label:'Sleep stage N3', A:{alphaP:1,mu:1,thetaD:6,delta:40,beta:1,gamma:0.3}, ap:9}
+};
+const BANDS=[
+  {k:'delta',name:'Delta',range:'0.5–4 Hz',lo:0.5,hi:4, where:'Frontal and widespread, largest in deep sleep', gen:'Cortical slow oscillation (up and down states) and thalamocortical circuits', role:'Deep (N3) sleep. When awake, focal or diffuse delta is abnormal: lesions, encephalopathy.', care:'Eye movements and sweat artifacts also live here.'},
+  {k:'theta',name:'Theta',range:'4–8 Hz',lo:4,hi:8, where:'Frontal midline (Fz, FCz) during tasks; diffuse when drowsy', gen:'Medial frontal cortex, including anterior cingulate, for frontal midline theta', role:'Cognitive control, working memory, error monitoring; drowsiness and light sleep.', care:'Hippocampal theta is largely invisible at the scalp.'},
+  {k:'alpha',name:'Alpha and mu',range:'8–13 Hz',lo:8,hi:13, where:'Posterior alpha over occipital and parietal sites; mu over C3 and C4', gen:'Thalamocortical and cortical networks (posterior alpha); sensorimotor cortex (mu)', role:'Posterior alpha is largest with eyes closed and drops when the eyes open. It is linked to inhibition of task-irrelevant regions. Mu drops with movement, motor imagery and action observation. Peak alpha frequency is a stable individual trait.', care:'High alpha does not simply mean an idle brain.'},
+  {k:'sigma',name:'Sleep spindles',range:'11–16 Hz',lo:11,hi:16, where:'Central and centroparietal', gen:'Thalamic reticular nucleus pacing thalamocortical loops', role:'Hallmark of N2 sleep with K-complexes; linked to memory consolidation.', care:'Transient bursts, so they show weakly in an average spectrum.'},
+  {k:'beta',name:'Beta',range:'13–30 Hz',lo:13,hi:30, where:'Central (sensorimotor) and frontal', gen:'Sensorimotor and frontal cortex', role:'Drops during movement and rebounds after it (post-movement beta rebound). Increased by benzodiazepines.', care:'Upper beta overlaps with muscle (EMG) activity.'},
+  {k:'gamma',name:'Gamma',range:'30–80 Hz and above',lo:30,hi:60, where:'Local; depends on the task', gen:'Local circuits of pyramidal cells and fast-spiking interneurons', role:'Local cortical processing; tracks stimulus intensity in some tasks, including pain.', care:'At the scalp it is heavily contaminated by muscle activity and small eye movements. Check before interpreting.'}
+];
+const R_CH=['Fz','Cz','C3','Pz','O1'];
+let RHYTHM_CACHE=null;
+function rhythmModel(){ if(RHYTHM_CACHE) return RHYTHM_CACHE;
+  const rng=seeded(2024); const chP=Object.fromEntries(E1010.map(e=>[e.n,e.p]));
+  const gens=RGEN.map(g=>{ const src=g.src(); const vals=E1010.map(e=>sumV(e.p,src)); const mx=Math.max(...vals.map(Math.abs));
+    const lead=Object.fromEntries(E1010.map((e,i)=>[e.n,vals[i]/mx]));
+    const amp=f=>gpk(f,g.f,g.bw); const s=synth(RN,RFS,amp,rng); let n=0; for(let k=1;k<RN/2;k++) n+=amp(k*RFS/RN)**2; const df=RFS/RN;
+    return {...g, srcList:src, mx, lead, s, shape:f=>amp(f)**2/(n*df)}; });
+  const apA=apAmp(1.6); const ap=synth(RN,RFS,apA,rng); let n=0; for(let k=1;k<RN/2;k++) n+=apA(k*RFS/RN)**2; const df=RFS/RN;
+  const spT=[], kcT=[]; for(let t=2;t<RN/RFS-1;t+=4+rng()*3) spT.push(t); for(let t=4.5;t<RN/RFS-1;t+=6+rng()*4) kcT.push(t);
+  const kcSrc=[mkDip(25,0,3.5,'radial',0,1)]; const kcV=E1010.map(e=>sumV(e.p,kcSrc)); const kcM=Math.max(...kcV.map(Math.abs)); const kcLead=Object.fromEntries(E1010.map((e,i)=>[e.n,kcV[i]/kcM]));
+  return RHYTHM_CACHE={gens, ap, apShape:f=>apA(f)**2/(n*df), spT, kcT, kcLead, chP}; }
+function rhythmSignal(M,preset,ch){ const P=R_PRESETS[preset], x=new Float32Array(RN);
+  for(const g of M.gens){ const A=P.A[g.k]||0; if(!A) continue; const w=A*g.lead[ch];
+    if(g.events){ for(const t0 of M.spT){ for(let i=Math.max(0,Math.round((t0-1)*RFS));i<Math.min(RN,Math.round((t0+1)*RFS));i++){ const t=i/RFS; x[i]+=w*1.6*Math.sin(2*Math.PI*g.f*t)*Math.exp(-0.5*((t-t0)/0.22)**2); } } }
+    else for(let i=0;i<RN;i++) x[i]+=w*g.s[i]; }
+  for(let i=0;i<RN;i++) x[i]+=P.ap*M.ap[i];
+  if(P.kc){ for(const t0 of M.kcT){ const w=P.kc*M.kcLead[ch]; for(let i=Math.max(0,Math.round((t0-0.6)*RFS));i<Math.min(RN,Math.round((t0+1.2)*RFS));i++){ const t=i/RFS; x[i]+=w*(-Math.exp(-0.5*((t-t0)/0.1)**2)+0.55*Math.exp(-0.5*((t-t0-0.38)/0.17)**2)); } } }
+  return x; }
+function rhythmPSD(M,preset,ch,f){ const P=R_PRESETS[preset]; let p=P.ap*P.ap*M.apShape(f);
+  for(const g of M.gens){ const A=P.A[g.k]||0; if(!A) continue; const w=A*g.lead[ch]; p+=(g.events?w*w*0.18:w*w)*g.shape(f); } return p; }
+function labRhythms(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">State</span><div class="chips" id="rh2p">${Object.entries(R_PRESETS).map(([k,p],i)=>`<button class="chip" data-p="${k}" aria-pressed="${i===0}" type="button">${p.label}</button>`).join('')}</div></div>
+    <div class="lab-bar"><span class="eyebrow">Channel</span>${seg('rh2ch',R_CH.map(c=>[c,c]),'O1')}<span class="grow"></span><label class="check"><input type="checkbox" id="rh2pause"> Pause</label></div>
+    <div class="stage scroll"><canvas id="rh2t" aria-label="Simulated EEG trace"></canvas></div>
+    <div class="split">
+      <div class="stage scroll"><canvas id="rh2s" aria-label="Power spectrum at the selected channel"></canvas></div>
+      <div class="stage"><canvas id="rh2m" aria-label="Where power in the selected band is strongest"></canvas></div>
+    </div>
+    <div class="lab-bar" style="border-top:1px solid var(--line);border-bottom:0"><span class="eyebrow">Band</span><div class="chips" id="rh2b">${BANDS.map(b=>`<button class="chip" data-b="${b.k}" aria-pressed="${b.k==='alpha'}" type="button">${b.name}</button>`).join('')}</div></div>
+    <div class="note-box" id="rh2i"></div>
+  </div>`;
+  const M=rhythmModel();
+  const S={preset:'ec', ch:'O1', band:'alpha', pause:reduceMotion, t:0};
+  $('#rh2pause',root).checked=S.pause;
+  const tr=setupCanvas($('#rh2t',root),()=>170), sp=setupCanvas($('#rh2s',root),w=>Math.max(250,Math.min(300,w*0.6))), mp=setupCanvas($('#rh2m',root),w=>Math.max(250,Math.min(320,w*0.9)));
+  const heat=makeHeat(); let X=null;
+  function regen(){ X=rhythmSignal(M,S.preset,S.ch); drawSpec(); drawMap(); info(); }
+  function drawTrace(){ const ctx=tr.ctx,{w,h}=tr; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h);
+    const L=40,R=w-12, mid=h/2+6, win=6, n=win*RFS; const i0=Math.floor(S.t*RFS)%(RN-n); const sc=(h/2-22)/90;
+    cTitle(ctx,`${S.ch} · ${R_PRESETS[S.preset].label}`,12,17); cText(ctx,'simulated µV · 6 s',R,17,C.muted,'right');
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; for(let s=0;s<=win;s++){ const x=L+s/win*(R-L); ctx.beginPath(); ctx.moveTo(x,26); ctx.lineTo(x,h-8); ctx.stroke(); }
+    ctx.strokeStyle=C.ink; ctx.lineWidth=1.3; ctx.beginPath(); for(let k=0;k<n;k++){ const x=L+k/(n-1)*(R-L), y=mid-clamp(X[i0+k]*sc,-h/2+20,h/2-10); k?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke();
+    ctx.strokeStyle=C.muted; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(18,mid-25*sc); ctx.lineTo(18,mid+25*sc); ctx.stroke(); cText(ctx,'50 µV',22,mid+25*sc+12,C.muted,'left'); }
+  function drawSpec(){ const ctx=sp.ctx,{w,h}=sp; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h);
+    const L=50,R=w-12,T=30,B=h-34; const fmax=45; const xs=f=>L+f/fmax*(R-L);
+    const fs=[]; for(let f=0.5;f<=fmax;f+=0.25) fs.push(f); const P=fs.map(f=>rhythmPSD(M,S.preset,S.ch,f));
+    const lo=-1.5, hi=3; const ys=p=>B-(clamp(Math.log10(p),lo,hi)-lo)/(hi-lo)*(B-T);
+    const b=BANDS.find(x=>x.k===S.band); ctx.fillStyle=rgb(C.accentRGB,0.12); ctx.fillRect(xs(b.lo),T,xs(Math.min(fmax,b.hi))-xs(b.lo),B-T);
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; for(let e=-1;e<=3;e++){ const y=ys(10**e); ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(R,y); ctx.stroke(); cText(ctx,e<0?'0.1':String(10**e),L-6,y+4,C.muted,'right'); }
+    [1,4,8,13,20,30,40].forEach(f=>cText(ctx,f+'',xs(f),B+14,C.muted,'center')); cText(ctx,'Hz',R,h-4,C.muted,'right');
+    cTitle(ctx,`Power spectrum at ${S.ch} (µV²/Hz, log)`,12,18);
+    ctx.fillStyle=rgb(C.accentRGB,0.18); ctx.beginPath(); ctx.moveTo(xs(fs[0]),B); fs.forEach((f,i)=>ctx.lineTo(xs(f),ys(P[i]))); ctx.lineTo(xs(fmax),B); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); fs.forEach((f,i)=>i?ctx.lineTo(xs(f),ys(P[i])):ctx.moveTo(xs(f),ys(P[i]))); ctx.stroke();
+    const apP=fs.map(f=>R_PRESETS[S.preset].ap**2*M.apShape(f)); ctx.strokeStyle=C.muted; ctx.setLineDash([4,4]); ctx.lineWidth=1.2; ctx.beginPath(); fs.forEach((f,i)=>i?ctx.lineTo(xs(f),ys(apP[i])):ctx.moveTo(xs(f),ys(apP[i]))); ctx.stroke(); ctx.setLineDash([]);
+    cText(ctx,'- - 1/f background',R,T+12,C.muted,'right'); }
+  function drawMap(){ const geo=topoGeo(mp); const b=S.band; const P=R_PRESETS[S.preset];
+    const gs=M.gens.filter(g=>g.band===b && (P.A[g.k]||0)>0);
+    const pow=dx=>0; const G=new Grid(56,1).fill((dx,dy)=>{ if(dx*dx+dy*dy>1.13) return 0; const p=flatToSph(dx,dy); let s=0; for(const g of gs){ const v=(P.A[g.k]||0)*sumV(p,g.srcList)/g.mx; s+=v*v*(g.events?0.18:1); } return s; });
+    let mx=0; E1010.forEach(e=>{ const [dx,dy]=sphToFlat(e.p); mx=Math.max(mx,G.sample(dx,dy)); });
+    const ref=Math.max(mx, 1e-9); const all=Math.max(...M.gens.map(g=>(P.A[g.k]||0)**2*(g.events?0.18:1)),1e-9);
+    paintTopo(mp,heat,geo,(dx,dy)=>gs.length?G.sample(dx,dy)/ref:0);
+    const B=BANDS.find(x=>x.k===b); cTitle(mp.ctx,`${B.name} power (${B.range})`,12,18);
+    cText(mp.ctx,gs.length?`relative to its own maximum · ${Math.round(100*Math.sqrt(mx/all))}% of the strongest rhythm`:'not present in this state',12,mp.h-8,C.muted);
+    const p=M.chP[S.ch]; const [x,y]=flatPx(geo,p); mp.ctx.strokeStyle=C.accent; mp.ctx.lineWidth=2.5; mp.ctx.beginPath(); mp.ctx.arc(x,y,7,0,7); mp.ctx.stroke(); cText(mp.ctx,S.ch,x+10,y-8,C.ink,'left',11); }
+  function info(){ const b=BANDS.find(x=>x.k===S.band); $('#rh2i',root).innerHTML=`<div style="display:flex;flex-direction:column;gap:6px"><b style="font-family:var(--f-display);font-size:17px">${b.name} · ${b.range}</b>
+    <div class="grid2"><p><span class="eyebrow">Where</span><br>${esc(b.where)}</p><p><span class="eyebrow">Proposed generators</span><br>${esc(b.gen)}</p></div>
+    <p><span class="eyebrow">Associated with</span><br>${esc(b.role)}</p><p style="color:var(--muted)"><b style="color:var(--ink)">Caution.</b> ${esc(b.care)}</p></div>`; }
+  $('#rh2p',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#rh2p .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); S.preset=b.dataset.p; regen(); });
+  bindSeg(root,'rh2ch',v=>{ S.ch=v; regen(); });
+  $('#rh2b',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#rh2b .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); S.band=b.dataset.b; drawSpec(); drawMap(); info(); });
+  $('#rh2pause',root).onchange=e=>S.pause=e.target.checked;
+  sp.onresize=()=>X&&drawSpec(); mp.onresize=()=>X&&drawMap();
+  const redraw=()=>{ drawSpec(); drawMap(); drawTrace(); }; themeListeners.add(redraw);
+  regen();
+  const stop=rafLoop(dt=>{ if(!S.pause) S.t+=dt/1000; drawTrace(); });
+  return ()=>{ stop(); [tr,sp,mp].forEach(x=>x.destroy()); themeListeners.delete(redraw); };
+}
+
+/* =========================================================================
+   M3 LAB 3: RESTING STATE AND TASK DESIGNS
+   ========================================================================= */
+function labProtocols(root){
+  root.innerHTML=`
+  <div class="grid2" style="align-items:start">
+    <div class="lab">
+      <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Resting state</b><span class="grow"></span>${seg('pr3eye',[['ec','Eyes closed'],['eo','Eyes open']],'ec')}</div>
+      <div class="stage scroll"><canvas id="pr3s" aria-label="Estimated resting spectrum at O1"></canvas></div>
+      <div class="controls" style="grid-template-columns:1fr">
+        <div class="ctl"><label for="pr3len">Recording length <output id="pr3leno"></output></label><input type="range" id="pr3len" min="15" max="300" step="15" value="60"></div>
+        <div><button class="btn" id="pr3again" type="button">Record again</button></div>
+      </div>
+      <div class="lab-foot">
+        <div class="readout"><span class="eyebrow">Peak alpha frequency (7–13 Hz center of gravity)</span><span class="v" id="pr3paf">0</span></div>
+        <div class="readout"><span class="eyebrow">Spread across 20 repeat recordings</span><span class="v" id="pr3sd">0</span></div>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Task (oddball P3)</b><span class="grow"></span><button class="btn" id="pr3new" type="button">Record again</button></div>
+      <div class="stage scroll"><canvas id="pr3e" aria-label="Average ERP at Pz"></canvas></div>
+      <div class="stage scroll"><canvas id="pr3n" aria-label="Noise left in the average versus number of trials"></canvas></div>
+      <div class="controls" style="grid-template-columns:1fr">
+        <div class="ctl"><label for="pr3tr">Target trials averaged <output id="pr3tro"></output></label><input type="range" id="pr3tr" min="1" max="200" value="10"></div>
+      </div>
+      <div class="lab-foot">
+        <div class="readout"><span class="eyebrow">Noise left in the average</span><span class="v" id="pr3noise">0</span></div>
+        <div class="readout"><span class="eyebrow">P3 peak / noise</span><span class="v" id="pr3snr">0</span></div>
+      </div>
+    </div>
+  </div>`;
+  const M=rhythmModel();
+  const S={eye:'ec', len:60, ntr:10, seed:1, seed2:1};
+  const ss=setupCanvas($('#pr3s',root),w=>Math.max(230,Math.min(280,w*0.7)));
+  const se=setupCanvas($('#pr3e',root),w=>Math.max(220,Math.min(260,w*0.62)));
+  const sn=setupCanvas($('#pr3n',root),()=>130);
+  const FR=[]; for(let f=1;f<=30;f+=0.5) FR.push(f);
+  const truePSD=()=>FR.map(f=>rhythmPSD(M,S.eye,'O1',f));
+  const gA=M.gens.find(g=>g.k==='alphaP');
+  function parts(){ const P=R_PRESETS[S.eye]; const a2=((P.A.alphaP||0)*gA.lead.O1)**2; return {a2, rest:FR.map(f=>rhythmPSD(M,S.eye,'O1',f)-a2*gA.shape(f))}; }
+  /* each 2-s window: alpha frequency drifts (SD 0.6 Hz) and amplitude fluctuates; periodogram noise is chi-square */
+  function estimate(rng,K){ const {a2,rest}=parts(); const out=new Float64Array(FR.length);
+    for(let k=0;k<K;k++){ const df=gauss(rng)*0.6, am=Math.exp(gauss(rng)*0.6-0.18); FR.forEach((f,i)=>{ out[i]+=(rest[i]+a2*am*gA.shape(f-df))*(-Math.log(1-rng())); }); }
+    return Array.from(out,v=>v/K); }
+  const paf=P=>{ let a=0,b=0; FR.forEach((f,i)=>{ if(f>=7&&f<=13){ a+=f*P[i]; b+=P[i]; } }); return a/b; };
+  let est, spread, pafT;
+  function rest(){ const K=Math.max(2,S.len-1); const rng=seeded(S.seed*7919+S.len); est=estimate(rng,K); const ps=[]; const r2=seeded(S.seed*31+S.len*17); for(let i=0;i<20;i++) ps.push(paf(estimate(r2,K))); const m=ps.reduce((a,x)=>a+x,0)/20; spread=Math.sqrt(ps.reduce((a,x)=>a+(x-m)**2,0)/19); pafT=paf(truePSD());
+    $('#pr3leno',root).textContent=S.len<60?S.len+' s':(S.len/60).toFixed(S.len%60?2:0).replace(/\.?0+$/,'')+' min';
+    $('#pr3paf',root).textContent=paf(est).toFixed(2)+' Hz (true '+pafT.toFixed(2)+')'; $('#pr3sd',root).textContent='±'+spread.toFixed(2)+' Hz (SD)'; drawRest(); }
+  function drawRest(){ const ctx=ss.ctx,{w,h}=ss; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=44,R=w-12,T=30,B=h-30; const xs=f=>L+(f-1)/29*(R-L); const lo=-1,hi=2.6; const ys=p=>B-(clamp(Math.log10(p),lo,hi)-lo)/(hi-lo)*(B-T);
+    cTitle(ctx,'Estimated spectrum at O1 (2-s windows, averaged)',12,18);
+    ctx.fillStyle=rgb(C.accentRGB,0.1); ctx.fillRect(xs(7),T,xs(13)-xs(7),B-T);
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; for(let e=-1;e<=2;e++){ const y=ys(10**e); ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(R,y); ctx.stroke(); cText(ctx,e<0?'0.1':String(10**e),L-6,y+4,C.muted,'right'); }
+    [1,5,10,15,20,25,30].forEach(f=>cText(ctx,f+'',xs(f),B+14,C.muted,'center')); cText(ctx,'Hz',R,h-3,C.muted,'right');
+    const tp=truePSD(); ctx.strokeStyle=C.muted; ctx.setLineDash([4,4]); ctx.lineWidth=1.3; ctx.beginPath(); FR.forEach((f,i)=>i?ctx.lineTo(xs(f),ys(tp[i])):ctx.moveTo(xs(f),ys(tp[i]))); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); FR.forEach((f,i)=>i?ctx.lineTo(xs(f),ys(est[i])):ctx.moveTo(xs(f),ys(est[i]))); ctx.stroke();
+    const pf=paf(est); ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(xs(pf),T); ctx.lineTo(xs(pf),B); ctx.stroke(); cText(ctx,'PAF',xs(pf)+4,T+10,C.ink,'left',11);
+    cText(ctx,'— this recording   - - true',R,T+10,C.muted,'right'); }
+  /* ERP */
+  const EFS=250, EN=250; const P3=t=>-2.5*Math.exp(-0.5*((t-0.1)/0.025)**2)+8*Math.exp(-0.5*((t-0.36)/0.08)**2)-1.5*Math.exp(-0.5*((t-0.6)/0.12)**2);
+  let trials=[];
+  function makeTrials(){ const rng=seeded(S.seed2*104729); trials=[]; for(let k=0;k<200;k++){ const x=new Float32Array(EN); let a=0; const ph=rng()*6.283, aa=6+6*rng(); for(let i=0;i<EN;i++){ a=0.95*a+gauss(rng)*3.2; x[i]=a+aa*Math.sin(2*Math.PI*10*(i/EFS)+ph); } trials.push(x); } }
+  const tOf=i=>-0.2+i/EFS;
+  function erp(){ const n=S.ntr, avg=new Float32Array(EN); for(let k=0;k<n;k++) for(let i=0;i<EN;i++) avg[i]+=(trials[k][i]+P3(tOf(i)))/n; return avg; }
+  function noiseOf(n){ let s=0; for(let i=0;i<EN;i++){ let a=0; for(let k=0;k<n;k++) a+=trials[k][i]; a/=n; s+=a*a; } return Math.sqrt(s/EN); }
+  let single, curve;
+  function task(){ const avg=erp(); const n=S.ntr; const nz=noiseOf(n); $('#pr3tro',root).textContent=n; $('#pr3noise',root).textContent=nz.toFixed(1)+' µV'; $('#pr3snr',root).textContent=(8/nz).toFixed(1)+(8/nz>=3?' (clear)':' (unreliable)');
+    drawErp(avg); drawNoise(nz); }
+  function drawErp(avg){ const ctx=se.ctx,{w,h}=se; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=44,R=w-12,T=28,B=h-28; const xs=t=>L+(t+0.2)/1.0*(R-L), ym=20; const ys=v=>(T+B)/2-clamp(v,-ym,ym)/ym*(B-T)/2;
+    cTitle(ctx,`Average of ${S.ntr} trial${S.ntr>1?'s':''} at Pz`,12,17); cText(ctx,'positive up',R,17,C.muted,'right');
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; [-20,-10,0,10,20].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v)); ctx.lineTo(R,ys(v)); ctx.stroke(); cText(ctx,(v>0?'+':'')+v,L-6,ys(v)+4,C.muted,'right'); });
+    [0,0.2,0.4,0.6,0.8].forEach(t=>cText(ctx,Math.round(t*1000)+'',xs(t),B+14,C.muted,'center')); cText(ctx,'ms',R,h-3,C.muted,'right');
+    ctx.strokeStyle=rgb(C.inkRGB,0.2); ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<EN;i++){ const v=trials[0][i]+P3(tOf(i)); i?ctx.lineTo(xs(tOf(i)),ys(v)):ctx.moveTo(xs(tOf(i)),ys(v)); } ctx.stroke();
+    ctx.strokeStyle=C.muted; ctx.setLineDash([4,4]); ctx.lineWidth=1.3; ctx.beginPath(); for(let i=0;i<EN;i++){ const v=P3(tOf(i)); i?ctx.lineTo(xs(tOf(i)),ys(v)):ctx.moveTo(xs(tOf(i)),ys(v)); } ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<EN;i++){ i?ctx.lineTo(xs(tOf(i)),ys(avg[i])):ctx.moveTo(xs(tOf(i)),ys(avg[i])); } ctx.stroke();
+    cText(ctx,'— average   - - true P3   grey: one trial',L+4,T+10,C.muted,'left'); }
+  function drawNoise(nz){ const ctx=sn.ctx,{w,h}=sn; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=44,R=w-12,T=24,B=h-24; const n1=curve[0]; const xs=n=>L+Math.log(n)/Math.log(200)*(R-L), ys=v=>B-v/n1*(B-T);
+    cTitle(ctx,'Noise left vs trials (log scale)',12,15);
+    ctx.strokeStyle=C.line; ctx.beginPath(); ctx.moveTo(L,B); ctx.lineTo(R,B); ctx.stroke(); [1,4,16,64,200].forEach(n=>cText(ctx,n+'',xs(n),B+13,C.muted,'center'));
+    ctx.strokeStyle=C.muted; ctx.setLineDash([4,4]); ctx.beginPath(); for(let n=1;n<=200;n++){ const y=ys(n1/Math.sqrt(n)); n>1?ctx.lineTo(xs(n),y):ctx.moveTo(xs(n),y); } ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle=C.accent; ctx.lineWidth=1.8; ctx.beginPath(); curve.forEach((v,i)=>{ const n=i+1; i?ctx.lineTo(xs(n),ys(v)):ctx.moveTo(xs(n),ys(v)); }); ctx.stroke();
+    ctx.fillStyle=C.accent; ctx.beginPath(); ctx.arc(xs(S.ntr),ys(nz),5,0,7); ctx.fill();
+    cText(ctx,'- - 1/√N',R,T+2,C.muted,'right'); }
+  function rebuildTrials(){ makeTrials(); curve=[]; for(let n=1;n<=200;n++) curve.push(noiseOf(n)); task(); }
+  bindSeg(root,'pr3eye',v=>{ S.eye=v; rest(); });
+  $('#pr3len',root).oninput=e=>{ S.len=+e.target.value; rest(); };
+  $('#pr3again',root).onclick=()=>{ S.seed++; rest(); };
+  $('#pr3tr',root).oninput=e=>{ S.ntr=+e.target.value; task(); };
+  $('#pr3new',root).onclick=()=>{ S.seed2++; rebuildTrials(); };
+  ss.onresize=()=>est&&drawRest(); se.onresize=sn.onresize=()=>curve&&task();
+  const redraw=()=>{ drawRest(); task(); }; themeListeners.add(redraw);
+  rest(); rebuildTrials();
+  return ()=>{ [ss,se,sn].forEach(x=>x.destroy()); themeListeners.delete(redraw); };
+}
+
+/* =========================================================================
+   M3 LAB 4: EVOKED AND INDUCED ACTIVITY (Morlet wavelets via FFT)
+   ========================================================================= */
+function labEvoked(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Ingredients</span><div class="chips" id="ev4c">
+      <button class="chip" data-c="ev" aria-pressed="true" type="button">Evoked response (phase-locked)</button>
+      <button class="chip" data-c="ind" aria-pressed="true" type="button">30 Hz burst (random phase)</button>
+      <button class="chip" data-c="erd" aria-pressed="true" type="button">Alpha decrease</button></div>
+      <span class="grow"></span><button class="btn" id="ev4new" type="button">New trials</button></div>
+    <div class="stage scroll"><canvas id="ev4t" aria-label="Single trials and their average"></canvas></div>
+    <div class="tri">
+      <div class="stage"><canvas id="ev4a" aria-label="Total power"></canvas></div>
+      <div class="stage"><canvas id="ev4b" aria-label="Phase-locked power"></canvas></div>
+      <div class="stage"><canvas id="ev4d" aria-label="Non-phase-locked power"></canvas></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="ev4j">Latency jitter of the evoked response <output id="ev4jo"></output></label><input type="range" id="ev4j" min="0" max="80" step="5" value="0"></div>
+      <div class="ctl"><label for="ev4n">Trials <output id="ev4no"></output></label><input type="range" id="ev4n" min="10" max="100" step="5" value="50"></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Evoked peak, ERP vs single trials</span><span class="v" id="ev4pk">0</span></div>
+      <div class="readout"><span class="eyebrow">Phase clustering, 8 Hz at 150 ms</span><span class="v" id="ev4i1">0</span></div>
+      <div class="readout"><span class="eyebrow">Phase clustering, 30 Hz at 320 ms</span><span class="v" id="ev4i2">0</span></div>
+      <div class="legend"><span>−150%</span><span class="bar" style="background:${legendCSS()}"></span><span>+150% change, relative to total baseline power</span></div>
+    </div>
+  </div>`;
+  const FS=200, NS=300, NF=512, T0=-0.5; const tOf=i=>T0+i/FS;
+  const FREQS=[]; for(let f=4;f<=40;f+=2) FREQS.push(f);
+  const WAV=FREQS.map((f,fi)=>{ const cyc=3+5*fi/(FREQS.length-1), sd=cyc/(2*Math.PI*f); const re=new Float64Array(NF), im=new Float64Array(NF); const half=Math.min(NF/2-1,Math.ceil(3*sd*FS)); let nrm=0;
+    for(let k=-half;k<=half;k++){ const t=k/FS, g=Math.exp(-t*t/(2*sd*sd)); const idx=(k+NF)%NF; re[idx]=g*Math.cos(2*Math.PI*f*t); im[idx]=g*Math.sin(2*Math.PI*f*t); nrm+=g; }
+    for(let i=0;i<NF;i++){ re[i]/=nrm; im[i]/=nrm; } fftInPlace(re,im,false); return {re,im}; });
+  function tf(x){ const re=new Float64Array(NF), im=new Float64Array(NF); for(let i=0;i<NS;i++) re[i]=x[i]; fftInPlace(re,im,false);
+    return WAV.map(w=>{ const r=new Float64Array(NF), m=new Float64Array(NF); for(let i=0;i<NF;i++){ r[i]=re[i]*w.re[i]-im[i]*w.im[i]; m[i]=re[i]*w.im[i]+im[i]*w.re[i]; } fftInPlace(r,m,true); return {r:r.slice(0,NS), m:m.slice(0,NS)}; }); }
+  const S={ev:true, ind:true, erd:true, jit:0, n:50, seed:1};
+  const EVK=t=>8*Math.sin(2*Math.PI*7*(t-0.05))*Math.exp(-0.5*((t-0.15)/0.07)**2);
+  let TR, ERP, maps, I1, I2;
+  function build(){ const rng=seeded(S.seed*7907); TR=[]; for(let k=0;k<S.n;k++){ const x=new Float32Array(NS); let a=0; const ph=rng()*6.283, ph2=rng()*6.283, jit=gauss(rng)*S.jit/1000, ia=0.7+0.6*rng();
+      for(let i=0;i<NS;i++){ const t=tOf(i); a=0.9*a+gauss(rng)*1.6; let v=a;
+        const m=S.erd? 1-0.65/(1+Math.exp(-(t-0.3)/0.04))*(1/(1+Math.exp((t-0.85)/0.05))) : 1; v+=5*m*Math.sin(2*Math.PI*10*t+ph);
+        if(S.ev) v+=EVK(t-jit);
+        if(S.ind) v+=4.5*ia*Math.sin(2*Math.PI*30*t+ph2)*Math.exp(-0.5*((t-0.32)/0.07)**2);
+        x[i]=v; } TR.push(x); }
+    ERP=new Float32Array(NS); TR.forEach(x=>{ for(let i=0;i<NS;i++) ERP[i]+=x[i]/S.n; });
+    const tot=FREQS.map(()=>new Float64Array(NS)), npl=FREQS.map(()=>new Float64Array(NS)); const itc1={r:0,m:0}, itc2={r:0,m:0}; const i150=Math.round((0.15-T0)*FS), i320=Math.round((0.32-T0)*FS), f7=FREQS.indexOf(8), f30=FREQS.indexOf(30);
+    TR.forEach(x=>{ const W=tf(x); W.forEach((c,fi)=>{ for(let i=0;i<NS;i++) tot[fi][i]+=(c.r[i]**2+c.m[i]**2)/S.n; });
+      const a=W[f7], b=W[f30]; let mg=Math.hypot(a.r[i150],a.m[i150])||1; itc1.r+=a.r[i150]/mg; itc1.m+=a.m[i150]/mg; mg=Math.hypot(b.r[i320],b.m[i320])||1; itc2.r+=b.r[i320]/mg; itc2.m+=b.m[i320]/mg;
+      const y=new Float32Array(NS); for(let i=0;i<NS;i++) y[i]=x[i]-ERP[i]; tf(y).forEach((c,fi)=>{ for(let i=0;i<NS;i++) npl[fi][i]+=(c.r[i]**2+c.m[i]**2)/S.n; }); });
+    const pl=tf(ERP).map(c=>{ const p=new Float64Array(NS); for(let i=0;i<NS;i++) p[i]=c.r[i]**2+c.m[i]**2; return p; });
+    const b0=Math.round((-0.4-T0)*FS), b1=Math.round((-0.1-T0)*FS);
+    const base=P=>P.map(row=>{ let m=0; for(let i=b0;i<b1;i++) m+=row[i]; return m/(b1-b0); });
+    const bt=base(tot); const rel=P=>{ const bo=base(P); return P.map((row,fi)=>row.map(v=>(v-bo[fi])/bt[fi])); };
+    maps=[rel(tot),rel(pl),rel(npl)]; I1=Math.hypot(itc1.r,itc1.m)/S.n; I2=Math.hypot(itc2.r,itc2.m)/S.n;
+    let pe=0; for(let i=0;i<NS;i++) if(tOf(i)>0.05&&tOf(i)<0.3) pe=Math.max(pe,Math.abs(ERP[i]));
+    $('#ev4pk',root).textContent=S.ev?`${pe.toFixed(1)} µV vs 8.0 µV`:'no evoked response';
+    $('#ev4i1',root).textContent=I1.toFixed(2); $('#ev4i2',root).textContent=I2.toFixed(2)+` (chance ≈ ${(1/Math.sqrt(S.n)).toFixed(2)})`;
+    $('#ev4jo',root).textContent=S.jit? '±'+S.jit+' ms':'none'; $('#ev4no',root).textContent=S.n;
+    draw(); }
+  const tc=setupCanvas($('#ev4t',root),w=>Math.max(300,Math.min(360,w*0.4)));
+  const cvs=['ev4a','ev4b','ev4d'].map(id=>setupCanvas($('#'+id,root),w=>Math.max(200,Math.min(240,w*0.75))));
+  const heats=[makeHeat(),makeHeat(),makeHeat(),makeHeat()];
+  const tmin=-0.4, tmax=0.9;
+  function drawTrials(){ const st=tc,{w,h}=st,ctx=st.ctx; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h);
+    const L=50,R=w-14,T=28,mid=h*0.6,B=h-26; const xs=t=>L+(t-tmin)/(tmax-tmin)*(R-L);
+    cTitle(ctx,`${S.n} single trials (rows) and their average`,12,17);
+    drawHeat(st,heats[3],2,(x,y)=>{ if(x<L||x>R||y<T||y>mid-8) return null; const t=tmin+(x-L)/(R-L)*(tmax-tmin), k=Math.floor((y-T)/(mid-8-T)*S.n); const i=Math.round((t-T0)*FS); return clamp(TR[Math.min(S.n-1,k)][i]/25,-1,1); });
+    cText(ctx,'trials',L-8,(T+mid)/2,C.muted,'right');
+    const ym=12, yv=v=>(mid+6+B)/2-clamp(v,-ym,ym)/ym*(B-mid-6)/2;
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(L,yv(0)); ctx.lineTo(R,yv(0)); ctx.stroke(); cText(ctx,'+12',L-6,yv(12)+4,C.muted,'right'); cText(ctx,'−12',L-6,yv(-12)+4,C.muted,'right'); cText(ctx,'ERP',L-8,yv(0)+4,C.accent,'right',11);
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); let st0=true; for(let i=0;i<NS;i++){ const t=tOf(i); if(t<tmin||t>tmax) continue; const x=xs(t), y=yv(ERP[i]); st0?ctx.moveTo(x,y):ctx.lineTo(x,y); st0=false; } ctx.stroke();
+    ctx.strokeStyle=C.ink; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xs(0),T); ctx.lineTo(xs(0),B); ctx.stroke(); ctx.setLineDash([]);
+    [-0.4,0,0.2,0.4,0.6,0.8].forEach(t=>cText(ctx,Math.round(t*1000)+'',xs(t),h-6,C.muted,'center')); cText(ctx,'stimulus',xs(0)+4,T+10,C.ink,'left'); }
+  function drawTF(k){ const st=cvs[k],{w,h}=st,ctx=st.ctx; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=36,R=w-10,T=36,B=h-26;
+    const titles=['Total power','Phase-locked (power of the ERP)','Non-phase-locked (trials minus ERP)']; cTitle(ctx,titles[k],10,16);
+    const Mp=maps[k];
+    drawHeat(st,heats[k],2,(x,y)=>{ if(x<L||x>R||y<T||y>B) return null; const t=tmin+(x-L)/(R-L)*(tmax-tmin), fpos=(B-y)/(B-T)*(FREQS.length-1); const fi=Math.min(FREQS.length-2,Math.floor(fpos)), ff=fpos-fi; const i=Math.round((t-T0)*FS); return clamp((Mp[fi][i]*(1-ff)+Mp[fi+1][i]*ff)/1.5,-1,1); });
+    const ys=f=>B-(f-4)/36*(B-T), xs=t=>L+(t-tmin)/(tmax-tmin)*(R-L);
+    [4,10,20,30,40].forEach(f=>cText(ctx,f+'',L-4,ys(f)+4,C.muted,'right'));
+    [[0,'0'],[0.4,'400'],[0.8,'800 ms']].forEach(([t,l])=>cText(ctx,l,xs(t),h-8,C.muted,'center'));
+    ctx.strokeStyle=C.ink; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xs(0),T); ctx.lineTo(xs(0),B); ctx.stroke(); ctx.setLineDash([]);
+    cText(ctx,'Hz',L-4,h-8,C.muted,'right'); }
+  function draw(){ drawTrials(); [0,1,2].forEach(drawTF); }
+  $('#ev4c',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.c; S[k]=!S[k]; b.setAttribute('aria-pressed',S[k]); build(); });
+  $('#ev4new',root).onclick=()=>{ S.seed++; build(); };
+  let pend=0; const later=()=>{ clearTimeout(pend); pend=setTimeout(build,60); };
+  $('#ev4j',root).oninput=e=>{ S.jit=+e.target.value; $('#ev4jo',root).textContent=S.jit?'±'+S.jit+' ms':'none'; later(); };
+  $('#ev4n',root).oninput=e=>{ S.n=+e.target.value; $('#ev4no',root).textContent=S.n; later(); };
+  tc.onresize=()=>TR&&drawTrials(); cvs.forEach((c,k)=>c.onresize=()=>maps&&drawTF(k)); themeListeners.add(draw);
+  build();
+  return ()=>{ clearTimeout(pend); tc.destroy(); cvs.forEach(c=>c.destroy()); themeListeners.delete(draw); };
+}
+
+/* =========================================================================
+   M3 LAB 5: APPLICATIONS EXPLORER
+   ========================================================================= */
+const APPS=[
+  {d:'clinical',s:'std',name:'Epilepsy diagnosis and classification',measure:'Interictal epileptiform discharges (spikes, sharp waves) and recorded seizures',para:'Routine and prolonged EEG, video-EEG monitoring',shows:'Supports the diagnosis, classifies seizure types and syndromes (for example 3 Hz spike-and-wave in absence epilepsy), and helps localize seizure onset before surgery.',care:'A normal routine EEG does not rule out epilepsy; benign variants can be over-read.',ill:'spikewave',lab:'rhythms'},
+  {d:'clinical',s:'std',name:'Continuous EEG in intensive care',measure:'Background continuity, reactivity, rhythmic and periodic patterns, electrographic seizures',para:'Hours to days of continuous recording',shows:'Detects nonconvulsive seizures and status epilepticus that have no visible signs, and contributes to coma prognosis.',care:'Interpretation needs trained readers; many ICU artifacts mimic patterns.',ill:'burst',lab:'rhythms'},
+  {d:'clinical',s:'std',name:'Sleep staging (polysomnography)',measure:'Alpha, theta, spindles, K-complexes and slow waves, with eye and muscle channels',para:'Overnight recording',shows:'Stages sleep and diagnoses sleep disorders such as narcolepsy and parasomnias.',care:'Scored in 30-second epochs by rules, so brief events are summarized coarsely.',ill:'sleep',lab:'rhythms'},
+  {d:'clinical',s:'std',name:'Encephalopathy and coma',measure:'Diffuse slowing, loss of reactivity, burst suppression',para:'Routine or continuous EEG',shows:'Grades the severity of diffuse brain dysfunction (metabolic, toxic, hypoxic) and tracks change over time.',care:'Patterns are not specific to one cause.',ill:'slowing',lab:'rhythms'},
+  {d:'clinical',s:'std',name:'Evoked potentials (VEP, BAEP, SSEP)',measure:'Latency and amplitude of averaged sensory responses',para:'Repeated visual, auditory or somatosensory stimuli',shows:'Tests conduction along sensory pathways, for example optic nerve involvement in multiple sclerosis, and is used for intraoperative spinal cord monitoring.',care:'Abnormal latencies show where conduction fails, not why.',ill:'erp',erp:[[0.075,-3,0.012,'N75'],[0.1,6,0.015,'P100'],[0.145,-3,0.02,'N145']],lab:'evoked'},
+  {d:'clinical',s:'fda',name:'Anesthesia depth monitoring',measure:'Processed EEG indices from frontal electrodes',para:'Continuous monitoring during anesthesia',shows:'Helps titrate anesthetic dosing using EEG changes such as slowing and burst suppression.',care:'Indices are proprietary summaries; drugs such as ketamine change the EEG differently.',ill:'burst',lab:'rhythms'},
+  {d:'clinical',s:'fda',name:'NEBA: aid for ADHD assessment (FDA, 2013)',measure:'Theta/beta power ratio',para:'Short resting recording',shows:'Cleared as an aid, together with a clinical evaluation, to help confirm ADHD or decide whether more testing is needed in ages 6 to 17.',care:'Later studies found the theta/beta ratio less consistent than first reported. It does not diagnose ADHD on its own.',ill:'tbr',lab:'rhythms'},
+  {d:'clinical',s:'fda',name:'Ahead 300: aid for head injury assessment (FDA, 2016)',measure:'Machine-learning classifier on brief EEG features',para:'Handheld device and disposable headset at the point of care',shows:'Estimates the likelihood of traumatic brain injury in patients with mild symptoms, to support clinical decisions.',care:'A proprietary algorithm; it supports rather than replaces clinical assessment and imaging decisions.',ill:'spectrum',lab:'modalities'},
+  {d:'pain',s:'std',name:'Laser-evoked potentials',measure:'N2–P2 response to brief radiant heat that activates nociceptors',para:'Repeated laser or contact-heat stimuli',shows:'Tests the nociceptive pathway; reduced or absent responses support damage to it in neuropathic pain assessment, mainly in specialized centers.',care:'The N2–P2 reflects salience as well as nociception, so it is not a pure pain signal.',ill:'erp',erp:[[0.22,-6,0.03,'N2'],[0.36,8,0.05,'P2']],lab:'evoked'},
+  {d:'pain',s:'res',name:'Peak alpha frequency and pain sensitivity',measure:'Frequency of the resting alpha peak',para:'Resting state, before a pain model or treatment',shows:'Slower peak alpha frequency has been linked to higher sensitivity to prolonged experimental pain (Furman et al., 2018).',care:'Replication and clinical use are still being tested. Estimates need enough recording time and a clear alpha peak.',ill:'paf',lab:'protocols'},
+  {d:'pain',s:'res',name:'Gamma oscillations and pain intensity',measure:'Induced gamma power over sensorimotor and frontal areas',para:'Brief or sustained painful stimuli with ratings',shows:'Gamma power has tracked perceived pain intensity in several studies, more than stimulus intensity in some.',care:'Scalp gamma is easily contaminated by muscle activity; check artifacts before interpreting.',ill:'tfgamma',lab:'evoked'},
+  {d:'pain',s:'res',name:'Resting EEG in chronic pain',measure:'Spectral power and peak frequency, connectivity',para:'Resting state in patients versus controls',shows:'Studies report slowing (more theta, slower alpha) in some chronic pain groups, discussed under the thalamocortical dysrhythmia idea.',care:'Findings are mixed across conditions, medications and methods. No resting EEG marker is validated for clinical use.',ill:'slowing',lab:'rhythms'},
+  {d:'pain',s:'res',name:'Markers of response to neuromodulation',measure:'Changes in power, peak frequency or evoked responses before and after tDCS or TMS',para:'Pre and post sessions within a trial',shows:'Tests whether stimulation changed brain activity and whether baseline EEG predicts who responds.',care:'Needs controls (sham) and enough trials or time for reliable measures.',ill:'paf',lab:'protocols'},
+  {d:'cognitive',s:'res',name:'P300 (oddball)',measure:'Positive deflection about 300 ms after rare targets, largest at Pz',para:'Oddball tasks',shows:'Indexes attention and updating of context; drives many communication BCIs (P300 spellers).',care:'Amplitude depends on probability, attention and task difficulty.',ill:'erp',erp:[[0.1,-2,0.025,'N1'],[0.35,8,0.08,'P3']],lab:'protocols'},
+  {d:'cognitive',s:'res',name:'Mismatch negativity',measure:'Negativity to deviant sounds, about 100 to 250 ms, fronto-central',para:'Passive auditory oddball',shows:'Automatic change detection without attention. Reduced in schizophrenia; its presence in coma has been linked to awakening.',care:'Small and needs many trials.',ill:'erp',erp:[[0.15,-3,0.04,'MMN']],lab:'evoked'},
+  {d:'cognitive',s:'res',name:'Error-related negativity and frontal theta',measure:'Fronto-central negativity right after errors; frontal midline theta',para:'Speeded choice tasks',shows:'Performance monitoring and cognitive control, thought to involve medial frontal cortex.',care:'Depends on error rates and how many error trials remain.',ill:'erp',erp:[[0.06,-7,0.03,'ERN'],[0.25,4,0.07,'Pe']],lab:'rhythms'},
+  {d:'cognitive',s:'res',name:'N400',measure:'Centro-parietal negativity about 400 ms after a word',para:'Sentences or word pairs with expected and unexpected words',shows:'Ease of retrieving meaning in context.',care:'An effect is a difference between conditions, not an absolute value.',ill:'erp',erp:[[0.4,-5,0.08,'N400']],lab:'evoked'},
+  {d:'motor',s:'res',name:'Mu and beta desynchronization',measure:'Drop in 8–30 Hz power over the contralateral sensorimotor cortex',para:'Movement, motor imagery or action observation',shows:'Motor preparation and execution; the basis of motor-imagery BCIs used in stroke rehabilitation research.',care:'Posterior alpha changes with attention can leak into central channels.',ill:'erd',lab:'evoked'},
+  {d:'motor',s:'res',name:'Post-movement beta rebound',measure:'Beta power rising above baseline after a movement ends',para:'Self-paced or cued movements',shows:'Linked to resetting or stabilizing the motor system; altered in several motor disorders.',care:'Timing and size depend on the movement and on age.',ill:'erd',lab:'evoked'},
+  {d:'motor',s:'res',name:'Readiness potential',measure:'Slow negativity that builds up before a voluntary movement',para:'Self-paced movements, averaged to movement onset',shows:'Movement preparation in supplementary motor and premotor areas.',care:'A slow potential that high-pass filters can distort (Module 4).',ill:'erp',erp:[[-0.4,-3,0.35,'RP'],[0.0,-6,0.05,'']],lab:'evoked'},
+  {d:'motor',s:'res',name:'TMS-evoked potentials',measure:'EEG response to a TMS pulse (peaks near 15, 30, 45, 60, 100 ms)',para:'TMS with concurrent EEG',shows:'Probes cortical excitability and connectivity directly, including outside motor cortex.',care:'Sensory and auditory responses to the pulse contaminate it; needs careful controls.',ill:'erp',erp:[[0.015,-2,0.004,'N15'],[0.03,3,0.006,'P30'],[0.045,-4,0.008,'N45'],[0.06,4,0.01,'P60'],[0.1,-6,0.02,'N100']],lab:'modalities'},
+  {d:'motor',s:'res',name:'Corticomuscular coherence',measure:'Coherence between sensorimotor EEG and muscle EMG, mostly in beta',para:'Steady muscle contraction',shows:'Coupling between motor cortex and muscle during sustained output.',care:'Small effects; needs long recordings and clean EMG.',ill:'coh',lab:'rhythms'}
+];
+const APP_DOM={clinical:'Clinical',pain:'Pain',cognitive:'Cognitive',motor:'Motor'};
+const APP_ST={std:'Standard clinical use',fda:'FDA-cleared aid',res:'Research'};
+function drawIllustration(st,a){ const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=16,R=w-16,T=30,B=h-26; ctx.lineWidth=1.8; ctx.strokeStyle=C.accent;
+  const line=(n,fx,fy)=>{ ctx.beginPath(); for(let i=0;i<=n;i++){ const x=L+i/n*(R-L), y=fy(fx(i/n)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); };
+  const mid=(T+B)/2, rng=seeded(5); const noise=Array.from({length:801},()=>gauss(rng));
+  const sm=i=>{ const k=Math.round(i*800); return noise[k]; };
+  cTitle(ctx,'Schematic',L,18);
+  if(a.ill==='spikewave'){ line(800,u=>u*3,t=>{ const ph=(t%0.333)/0.333; const v=ph<0.12?-Math.exp(-1*((ph-0.06)/0.025)**2)*1.2:0.55*Math.sin(Math.PI*(ph-0.12)/0.88); return mid+v*(B-T)*0.38; }); cText(ctx,'3 Hz spike-and-wave · 1 s',R,h-6,C.muted,'right'); }
+  else if(a.ill==='burst'){ line(800,u=>u,t=>{ const on=(t>0.12&&t<0.27)||(t>0.6&&t<0.72); return mid+(on?(Math.sin(t*180)*0.5+sm(t)*0.4):sm(t)*0.04)*(B-T)*0.4; }); cText(ctx,'bursts separated by suppression · 10 s',R,h-6,C.muted,'right'); }
+  else if(a.ill==='sleep'){ line(800,u=>u,t=>{ let v=sm(t)*0.12+0.15*Math.sin(t*40); v+=Math.sin(2*Math.PI*13*t*6)*Math.exp(-1*((t-0.3)/0.06)**2)*0.45; v+=-Math.exp(-1*((t-0.68)/0.03)**2)*1.1+0.6*Math.exp(-1*((t-0.76)/0.05)**2); return mid+v*(B-T)*0.4; }); cText(ctx,'spindle',L+(R-L)*0.3,T+6,C.muted,'center'); cText(ctx,'K-complex',L+(R-L)*0.7,T+6,C.muted,'center'); }
+  else if(a.ill==='slowing'){ ctx.strokeStyle=C.muted; line(800,u=>u,t=>mid-(B-T)*0.2+Math.sin(2*Math.PI*10*t*6)*(B-T)*0.08); ctx.strokeStyle=C.accent; line(800,u=>u,t=>mid+(B-T)*0.2+(Math.sin(2*Math.PI*2.5*t*6)*0.7+Math.sin(2*Math.PI*5*t*6+1)*0.3)*(B-T)*0.14); cText(ctx,'typical background',R,mid-(B-T)*0.33,C.muted,'right'); cText(ctx,'diffuse slowing',R,mid+(B-T)*0.38,C.accent,'right'); }
+  else if(a.ill==='erp'){ const tmin=Math.min(-0.1,...a.erp.map(c=>c[0]-0.15)), tmax=Math.max(0.5,...a.erp.map(c=>c[0]+0.2)); const f=t=>a.erp.reduce((s,[m,amp,sd])=>s+amp*Math.exp(-0.5*((t-m)/sd)**2),0); const mx=Math.max(...a.erp.map(c=>Math.abs(c[1])))*1.2; const xs=t=>L+(t-tmin)/(tmax-tmin)*(R-L), ys=v=>mid-v/mx*(B-T)/2;
+    ctx.strokeStyle=C.line; ctx.beginPath(); ctx.moveTo(L,mid); ctx.lineTo(R,mid); ctx.stroke(); ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xs(0),T); ctx.lineTo(xs(0),B); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<=400;i++){ const t=tmin+i/400*(tmax-tmin); i?ctx.lineTo(xs(t),ys(f(t))):ctx.moveTo(xs(t),ys(f(t))); } ctx.stroke();
+    a.erp.forEach(([m,amp,,lab])=>{ if(lab) cText(ctx,lab,xs(m),ys(f(m))+(amp>0?-8:16),C.ink,'center',11); }); cText(ctx,'0 ms',xs(0)+4,B+14,C.muted,'left'); cText(ctx,'positive up',R,T-4+12,C.muted,'right'); }
+  else if(a.ill==='spectrum'||a.ill==='tbr'||a.ill==='paf'||a.ill==='coh'){ const xs=f=>L+f/40*(R-L); const fmax=40;
+    const curve=(fn,color,dash)=>{ ctx.strokeStyle=color; ctx.setLineDash(dash||[]); ctx.lineWidth=2; ctx.beginPath(); for(let f=1;f<=fmax;f+=0.2){ const y=B-fn(f)*(B-T); f===1?ctx.moveTo(xs(f),y):ctx.lineTo(xs(f),y); } ctx.stroke(); ctx.setLineDash([]); };
+    if(a.ill==='tbr'){ ctx.fillStyle=rgb(C.negRGB,0.12); ctx.fillRect(xs(4),T,xs(8)-xs(4),B-T); ctx.fillStyle=rgb(C.posRGB,0.12); ctx.fillRect(xs(13),T,xs(30)-xs(13),B-T); cText(ctx,'theta',xs(6),T+10,C.neg,'center',11); cText(ctx,'beta',xs(21),T+10,C.pos,'center',11); curve(f=>0.35/Math.pow(f,0.6)+0.35*gpk(f,10,1.2)+0.12*gpk(f,6,1.5),C.accent); }
+    else if(a.ill==='paf'){ curve(f=>0.3/Math.pow(f,0.6)+0.6*gpk(f,10.5,1),C.accent); curve(f=>0.3/Math.pow(f,0.6)+0.6*gpk(f,9.3,1),C.muted,[5,4]); cText(ctx,'— faster peak   - - slower peak',R,T+10,C.muted,'right'); }
+    else if(a.ill==='coh'){ curve(f=>0.08+0.55*gpk(f,22,4),C.accent); cText(ctx,'EEG–EMG coherence',R,T+10,C.muted,'right'); }
+    else { curve(f=>0.35/Math.pow(f,0.6)+0.4*gpk(f,10,1.2),C.accent); cText(ctx,'features from a brief recording',R,T+10,C.muted,'right'); }
+    [4,8,13,20,30,40].forEach(f=>cText(ctx,f+'',xs(f),h-8,C.muted,'center')); cText(ctx,'Hz',L,h-8,C.muted,'left'); }
+  else if(a.ill==='erd'){ const xs=t=>L+(t+1)/4*(R-L), ys=v=>mid-v*(B-T)*0.45; ctx.strokeStyle=C.line; ctx.beginPath(); ctx.moveTo(L,mid); ctx.lineTo(R,mid); ctx.stroke();
+    ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xs(0),T); ctx.lineTo(xs(0),B); ctx.moveTo(xs(1),T); ctx.lineTo(xs(1),B); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<=400;i++){ const t=-1+i/100; const v=-0.7/(1+Math.exp(-(t+0.4)/0.12))*(1/(1+Math.exp((t-1.05)/0.08)))+0.6*Math.exp(-0.5*((t-1.7)/0.3)**2); i?ctx.lineTo(xs(t),ys(v)):ctx.moveTo(xs(t),ys(v)); } ctx.stroke();
+    cText(ctx,'movement',xs(0.5),T+8,C.ink,'center',11); cText(ctx,'desynchronization',xs(0.5),ys(-0.7)+16,C.muted,'center'); cText(ctx,'beta rebound',xs(1.7),ys(0.6)-6,C.muted,'center'); cText(ctx,'beta power vs baseline',L,h-8,C.muted,'left'); }
+  else if(a.ill==='tfgamma'){ const xs=t=>L+t*(R-L); ctx.fillStyle=C.neutral; ctx.fillRect(L,T,R-L,B-T); for(let i=0;i<3;i++){ const x0=xs(0.1+i*0.3), ww=(R-L)*0.18; const g=ctx.createLinearGradient(0,T,0,B); const c=hexRGB(C.pos); g.addColorStop(0,rgb(c,0.1)); g.addColorStop(0.35,rgb(c,0.25+0.25*i)); g.addColorStop(0.7,rgb(c,0.05)); ctx.fillStyle=g; ctx.fillRect(x0,T,ww,B-T); cText(ctx,['low','medium','high'][i],x0+ww/2,B+14,C.ink,'center',11); }
+    cText(ctx,'60–90 Hz power by rated pain',R,T-4+12,C.muted,'right'); }
+}
+function labApplications(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Domain</span><div class="chips" id="ap5d"><button class="chip" data-d="all" aria-pressed="true" type="button">All</button>${Object.entries(APP_DOM).map(([k,l])=>`<button class="chip" data-d="${k}" type="button">${l}</button>`).join('')}</div></div>
+    <div class="lab-bar"><span class="eyebrow">Evidence</span><div class="chips" id="ap5s"><button class="chip" data-s="all" aria-pressed="true" type="button">All</button>${Object.entries(APP_ST).map(([k,l])=>`<button class="chip" data-s="${k}" type="button">${l}</button>`).join('')}</div></div>
+    <div style="padding:16px" class="app-grid" id="ap5g"></div>
+    <div id="ap5x" style="border-top:1px solid var(--line)"></div>
+  </div>`;
+  const S={d:'all',s:'all',sel:0}; let ill=null;
+  function grid(){ const list=APPS.map((a,i)=>({a,i})).filter(({a})=>(S.d==='all'||a.d===S.d)&&(S.s==='all'||a.s===S.s));
+    if(!list.some(x=>x.i===S.sel) && list.length) S.sel=list[0].i;
+    $('#ap5g',root).innerHTML=list.length?list.map(({a,i})=>`<button class="app-card" type="button" data-i="${i}" aria-pressed="${i===S.sel}"><span class="badge ${a.s}">${APP_ST[a.s]}</span><b>${esc(a.name)}</b><small>${APP_DOM[a.d]} · ${esc(a.measure)}</small></button>`).join(''):'<p style="color:var(--muted)">No applications match both filters.</p>';
+    detail(list.length>0); }
+  function detail(show){ const x=$('#ap5x',root); if(ill){ ill.destroy(); ill=null; } if(!show){ x.innerHTML=''; return; } const a=APPS[S.sel];
+    x.innerHTML=`<div class="split"><div style="padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="badge ${a.s}">${APP_ST[a.s]}</span><span class="tag">${APP_DOM[a.d]}</span></div>
+      <h3>${esc(a.name)}</h3>
+      <p><span class="eyebrow">Measure</span><br>${esc(a.measure)}</p><p><span class="eyebrow">Paradigm</span><br>${esc(a.para)}</p>
+      <p><span class="eyebrow">What it shows</span><br>${esc(a.shows)}</p><p style="color:var(--muted)"><b style="color:var(--ink)">Caution.</b> ${esc(a.care)}</p>
+      <p><a href="#${a.lab}" data-go="${a.lab}">Related lab: ${esc(SEC(a.lab).title)}</a></p></div>
+      <div class="stage"><canvas id="ap5c" aria-label="Schematic illustration"></canvas></div></div>`;
+    ill=setupCanvas($('#ap5c',x),w=>Math.max(200,Math.min(240,w*0.6))); ill.onresize=()=>drawIllustration(ill,a); drawIllustration(ill,a); }
+  $('#ap5d',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#ap5d .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); S.d=b.dataset.d; grid(); });
+  $('#ap5s',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#ap5s .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); S.s=b.dataset.s; grid(); });
+  $('#ap5g',root).addEventListener('click',e=>{ const b=e.target.closest('.app-card'); if(!b) return; S.sel=+b.dataset.i; $$('#ap5g .app-card',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); detail(true); });
+  const redraw=()=>{ if(ill) drawIllustration(ill,APPS[S.sel]); }; themeListeners.add(redraw);
+  grid();
+  return ()=>{ if(ill) ill.destroy(); themeListeners.delete(redraw); };
+}
+
+/* =========================================================================
+   M3 SYNTHESIS: MENTAL MAP
+   ========================================================================= */
+const MAP_NODES=[
+  {id:'root',label:'Scalp EEG',note:'A millisecond-resolution, reference-dependent, blurred view of synchronized postsynaptic activity in superficial cortex.'},
+  {id:'origin',p:'root',label:'Where it comes from',note:'Module 1: which brain activity can reach the scalp at all.',link:'overview'},
+  {id:'psp',p:'origin',label:'Postsynaptic currents',note:'Slow currents in aligned pyramidal dendrites form dipoles; spikes mostly cancel.',link:'membrane'},
+  {id:'sync',p:'origin',label:'Synchrony',note:'Aligned timing grows like N, random timing like √N.',link:'synchrony'},
+  {id:'geom',p:'origin',label:'Geometry and folding',note:'Open fields and favorable orientation decide what is visible.',link:'folding'},
+  {id:'measure',p:'root',label:'How it reaches us',note:'Module 2: the path from cortex to a number on a channel.',link:'m2'},
+  {id:'vc',p:'measure',label:'Volume conduction',note:'Each channel mixes many sources; neighbors are correlated.',link:'conduction'},
+  {id:'inv',p:'measure',label:'Inverse problem',note:'Many source patterns fit one map; answers need assumptions.',link:'inverse'},
+  {id:'ref',p:'measure',label:'Reference',note:'Every value is a difference between two sites.',link:'reference'},
+  {id:'content',p:'root',label:'What it contains',note:'The signal mixes rhythms, time-locked responses and an aperiodic background.'},
+  {id:'rhythm',p:'content',label:'Rhythms',note:'Delta to gamma, each with typical sites, generators and associations.',link:'rhythms'},
+  {id:'erp',p:'content',label:'Evoked responses',note:'Phase-locked to an event; survive averaging.',link:'evoked'},
+  {id:'induced',p:'content',label:'Induced changes',note:'Power changes with random phase (ERD/ERS); cancel in the average.',link:'evoked'},
+  {id:'aperiodic',p:'content',label:'1/f background',note:'The aperiodic part of the spectrum under every peak.',link:'rhythms'},
+  {id:'design',p:'root',label:'How we ask',note:'The design decides which part of the signal you can measure.'},
+  {id:'rest',p:'design',label:'Resting state',note:'Spectra and peak frequency; length sets reliability.',link:'protocols'},
+  {id:'task',p:'design',label:'Task designs',note:'Events, many trials, contrasts between conditions.',link:'protocols'},
+  {id:'trials',p:'design',label:'Trials and reliability',note:'Noise in an average falls with √N.',link:'protocols'},
+  {id:'apps',p:'root',label:'What it is used for',note:'From standard clinical use to research questions.',link:'applications'},
+  {id:'clin',p:'apps',label:'Clinical',note:'Epilepsy, ICU, sleep, encephalopathy, evoked potentials, cleared aids.',link:'applications'},
+  {id:'pain',p:'apps',label:'Pain',note:'Laser-evoked potentials, peak alpha frequency, gamma, neuromodulation markers.',link:'applications'},
+  {id:'cog',p:'apps',label:'Cognition',note:'P300, MMN, N400, ERN and frontal theta.',link:'applications'},
+  {id:'motor',p:'apps',label:'Motor',note:'Mu and beta ERD, beta rebound, readiness potential, TMS-EEG.',link:'applications'},
+  {id:'others',p:'root',label:'Other methods',note:'Where EEG fits among imaging methods.',link:'modalities'},
+  {id:'meg',p:'others',label:'MEG',note:'Same timing; sees tangential sources best.',link:'modalities'},
+  {id:'fmri',p:'others',label:'fMRI',note:'Millimeters and deep structures; seconds, indirect.',link:'modalities'},
+  {id:'fnirs',p:'others',label:'fNIRS',note:'Portable hemodynamics of the outer cortex.',link:'modalities'},
+  {id:'ieeg',p:'others',label:'Intracranial',note:'High precision; surgical patients only.',link:'modalities'}
+];
+const MAP_LINKS=[['pain','rhythm'],['motor','induced'],['cog','erp'],['clin','rhythm'],['rest','rhythm'],['task','erp'],['vc','inv'],['sync','rhythm'],['geom','meg']];
+function mindmapPage(page){
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Module 3 · Synthesis</span><h1>Your mental map</h1>
+      <div class="prose"><p class="lead">Connect the pieces of Modules 1 to 3 into one map. Select a concept to see a summary, its lab and its cross-links to other branches. Mark the ones you can explain, write your own notes, and add concepts of your own. Everything stays in this browser.</p></div></header>
+    <div class="lab">
+      <div class="lab-bar">${seg('mmv',[['map','Map'],['outline','Outline']],window.innerWidth<700?'outline':'map')}<span class="grow"></span><span class="mono" id="mmc" style="font-size:13px"></span><button class="btn" id="mmcopy" type="button">Copy as outline</button></div>
+      <div id="mmmap" class="tbl-wrap"></div>
+      <div id="mmout" style="padding:12px 16px" hidden></div>
+      <div id="mmd" class="note-box"></div>
+    </div>
+    <textarea id="mmfallback" hidden readonly aria-label="Your map as text"></textarea>`;
+  store.data.map=store.data.map||{notes:{},known:{},custom:[]}; const D=store.data.map;
+  let sel='root', view=window.innerWidth<700?'outline':'map';
+  const nodes=()=>[...MAP_NODES,...D.custom.map(c=>({...c,custom:true}))];
+  const kids=id=>nodes().filter(n=>n.p===id);
+  const SIDE={origin:1,measure:1,content:1,design:-1,apps:-1,others:-1};
+  const desc=(id,d,out)=>{ kids(id).forEach(c=>{ out.push({n:c,d}); desc(c.id,d+1,out); }); return out; };
+  function layout(){ const W=1040, cx=520, row=34, gap=24; const sides={1:[],'-1':[]};
+    kids('root').forEach((n,i)=>sides[SIDE[n.id]||(i%2?-1:1)].push(n));
+    const blocks={}; let H=0;
+    for(const sd of [1,-1]){ let y=0; sides[sd].forEach(n=>{ const ds=desc(n.id,0,[]); const h=Math.max(1,ds.length)*row; blocks[n.id]={ds,h}; y+=h+gap; }); H=Math.max(H,y-gap+60); }
+    const pos={root:[cx,H/2]};
+    for(const sd of [1,-1]){ const total=sides[sd].reduce((a,n)=>a+blocks[n.id].h+gap,0)-gap; let y=(H-total)/2;
+      sides[sd].forEach(n=>{ const b=blocks[n.id]; pos[n.id]=[cx+sd*175,y+b.h/2]; b.ds.forEach((e,k)=>{ pos[e.n.id]=[cx+sd*(370+e.d*36),y+row*(k+0.5)]; }); y+=b.h+gap; }); }
+    return {W,H,pos,cx}; }
+  function drawMap(){ const {W,H,pos,cx}=layout(); const N=nodes(); const tw=s=>s.length*7.4+22;
+    const curve=(a,b)=>{ const [x1,y1]=a,[x2,y2]=b, m=(x1+x2)/2; return `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`; };
+    let svg=`<svg class="mm" viewBox="0 0 ${W} ${H}" role="img" aria-label="Concept map of Modules 1 to 3">`;
+    N.forEach(n=>{ if(!n.p||!pos[n.id]||!pos[n.p]) return; svg+=`<path class="mm-edge${(n.id===sel||n.p===sel)?' on':''}" d="${curve(pos[n.p],pos[n.id])}"/>`; });
+    MAP_LINKS.forEach(([a,b])=>{ if(!(a===sel||b===sel)||!pos[a]||!pos[b]) return; const [x1,y1]=pos[a],[x2,y2]=pos[b]; svg+=`<path class="mm-link on" d="M${x1},${y1} Q${cx},${(y1+y2)/2} ${x2},${y2}"/>`; });
+    N.forEach(n=>{ if(!pos[n.id]) return; const [x,y]=pos[n.id]; const w=tw(n.label), lvl=n.id==='root'?0:n.p==='root'?1:2; const hh=lvl===0?40:lvl===1?32:26;
+      svg+=`<g class="mm-node l${lvl}${n.id===sel?' sel':''}${D.known[n.id]?' known':''}${n.custom?' custom':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.label)}"><rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}"/><text x="${x}" y="${y+4.5}">${D.known[n.id]?'✓ ':''}${esc(n.label)}</text></g>`; });
+    svg+='</svg>'; $('#mmmap',page).innerHTML=svg; }
+  function drawOutline(){ const rec=id=>{ const ch=kids(id); return ch.length?`<ul class="mm-ol">${ch.map(c=>`<li><button type="button" class="mm-ob${c.id===sel?' sel':''}" data-id="${c.id}">${D.known[c.id]?'✓ ':''}${esc(c.label)}</button>${rec(c.id)}</li>`).join('')}</ul>`:''; };
+    $('#mmout',page).innerHTML=`<button type="button" class="mm-ob${sel==='root'?' sel':''}" data-id="root">${D.known.root?'✓ ':''}Scalp EEG</button>${rec('root')}`; }
+  function detail(){ const n=nodes().find(x=>x.id===sel)||MAP_NODES[0]; const linked=MAP_LINKS.filter(l=>l.includes(n.id)).map(l=>l[0]===n.id?l[1]:l[0]).map(id=>nodes().find(x=>x.id===id)).filter(Boolean);
+    $('#mmd',page).innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline"><b style="font-family:var(--f-display);font-size:18px">${esc(n.label)}</b>${n.link?`<a href="#${n.link}" data-go="${n.link}">Open: ${esc(SEC(n.link).title)}</a>`:''}${n.custom?'<button class="btn ghost danger" id="mmdel" type="button">Remove this concept</button>':''}</div>
+      ${n.note?`<p>${esc(n.note)}</p>`:''}
+      ${linked.length?`<p style="color:var(--muted)">Connected to: ${linked.map(l=>`<button type="button" class="chip" data-jump="${l.id}">${esc(l.label)}</button>`).join(' ')}</p>`:''}
+      <label class="check"><input type="checkbox" id="mmk" ${D.known[n.id]?'checked':''}> I can explain this to a colleague</label>
+      <label for="mmn" class="eyebrow">Your notes</label><textarea id="mmn" placeholder="How does this connect to our own studies?">${esc(D.notes[n.id]||'')}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><div class="ctl" style="flex:1;min-width:200px"><label for="mmadd">Add a concept under "${esc(n.label)}"</label><input type="text" id="mmadd" maxlength="40" placeholder="e.g. Peak alpha frequency"></div><button class="btn" id="mmaddb" type="button">Add</button></div></div>`;
+    $('#mmk',page).onchange=e=>{ D.known[n.id]=e.target.checked; store.save(); render(false); };
+    let tm; $('#mmn',page).oninput=e=>{ D.notes[n.id]=e.target.value; clearTimeout(tm); tm=setTimeout(()=>store.save(),400); };
+    const add=()=>{ const v=$('#mmadd',page).value.trim(); if(!v) return; const id='u'+Date.now().toString(36); D.custom.push({id,p:n.id,label:v,note:''}); store.save(); sel=id; render(true); };
+    $('#mmaddb',page).onclick=add; $('#mmadd',page).onkeydown=e=>{ if(e.key==='Enter') add(); };
+    const del=$('#mmdel',page); if(del) del.onclick=()=>{ if(del.dataset.c!=='1'){ del.dataset.c='1'; del.textContent='Remove it and anything under it?'; return; } const gone=new Set([n.id]); let ch=true; while(ch){ ch=false; D.custom.forEach(c=>{ if(gone.has(c.p)&&!gone.has(c.id)){ gone.add(c.id); ch=true; } }); } D.custom=D.custom.filter(c=>!gone.has(c.id)); store.save(); sel=n.p||'root'; render(true); }; }
+  function counts(){ const N=nodes(); $('#mmc',page).textContent=`${N.filter(n=>D.known[n.id]).length} of ${N.length} explained`; }
+  function render(withDetail){ $('#mmmap',page).hidden=view!=='map'; $('#mmout',page).hidden=view!=='outline'; if(view==='map') drawMap(); else drawOutline(); counts(); if(withDetail) detail(); }
+  const pick=id=>{ sel=id; render(true); };
+  page.addEventListener('click',e=>{ const g=e.target.closest('.mm-node,.mm-ob,[data-jump]'); if(!g) return; pick(g.dataset.id||g.dataset.jump); });
+  page.addEventListener('keydown',e=>{ const g=e.target.closest('.mm-node'); if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(g.dataset.id); } });
+  bindSeg(page,'mmv',v=>{ view=v; render(false); });
+  $('#mmcopy',page).onclick=async()=>{ const lines=[]; const rec=(id,d)=>{ const n=nodes().find(x=>x.id===id); lines.push('  '.repeat(d)+'- '+(D.known[id]?'[x] ':'[ ] ')+n.label+(D.notes[id]?': '+D.notes[id].replace(/\s+/g,' '):'')); kids(id).forEach(c=>rec(c.id,d+1)); }; rec('root',0); const txt=lines.join('\n'); const b=$('#mmcopy',page);
+    try{ await navigator.clipboard.writeText(txt); b.textContent='Copied'; }catch(err){ const ta=$('#mmfallback',page); ta.hidden=false; ta.value=txt; ta.select(); b.textContent='Select the text below and copy it'; } setTimeout(()=>b.textContent='Copy as outline',2500); };
+  render(true);
+}
+
+/* =========================================================================
+   MODULE 3 PAGES
+   ========================================================================= */
+const QUIZ3=[
+  {q:"What is the main advantage of EEG over fMRI?", o:["Better spatial resolution","Millisecond timing of neural activity, measured directly rather than through blood flow","Access to deep structures","Insensitivity to artifacts"], a:1,
+   why:"EEG records the electrical activity itself, so it resolves events within milliseconds. fMRI follows the slower blood-oxygen response, which peaks seconds later, but gives millimeter maps and deep coverage.", link:"modalities"},
+  {q:"True or false: an ERP average shows all of the brain's response to a stimulus.", o:["True","False"], a:1,
+   why:"False. Activity that changes power with a different phase on each trial (induced activity) cancels in the average. Lab 4 shows the 30 Hz burst and the alpha decrease in total power but not in the ERP.", link:"evoked"},
+  {q:"An evoked response jitters in latency from trial to trial. What happens?", o:["The ERP gets larger","The ERP gets smaller and smeared, and part of the response shows up as non-phase-locked power","Nothing, averaging corrects jitter","It turns into a 30 Hz oscillation"], a:1,
+   why:"Jitter breaks phase alignment, so the average shrinks and spreads out. The power is still there in each trial, so it moves from the phase-locked map to the non-phase-locked map.", link:"evoked"},
+  {q:"A participant moves their right hand. Which change is expected?", o:["More posterior alpha","Less mu and beta power over the left sensorimotor cortex (around C3)","More delta at Fz","More frontal midline theta only"], a:1,
+   why:"Movement desynchronizes mu and beta over the contralateral sensorimotor cortex, followed by a beta rebound when the movement ends.", link:"rhythms"},
+  {q:"You estimate peak alpha frequency from 30 seconds of eyes-open rest. What is the main concern?", o:["The estimate will be biased toward beta","The estimate will be noisy; longer, eyes-closed recordings give a clearer and more stable peak","Peak alpha frequency cannot be measured at rest","Eyes-open recordings have no alpha at all"], a:1,
+   why:"Spectral estimates average over time windows, so short recordings vary from run to run. Eyes-open alpha is weaker, which makes the peak harder to locate. Lab 3 shows the spread shrinking with length.", link:"protocols"},
+  {q:"How many trials do you need to halve the noise left in an average of 25 trials?", o:["50","100","75","25 more trials always halve it"], a:1,
+   why:"Noise in an average falls with the square root of the number of trials. Halving it takes four times as many trials: 100.", link:"protocols"},
+  {q:"Which of these is an established, standard clinical use of EEG?", o:["Predicting individual pain sensitivity from peak alpha frequency","Diagnosing and classifying epilepsy","Diagnosing ADHD on its own","Measuring pain intensity from gamma power"], a:1,
+   why:"EEG is a clinical standard for epilepsy. Peak alpha frequency and gamma in pain are research findings. The FDA-cleared ADHD device is an aid used with a clinical evaluation, not a standalone diagnosis.", link:"applications"},
+  {q:"A study reports increased scalp gamma during pain. What should you check first?", o:["Whether the reference was Cz","Muscle activity and small eye movements, which produce broadband high-frequency power","Whether alpha also increased","Nothing; gamma is always neural"], a:1,
+   why:"Scalp gamma overlaps heavily with muscle (EMG) activity, which increases when people are in pain or tense. Rule it out before interpreting gamma as cortical.", link:"rhythms"}
+];
+PAGES.m3=(page)=>{
+  const objs=["Compare EEG with MEG, fMRI, PET, fNIRS and intracranial recordings: what each measures, its resolution in time and space, and its practical costs.","Distinguish established clinical uses of EEG from FDA-cleared aids and from research applications.","Describe the main rhythms, delta through gamma: where they are strongest, their proposed generators and what they are associated with.","Distinguish evoked (phase-locked) from induced (non-phase-locked) activity, and explain why averaging removes induced activity.","Choose between a resting-state and a task-based design for a question, and explain how recording length and trial count affect reliability.","Give examples of EEG measures used in pain, cognitive and motor research, with their main limitations."];
+  const outline=[
+    ["modalities","EEG among imaging methods","Place EEG on the map of methods by time and space, with its advantages and disadvantages."],
+    ["rhythms","Brain rhythms","A simulated EEG with known generators. Switch states and see each rhythm's spectrum and topography."],
+    ["protocols","Resting state and task designs","How recording length and trial count change what you can trust."],
+    ["evoked","Evoked and induced activity","Single trials, the ERP, and time-frequency power: what averaging keeps and what it throws away."],
+    ["applications","Applications explorer","Clinical, pain, cognitive and motor uses, filtered by how established they are."],
+    ["mindmap","Your mental map","Connect Modules 1 to 3 into one map with your own notes."]
+  ];
+  const M=modOf('m3');
+  page.innerHTML=`
+    <header class="head">
+      <span class="eyebrow">Theory Track · Module 3</span>
+      <h1>Applications</h1>
+      <p class="lead" style="max-width:68ch">${esc(M.summary)}</p>
+      <div class="meta-row"><span><b>Prep</b> 45 to 60 min</span><span><b>Discussion</b> 60 min</span><span><b>Builds on</b> <a href="#overview" data-go="overview">Module 1</a> and <a href="#m2" data-go="m2">Module 2</a></span></div>
+    </header>
+    <section class="panel"><h3>Learning objectives</h3><p style="color:var(--muted);font-size:13.5px;margin-bottom:8px">Tick each one when you can explain it to a colleague without notes.</p><div class="obj" id="objs">${objs.map((o,i)=>`<label><input type="checkbox" data-i="${i}" ${store.data.obj[keyFor('m3',i)]?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></section>
+    <section class="panel"><h3>Explainer outline</h3><div class="outline">${outline.map(([id,t,d],i)=>`<a href="#${id}" data-go="${id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${t}</b><span class="d">${d}</span></span><span class="tag">${esc(SEC(id).kind)}</span></a>`).join('')}</div></section>
+    <section class="panel"><h3>Prep reading</h3>
+      <div class="reading"><span class="eyebrow">Core</span><i>Analyzing Neural Time Series Data</i><span>Cohen (2014), MIT Press. Sections 2.1 Why EEG?, 2.2 Why Not EEG? and 2.11 EEG or MEG?; then 20.1 to 20.3 and 20.6 on total, phase-locked and non-phase-locked power. Read for concepts and skip the code.</span></div>
+      <div class="reading"><span class="eyebrow">Core</span><i>Neuronal oscillations in cortical networks</i><span>Buzsáki and Draguhn (2004), Science. <a href="https://doi.org/10.1126/science.1099745" target="_blank" rel="noopener">doi.org/10.1126/science.1099745</a></span></div>
+      <div class="reading"><span class="eyebrow">Optional deeper</span><i>Event-related EEG/MEG synchronization and desynchronization: basic principles</i><span>Pfurtscheller and Lopes da Silva (1999), Clinical Neurophysiology. <a href="https://doi.org/10.1016/S1388-2457(99)00141-8" target="_blank" rel="noopener">doi.org/10.1016/S1388-2457(99)00141-8</a></span></div>
+      <div class="reading"><span class="eyebrow">Optional deeper</span><i>Electroencephalography and magnetoencephalography in pain research: current state and future perspectives</i><span>Ploner and May (2018), Pain.</span></div>
+      <div class="reading"><span class="eyebrow">Optional deeper</span><i>Cerebral peak alpha frequency predicts individual differences in pain sensitivity</i><span>Furman et al. (2018), NeuroImage. <a href="https://doi.org/10.1016/j.neuroimage.2017.11.042" target="_blank" rel="noopener">doi.org/10.1016/j.neuroimage.2017.11.042</a></span></div>
+      <div class="reading"><span class="eyebrow">For trainers</span><i>Niedermeyer's Electroencephalography</i><span>Schomer and Lopes da Silva, eds. Clinical patterns and normal variants.</span></div>
+    </section>
+    <section class="callout"><b>How the labs are built</b><span style="color:var(--muted)">The rhythm, protocol and evoked labs use simulated EEG with known ingredients, so you can see what each analysis keeps and loses. Amplitudes are realistic in size but not data from a person. Ranges in the methods map are typical orders of magnitude. Schematics in the applications explorer are illustrations, not recordings.</span></section>
+    <section class="related" id="related" hidden></section>`;
+  $('#objs',page).addEventListener('change',e=>{ store.data.obj[keyFor('m3',e.target.dataset.i)]=e.target.checked; store.save(); updateProgress(); });
+  return renderRelated($('#related',page),'m3','m3');
+};
+PAGES.modalities=labPage(SEC('modalities'),
+  `<p class="lead">Every method trades something. EEG measures neural activity directly and resolves milliseconds, but sees the cortex through a blurred, reference-dependent window. Hemodynamic methods give millimeter maps and deep coverage, but follow activity seconds later. Click a method to compare.</p>`,
+  labModalities,
+  ["Click EEG, then fMRI. Note what each measures and where they sit on each axis.","Turn on Non-invasive and Portable or bedside. Only two methods remain; compare what they measure.","Find the method that complements EEG best for tangential (sulcal) sources, using what you learned in Module 1."],
+  "No method wins on every axis. EEG's strengths are timing, direct neural measurement, cost and portability; its weaknesses are spatial resolution, depth and artifacts. Combining EEG with another method, or with stimulation, is often stronger than either alone.");
+PAGES.rhythms=labPage(SEC('rhythms'),
+  `<p class="lead">EEG rhythms are named by frequency band, but each band has typical sites, proposed generators and associations. This simulated EEG is built from known generators on a spherical head, so the spectrum and the map show exactly what is there. Pick a state, a channel and a band.</p>`,
+  labRhythms,
+  ["Start with Eyes closed at O1, then switch to Eyes open. Watch the alpha peak drop and the map change.","Choose Moving the right hand and look at C3 with the Alpha and mu band. Compare the map with Eyes open.","Step through Drowsy, Sleep stage N2 and N3 at Cz. Find the spindles and K-complexes in the trace."],
+  "A band name is not an explanation. The same 8–13 Hz range holds posterior alpha and central mu, which respond to different things. Interpret a rhythm by its frequency, its topography and the state or task together, and check artifacts that share its band.");
+PAGES.protocols=labPage(SEC('protocols'),
+  `<p class="lead">Resting-state recordings measure ongoing activity, usually as spectra and peak frequencies. Task designs time-lock the EEG to events and average or contrast them. Both need enough data. Here the resting spectrum is estimated from different recording lengths, and a P3 is averaged over different numbers of trials.</p>`,
+  labProtocols,
+  ["Set the recording to 15 s and press Record again a few times. Note how far the estimate moves, then try 5 minutes and compare the spread.","Switch to Eyes open. The alpha peak barely rises above the 1/f background, so there is less of a peak to measure, even when the number looks similar. Consider which state your question needs.","Average 1, 4, 16 and 64 trials. Compare the noise left with the dashed 1/√N line."],
+  "Reliability is a design choice. Resting measures need enough minutes and a clear state (eyes closed or open, alertness). Task measures need enough clean trials per condition: noise falls with the square root of the trial count, so halving it takes four times the trials.");
+PAGES.evoked=labPage(SEC('evoked'),
+  `<p class="lead">An evoked response arrives with the same phase on every trial, so it survives averaging. Induced activity changes power at a consistent time but with a random phase, so it cancels in the ERP and only shows up in single-trial power. Here you control both and see three ways of looking at the same trials.</p>`,
+  labEvoked,
+  ["With all ingredients on, compare the three maps. Find the 30 Hz burst and the alpha decrease; check which maps show them. The phase-locked and non-phase-locked maps add up to the total.","Raise the latency jitter to 60 ms. Watch the ERP shrink and the evoked power move into the non-phase-locked map.","Turn off the evoked response and compare phase clustering at 30 Hz with its chance level."],
+  "Averaging keeps only what is phase-locked. Total power shows both evoked and induced activity; the power of the ERP shows the phase-locked part; subtracting the ERP from each trial isolates the non-phase-locked part. Report which one you analyzed.");
+PAGES.applications=labPage(SEC('applications'),
+  `<p class="lead">EEG ranges from standard clinical tests to open research questions. Filter by domain and by how established each use is, then select one to see what it measures, what it shows and where it can mislead.</p>`,
+  labApplications,
+  ["Filter to Pain. Separate what is used clinically from what is still research.","Open the NEBA entry and read the caution. Discuss what \"FDA-cleared aid\" does and does not mean.","Pick one Research entry that fits our own work and note which lab in this course explains its measure."],
+  "Standard clinical uses rest on decades of validation and trained interpretation. FDA-cleared aids support, not replace, clinical judgment. Most measures in pain, cognitive and motor research are promising group-level findings that still need replication and validation before they can guide decisions about individuals.");
+PAGES.mindmap=mindmapPage;
+PAGES['m3-check']=quizPage('m3', QUIZ3, "Eight questions on methods, rhythms, designs, evoked and induced activity, and applications. Each answer links back to the lab that shows it.");
+PAGES['m3-discussion']=discussionPage('m3', [
+  ["For one of our current studies, which method or combination would best answer the question, and what would EEG add or miss?","modalities","Lab 1"],
+  ["Many pain studies use resting-state EEG. What would a task-based or evoked design add, and what would it cost?","protocols","Lab 3"],
+  ["A colleague reports \"more gamma during pain.\" What would you check before interpreting it as cortical processing of pain?","rhythms","Lab 2"],
+  ["Which EEG measures from this module could serve as markers of response to neuromodulation, and what would make them trustworthy?","applications","Lab 5"]]);
+
+const PY_DEMO1="\"\"\"Module 4, Python demonstration 1: sampling, aliasing and reading a power spectrum.\n\nRequires numpy, scipy, matplotlib and mne (pip install mne).\nRun it, read the printed lines, then look at the figures.\n\"\"\"\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import signal\nimport mne\n\nrng = np.random.default_rng(0)\n\n# --- Part A: aliasing -------------------------------------------------------\n# A \"continuous\" signal, simulated at 5000 Hz: 10 Hz alpha plus 60 Hz line noise.\nfs_fine = 5000\nt = np.arange(0, 4, 1 / fs_fine)\nx = np.sin(2 * np.pi * 10 * t) + 0.5 * np.sin(2 * np.pi * 60 * t)\n\nfig, axes = plt.subplots(3, 1, figsize=(8, 7), constrained_layout=True)\nfor ax, fs, anti_alias in zip(axes, (250, 100, 100), (False, False, True)):\n    if anti_alias:\n        # resample_poly low-pass filters below the new Nyquist before keeping samples,\n        # which is what the amplifier's anti-aliasing filter does in hardware.\n        xs = signal.resample_poly(x, up=1, down=fs_fine // fs)\n        label = f\"{fs} Hz with anti-aliasing filter\"\n    else:\n        xs = x[:: fs_fine // fs]  # keep every n-th sample, no filter\n        label = f\"{fs} Hz, no anti-aliasing filter\"\n    f, p = signal.welch(xs, fs=fs, nperseg=fs)  # 1-s windows -> 1 Hz resolution\n    idx, _ = signal.find_peaks(p, height=0.05 * p.max())\n    peaks = f[idx]\n    print(f\"{label:38s} Nyquist = {fs / 2:5.1f} Hz; peaks at {peaks} Hz\")\n    ax.semilogy(f, p)\n    ax.set(title=label, xlabel=\"Frequency (Hz)\", ylabel=\"Power\")\n# Expected: at 250 Hz both 10 and 60 Hz are correct. At 100 Hz without a filter,\n# 60 Hz folds back to 40 Hz (100 - 60). With the filter, it is removed instead.\n\n# --- Part B: a realistic spectrum -------------------------------------------\nfs = 500\nn = fs * 120  # two minutes\nwhite = rng.standard_normal(n)\n# 1/f background: shape white noise in the frequency domain\nspec = np.fft.rfft(white)\nfreqs = np.fft.rfftfreq(n, 1 / fs)\nspec[1:] /= freqs[1:] ** 0.8\nspec[0] = 0\nbackground = np.fft.irfft(spec, n)\nbackground /= background.std()\ntt = np.arange(n) / fs\nalpha = np.sin(2 * np.pi * 10 * tt) * (1 + 0.5 * np.sin(2 * np.pi * 0.1 * tt))\nline = 0.3 * np.sin(2 * np.pi * 60 * tt)\neeg = 10e-6 * (background + 0.6 * alpha + line)  # volts, as MNE expects\n\npsd, f = mne.time_frequency.psd_array_welch(eeg, sfreq=fs, fmin=1, fmax=100, n_fft=2 * fs, verbose=False)\nplt.figure(figsize=(8, 4))\nplt.semilogy(f, psd)\nplt.xlabel(\"Frequency (Hz)\")\nplt.ylabel(\"Power (V\u00b2/Hz)\")\nplt.title(\"1/f decline, alpha peak near 10 Hz, line noise at 60 Hz\")\nprint(\"Largest peak above 20 Hz:\", f[f > 20][np.argmax(psd[f > 20])], \"Hz (line noise)\")\nplt.show()\n";
+const PY_DEMO2="\"\"\"Module 4, Python demonstration 2: what filters do to waveforms.\n\nBuilds a continuous recording with a slow late positivity after each event,\nfilters it with different high-pass cutoffs, then epochs and averages.\nRequires numpy, matplotlib and mne (pip install mne).\n\"\"\"\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport mne\n\nsfreq = 500\nrng = np.random.default_rng(1)\n\n# --- A continuous recording: one event every 3 s for 4 minutes --------------\nn_events = 80\nisi = 3.0\nn = int(sfreq * isi * (n_events + 2))\ntimes = np.arange(n) / sfreq\nonsets = (np.arange(n_events) + 1) * isi\n\ndef late_positivity(t):\n    \"\"\"A slow positive component peaking near 600 ms, in volts.\"\"\"\n    return 5e-6 * np.exp(-0.5 * ((t - 0.6) / 0.15) ** 2)\n\ndata = 1e-6 * rng.standard_normal(n)  # small background noise\nfor on in onsets:\n    rel = times - on\n    window = (rel > -0.5) & (rel < 1.5)\n    data[window] += late_positivity(rel[window])\n\n# --- Look at a filter before using it ----------------------------------------\nh = mne.filter.create_filter(data, sfreq, l_freq=1.0, h_freq=None, verbose=False)\nmne.viz.plot_filter(h, sfreq, freq=None, gain=None, title=\"High-pass at 1 Hz (FIR)\", flim=(0.01, 5), compensate=True)\n\n# --- Filter the continuous data, then epoch and average ----------------------\ndef average(x):\n    ep = []\n    for on in onsets:\n        i0 = int((on - 0.2) * sfreq)\n        seg = x[i0 : i0 + int(1.2 * sfreq)]\n        ep.append(seg - seg[: int(0.2 * sfreq)].mean())  # baseline -200 to 0 ms\n    return np.mean(ep, axis=0)\n\nt_ep = np.arange(int(1.2 * sfreq)) / sfreq - 0.2\nplt.figure(figsize=(8, 4.5))\nfor l_freq in (None, 0.1, 0.5, 1.0):\n    y = data if l_freq is None else mne.filter.filter_data(data, sfreq, l_freq=l_freq, h_freq=None, phase=\"zero\", verbose=False)\n    avg = average(y) * 1e6\n    label = \"unfiltered\" if l_freq is None else f\"high-pass {l_freq} Hz\"\n    plt.plot(t_ep * 1000, avg, label=label)\n    early = avg[(t_ep > 0.2) & (t_ep < 0.4)].min()\n    print(f\"{label:18s} peak {avg.max():5.2f} \u00b5V; dip at 200-400 ms {early:5.2f} \u00b5V\")\nplt.axhline(0, color=\"k\", lw=0.5)\nplt.xlabel(\"Time (ms)\")\nplt.ylabel(\"\u00b5V\")\nplt.legend()\nplt.title(\"Stronger high-pass filters shrink the slow component and add deflections\")\nplt.show()\n# Expected: the peak shrinks as the cutoff rises, and negative dips appear before\n# and after it. Those dips were never in the \"brain\" signal.\n";
+/* =========================================================================
+   MODULE 4 SHARED: BIQUAD FILTERS (Butterworth sections, RBJ notch), WELCH
+   ========================================================================= */
+function biquad(type,f0,fs,Q){ const w=2*Math.PI*f0/fs, c=Math.cos(w), s=Math.sin(w), al=s/(2*Q); let b0,b1,b2;
+  if(type==='lp'){ b0=(1-c)/2; b1=1-c; b2=(1-c)/2; } else if(type==='hp'){ b0=(1+c)/2; b1=-(1+c); b2=(1+c)/2; } else { b0=1; b1=-2*c; b2=1; }
+  const a0=1+al; return {b:[b0/a0,b1/a0,b2/a0], a:[(-2*c)/a0,(1-al)/a0]}; }
+function butterQs(N){ const q=[]; for(let k=1;k<=N/2;k++) q.push(1/(2*Math.cos((2*k-1)*Math.PI/(2*N)))); return q; }
+/* spec: {hp:Hz|null, lp:Hz|null, notch:Hz|null, notchQ, order(2,4,8)} */
+function designSOS(spec,fs){ const sos=[]; const qs=butterQs(spec.order||4);
+  if(spec.hp) qs.forEach(q=>sos.push(biquad('hp',spec.hp,fs,q)));
+  if(spec.lp) qs.forEach(q=>sos.push(biquad('lp',spec.lp,fs,q)));
+  if(spec.notch) sos.push(biquad('notch',spec.notch,fs,spec.notchQ||30));
+  return sos; }
+function sosfilt(sos,x){ let y=Float64Array.from(x); for(const s of sos){ const [b0,b1,b2]=s.b, [a1,a2]=s.a; let z1=0,z2=0; for(let i=0;i<y.length;i++){ const xi=y[i], yi=b0*xi+z1; z1=b1*xi-a1*yi+z2; z2=b2*xi-a2*yi; y[i]=yi; } } return y; }
+function padOdd(x,p){ const n=x.length, y=new Float64Array(n+2*p); for(let i=0;i<p;i++){ y[i]=2*x[0]-x[Math.min(n-1,p-i)]; y[n+p+i]=2*x[n-1]-x[Math.max(0,n-2-i)]; } y.set(x,p); return y; }
+function applyFilter(sos,x,zero,pad){ if(!sos.length) return Float64Array.from(x); const p=pad==null?Math.min(x.length-1,1500):pad; const xp=padOdd(x,p); let y;
+  if(zero){ y=sosfilt(sos,xp); y.reverse(); y=sosfilt(sos,y); y.reverse(); } else y=sosfilt(sos,xp); return y.slice(p,p+x.length); }
+function sosGain(sos,f,fs){ const w=2*Math.PI*f/fs, cr=Math.cos(w), ci=-Math.sin(w), c2r=Math.cos(2*w), c2i=-Math.sin(2*w); let g=1;
+  for(const s of sos){ const nr=s.b[0]+s.b[1]*cr+s.b[2]*c2r, ni=s.b[1]*ci+s.b[2]*c2i, dr=1+s.a[0]*cr+s.a[1]*c2r, di=s.a[0]*ci+s.a[1]*c2i; g*=Math.hypot(nr,ni)/Math.hypot(dr,di); } return g; }
+function welchPSD(x,fs,nper){ const step=nper>>1, n=x.length, win=new Float64Array(nper); let wss=0; for(let i=0;i<nper;i++){ win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(nper-1)); wss+=win[i]*win[i]; }
+  const P=new Float64Array(nper/2+1); let K=0; const re=new Float64Array(nper), im=new Float64Array(nper);
+  for(let s0=0;s0+nper<=n;s0+=step){ let m=0; for(let i=0;i<nper;i++) m+=x[s0+i]; m/=nper; for(let i=0;i<nper;i++){ re[i]=(x[s0+i]-m)*win[i]; im[i]=0; } fftInPlace(re,im,false); for(let k=0;k<=nper/2;k++) P[k]+=(re[k]*re[k]+im[k]*im[k]); K++; }
+  const sc=1/(fs*wss*K); for(let k=0;k<=nper/2;k++) P[k]*=sc*(k>0&&k<nper/2?2:1); return {P,K,df:fs/nper}; }
+const aliasOf=(f,fs)=>{ const r=((f%fs)+fs)%fs; return r<=fs/2?r:fs-r; };
+function axisLog(ctx,L,R,B,fmin,fmax,ticks){ const xs=f=>L+(Math.log10(f)-Math.log10(fmin))/(Math.log10(fmax)-Math.log10(fmin))*(R-L); ticks.forEach(f=>cText(ctx,f<1?String(f):String(f),xs(f),B+14,C.muted,'center')); return xs; }
+
+/* =========================================================================
+   M4 PRIMER: PRE-TEST + SUM OF SINE WAVES
+   ========================================================================= */
+const PRETEST=[
+  {q:"How many times per second does a 10 Hz wave repeat?", o:["1","10","100","It depends on its amplitude"], a:1},
+  {q:"A recording is sampled at 250 Hz. What is the highest frequency it can represent?", o:["250 Hz","500 Hz","125 Hz","25 Hz"], a:2},
+  {q:"In a power spectrum, what do the two axes show?", o:["Time and voltage","Frequency and how much of each frequency is present","Electrodes and amplitude","Trials and power"], a:1},
+  {q:"A US recording shows a narrow peak at exactly 60 Hz. What is it most likely?", o:["Gamma activity","Line noise from the electrical supply","Alpha","Aliasing of alpha"], a:1},
+  {q:"You add a 10 Hz and a 20 Hz sine wave. What do you get?", o:["A 15 Hz sine wave","A 30 Hz sine wave","A waveform that repeats 10 times per second, with a more complex shape","Random noise"], a:2}
+];
+function primerPage(page){
+  const ans=quizStore('m4pre');
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Module 4 · Optional primer (60 to 90 min)</span><h1>Signals, samples and spectra</h1>
+      <div class="prose"><p class="lead">Three ideas carry the whole module: a signal is a sum of sine waves, sampling turns a continuous voltage into numbers, and a power spectrum shows how much of each frequency is present. Take the five-question pre-test first. If you score 4 or 5, you can skip to Lab 1.</p></div></header>
+    <section class="panel" id="ptest"><h3>Pre-test</h3>${PRETEST.map((q,i)=>`<div class="q" data-i="${i}"><b>${i+1}. ${esc(q.q)}</b><div class="opts">${q.o.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="score" id="ptScore"></span><span id="ptAdv" style="color:var(--muted)"></span><button class="btn" id="ptReset" type="button">Start over</button></div></section>
+    <div class="lab">
+      <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Build a signal from sine waves</b><span class="grow"></span><div class="chips" id="sumP">
+        <button class="chip" data-p="ab" aria-pressed="true" type="button">Alpha plus beta</button><button class="chip" data-p="beat" type="button">9 and 11 Hz (waxing and waning)</button><button class="chip" data-p="sq" type="button">Odd harmonics (square-like)</button><button class="chip" data-p="sharp" type="button">Many harmonics (sharp)</button></div></div>
+      <div class="split"><div class="stage scroll"><canvas id="sumT" aria-label="Components and their sum"></canvas></div><div class="stage scroll"><canvas id="sumF" aria-label="Amplitude of each frequency"></canvas></div></div>
+      <div class="controls" id="sumC"></div>
+      <div class="lab-foot"><button class="btn" id="sumPlay" type="button">Listen (frequencies × 40)</button><span style="color:var(--muted);font-size:13px;align-self:center">Like a musical chord: separate notes add into one sound, and the ear, like a spectrum, can pick them apart.</span></div>
+    </div>`;
+  function paintQ(){ let r=0,d=0; $$('#ptest .q',page).forEach(el=>{ const i=+el.dataset.i, q=PRETEST[i], a=ans[i]; $$('.opt',el).forEach(b=>{ const j=+b.dataset.j; b.classList.toggle('right',a!=null&&j===q.a); b.classList.toggle('wrong',a!=null&&j===a&&a!==q.a); b.disabled=a!=null; }); if(a!=null){ d++; if(a===q.a) r++; } });
+    $('#ptScore',page).textContent=`${r} / ${PRETEST.length}`; $('#ptAdv',page).textContent=d<PRETEST.length?`${PRETEST.length-d} left`:r>=4?'You can skip the primer and go to Lab 1.':'Work through the builder below before Lab 1.'; }
+  $('#ptest',page).addEventListener('click',e=>{ const b=e.target.closest('.opt'); if(!b) return; ans[+b.closest('.q').dataset.i]=+b.dataset.j; store.save(); paintQ(); });
+  $('#ptReset',page).onclick=()=>{ Object.keys(ans).forEach(k=>delete ans[k]); store.save(); paintQ(); };
+  paintQ();
+  const PRE={ ab:[[10,1,0],[20,0.4,0],[0,0,0],[0,0,0]], beat:[[9,1,0],[11,1,0],[0,0,0],[0,0,0]], sq:[[5,1,0],[15,0.33,0],[25,0.2,0],[35,0.14,0]], sharp:[[4,1,0],[8,0.8,0.5],[12,0.6,1],[16,0.4,1.5]] };
+  let comp=PRE.ab.map(c=>c.slice());
+  const ct=setupCanvas($('#sumT',page),()=>230), cf=setupCanvas($('#sumF',page),()=>230);
+  function controls(){ $('#sumC',page).innerHTML=comp.map((c,i)=>`<div class="ctl"><label for="sf${i}">Wave ${i+1} frequency <output>${c[0]} Hz</output></label><input type="range" id="sf${i}" data-i="${i}" data-k="0" min="0" max="40" value="${c[0]}"><label for="sa${i}">Amplitude <output>${c[1].toFixed(2)}</output></label><input type="range" id="sa${i}" data-i="${i}" data-k="1" min="0" max="1" step="0.01" value="${c[1]}"></div>`).join(''); }
+  function draw(){ const ctx=ct.ctx,{w,h}=ct; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=12,R=w-12,mid=h/2+8, win=1; const amp=comp.reduce((a,c)=>a+(c[0]?c[1]:0),0)||1; const sc=(h/2-30)/amp;
+    cTitle(ctx,'The parts (faint) and their sum (bold), 1 second',12,17);
+    comp.forEach(c=>{ if(!c[0]||!c[1]) return; ctx.strokeStyle=rgb(C.inkRGB,0.25); ctx.lineWidth=1; ctx.beginPath(); for(let x=L;x<=R;x++){ const t=(x-L)/(R-L)*win; const y=mid-c[1]*Math.sin(2*Math.PI*c[0]*t+c[2])*sc; x===L?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); });
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.beginPath(); for(let x=L;x<=R;x++){ const t=(x-L)/(R-L)*win; let v=0; comp.forEach(c=>{ if(c[0]) v+=c[1]*Math.sin(2*Math.PI*c[0]*t+c[2]); }); const y=mid-v*sc; x===L?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke();
+    const g=cf.ctx,W=cf.w,H=cf.h; g.fillStyle=C.surface; g.fillRect(0,0,W,H); const l=36,r=W-12,T=30,B=H-28; const xs=f=>l+f/40*(r-l);
+    cTitle(g,'How much of each frequency',12,17); g.strokeStyle=C.line; g.beginPath(); g.moveTo(l,B); g.lineTo(r,B); g.stroke(); [0,10,20,30,40].forEach(f=>cText(g,f+'',xs(f),B+14,C.muted,'center')); cText(g,'Hz',r,H-3,C.muted,'right');
+    comp.forEach(c=>{ if(!c[0]||!c[1]) return; g.fillStyle=C.accent; const bh=c[1]*(B-T-18); g.fillRect(xs(c[0])-3,B-bh,6,bh); cText(g,c[0]+' Hz',xs(c[0]),B-bh-6,C.ink,'center',10.5); }); }
+  $('#sumC',page).addEventListener('input',e=>{ const t=e.target; if(t.type!=='range') return; comp[+t.dataset.i][+t.dataset.k]=+t.value; t.previousElementSibling.querySelector('output').textContent=t.dataset.k==='0'?t.value+' Hz':(+t.value).toFixed(2); $$('#sumP .chip',page).forEach(c=>c.setAttribute('aria-pressed','false')); draw(); });
+  $('#sumP',page).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#sumP .chip',page).forEach(c=>c.setAttribute('aria-pressed',c===b)); comp=PRE[b.dataset.p].map(c=>c.slice()); controls(); draw(); });
+  $('#sumPlay',page).onclick=()=>{ try{ const AC=window.AudioContext||window.webkitAudioContext; const ac=new AC(); const t0=ac.currentTime; const master=ac.createGain(); master.gain.setValueAtTime(0,t0); master.gain.linearRampToValueAtTime(0.18,t0+0.05); master.gain.setValueAtTime(0.18,t0+1.6); master.gain.linearRampToValueAtTime(0,t0+1.8); master.connect(ac.destination);
+      comp.forEach(c=>{ if(!c[0]||!c[1]) return; const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=c[0]*40; g.gain.value=c[1]/2; o.connect(g); g.connect(master); o.start(t0); o.stop(t0+1.85); }); setTimeout(()=>ac.close(),2200);
+    }catch(err){ $('#sumPlay',page).textContent='Sound is not available here'; } };
+  ct.onresize=cf.onresize=draw; themeListeners.add(draw); controls(); draw();
+  return ()=>{ ct.destroy(); cf.destroy(); themeListeners.delete(draw); };
+}
+
+/* =========================================================================
+   M4 LAB 1: SAMPLING AND ALIASING
+   ========================================================================= */
+function labSampling(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Examples</span><div class="chips" id="sa1p">
+      <button class="chip" data-f="10" data-s="250" type="button">Alpha at 250 Hz</button>
+      <button class="chip" data-f="60" data-s="100" aria-pressed="true" type="button">60 Hz line noise at 100 Hz</button>
+      <button class="chip" data-f="150" data-s="250" type="button">Muscle at 150 Hz, sampled at 250 Hz</button>
+      <button class="chip" data-f="40" data-s="500" type="button">Gamma at 500 Hz</button></div></div>
+    <div class="stage scroll"><canvas id="sa1t" aria-label="Signal and its samples"></canvas></div>
+    <div class="stage scroll"><canvas id="sa1f" aria-label="True frequency versus the frequency that appears after sampling"></canvas></div>
+    <div class="controls">
+      <div class="ctl"><label for="sa1fr">Signal frequency <output id="sa1fro"></output></label><input type="range" id="sa1fr" min="1" max="300" value="60"></div>
+      <div class="ctl"><span class="lbl">Sampling rate</span>${seg('sa1fs',[['100','100 Hz'],['250','250 Hz'],['500','500 Hz'],['1000','1000 Hz']],'100')}</div>
+      <div class="ctl"><span class="lbl">Amplifier</span><label class="check"><input type="checkbox" id="sa1aa"> Anti-aliasing low-pass before sampling</label></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Nyquist frequency</span><span class="v" id="sa1ny">0</span></div>
+      <div class="readout"><span class="eyebrow">Appears in the data as</span><span class="v" id="sa1ap">0</span></div>
+      <div class="readout"><span class="eyebrow">Amplitude reaching the digitizer</span><span class="v" id="sa1g">0</span></div>
+    </div>
+  </div>`;
+  const S={f:60, fs:100, aa:false};
+  const st=setupCanvas($('#sa1t',root),w=>Math.max(220,Math.min(260,w*0.3))), sf=setupCanvas($('#sa1f',root),()=>220);
+  const aaGain=()=>S.aa?1/Math.sqrt(1+Math.pow(S.f/(S.fs/3),16)):1;
+  function draw(){ const a=aliasOf(S.f,S.fs), g=aaGain(), ny=S.fs/2;
+    $('#sa1fro',root).textContent=S.f+' Hz'; $('#sa1ny',root).textContent=ny+' Hz';
+    $('#sa1ap',root).textContent=g<0.01?'removed by the filter':(Math.abs(a-S.f)<1e-9?`${S.f} Hz (correct)`:`${a.toFixed(0)} Hz (aliased from ${S.f} Hz)`);
+    $('#sa1g',root).textContent=S.aa?`${(g*100).toFixed(g<0.01?2:0)}% (filter at ${Math.round(S.fs/3)} Hz)`:'100% (no filter)';
+    const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=12,R=w-12,mid=h/2+10,A=(h/2-34);
+    const win=Math.min(0.5,Math.max(0.05,6/Math.max(S.f,a||1))); const xs=t=>L+t/win*(R-L);
+    cTitle(ctx,`True ${S.f} Hz signal, samples every ${(1000/S.fs).toFixed(S.fs>250?1:0)} ms, and what the samples look like (${Math.round(win*1000)} ms shown)`,12,17);
+    ctx.strokeStyle=rgb(C.inkRGB,0.35); ctx.lineWidth=1.2; ctx.beginPath(); for(let x=L;x<=R;x++){ const t=(x-L)/(R-L)*win; const y=mid-g*Math.sin(2*Math.PI*S.f*t)*A; x===L?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke();
+    const pts=[]; for(let k=0;k*1/S.fs<=win+1e-9;k++){ const t=k/S.fs; pts.push([xs(t), mid-g*Math.sin(2*Math.PI*S.f*t)*A]); }
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke();
+    if(pts.length<180) pts.forEach(([x,y])=>{ ctx.fillStyle=C.accent; ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); });
+    cText(ctx,'grey: true signal   teal: samples joined as a plot would',R,h-6,C.muted,'right');
+    const g2=sf.ctx,W=sf.w,H=sf.h; g2.fillStyle=C.surface; g2.fillRect(0,0,W,H); const l=48,r=W-14,T=30,B=H-30; const fmax=Math.max(300,S.fs*1.05); const fx=f=>l+f/fmax*(r-l), fy=f=>B-f/(S.fs/2)*(B-T)*0.92;
+    cTitle(g2,'Every true frequency (across) folds into a frequency between 0 and Nyquist (up)',12,17);
+    g2.fillStyle=rgb(C.accentRGB,0.1); g2.fillRect(fx(0),T,fx(ny)-fx(0),B-T); cText(g2,'represented correctly',fx(ny/2),T+12,C.accent,'center',10.5);
+    g2.strokeStyle=C.line; g2.lineWidth=1; for(let m=ny;m<=fmax;m+=ny){ g2.setLineDash([3,4]); g2.beginPath(); g2.moveTo(fx(m),T); g2.lineTo(fx(m),B); g2.stroke(); g2.setLineDash([]); cText(g2,(m/ny%2? (m===ny?'Nyquist ':'')+m : m)+'',fx(m),B+14,C.muted,'center'); }
+    cText(g2,'0',fx(0),B+14,C.muted,'center'); cText(g2,'true frequency (Hz) →',r,H-3,C.muted,'right');
+    [0,ny/2,ny].forEach(v=>cText(g2,Math.round(v)+'',l-6,fy(v)+4,C.muted,'right'));
+    g2.strokeStyle=C.ink; g2.lineWidth=1.6; g2.beginPath(); for(let f=0;f<=fmax;f+=fmax/600){ const y=fy(aliasOf(f,S.fs)); f===0?g2.moveTo(fx(f),y):g2.lineTo(fx(f),y); } g2.stroke();
+    g2.fillStyle=g<0.01?C.muted:C.pos; g2.beginPath(); g2.arc(fx(S.f),fy(a),6,0,7); g2.fill();
+    g2.strokeStyle=C.pos; g2.setLineDash([3,3]); g2.beginPath(); g2.moveTo(fx(S.f),B); g2.lineTo(fx(S.f),fy(a)); g2.lineTo(l,fy(a)); g2.stroke(); g2.setLineDash([]);
+    if(S.aa){ g2.fillStyle=rgb(C.inkRGB,0.07); g2.fillRect(fx(S.fs/3),T,r-fx(S.fs/3),B-T); cText(g2,'removed by anti-aliasing filter',Math.min(r-4,fx(S.fs/3)+6),B-8,C.muted,'left',10.5); } }
+  const set=(f,fs)=>{ S.f=f; S.fs=fs; $('#sa1fr',root).value=f; $$('#sa1fs button',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(fs))); draw(); };
+  $('#sa1p',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#sa1p .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); set(+b.dataset.f,+b.dataset.s); });
+  $('#sa1fr',root).oninput=e=>{ S.f=+e.target.value; $$('#sa1p .chip',root).forEach(c=>c.setAttribute('aria-pressed','false')); draw(); };
+  bindSeg(root,'sa1fs',v=>{ S.fs=+v; draw(); });
+  $('#sa1aa',root).onchange=e=>{ S.aa=e.target.checked; draw(); };
+  st.onresize=sf.onresize=draw; themeListeners.add(draw); draw();
+  return ()=>{ st.destroy(); sf.destroy(); themeListeners.delete(draw); };
+}
+
+/* =========================================================================
+   M4 LAB 2: READING A POWER SPECTRUM
+   ========================================================================= */
+const SP_FS=500, SP_N=32768;
+let SPEC_CACHE=null;
+function specComponents(){ if(SPEC_CACHE) return SPEC_CACHE; const rng=seeded(77);
+  const t=i=>i/SP_FS;
+  const bg=synth(SP_N,SP_FS,f=>f<0.5?0:Math.pow(f,-0.8),rng), alpha=synth(SP_N,SP_FS,f=>gpk(f,10,0.6),rng);
+  const muscle=synth(SP_N,SP_FS,f=>f<15?0:Math.min(1,(f-15)/25)*Math.exp(-f/400),rng), drift=synth(SP_N,SP_FS,f=>f<0.05?0:gpk(f,0.15,0.12),rng);
+  const line=new Float32Array(SP_N), blinks=new Float32Array(SP_N); for(let i=0;i<SP_N;i++) line[i]=Math.SQRT2*Math.sin(2*Math.PI*60*t(i));
+  for(let tb=1.5;tb<SP_N/SP_FS-1;tb+=3+rng()*3){ for(let i=Math.round((tb-0.6)*SP_FS);i<Math.round((tb+0.6)*SP_FS);i++){ const d=(t(i)-tb)/0.12; blinks[i]+=Math.exp(-0.5*d*d); } }
+  return SPEC_CACHE={bg,alpha,muscle,drift,line,blinks}; }
+const SPEC_PARTS=[['bg','1/f background',10,true],['alpha','Alpha (10 Hz)',8,true],['line','Line noise (60 Hz)',5,true],['muscle','Muscle (EMG)',5,false],['drift','Slow drift (sweat, movement)',20,false],['blinks','Eye blinks',90,false]];
+function labSpectrum(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">In the recording</span><div class="chips" id="sp2c">${SPEC_PARTS.map(([k,l,,on])=>`<button class="chip" data-k="${k}" aria-pressed="${on}" type="button">${l}</button>`).join('')}</div></div>
+    <div class="stage scroll"><canvas id="sp2t" aria-label="Five seconds of the simulated recording"></canvas></div>
+    <div class="stage scroll"><canvas id="sp2s" aria-label="Power spectrum"></canvas><div class="tip" id="sp2tip" hidden></div></div>
+    <div class="controls">
+      <div class="ctl"><span class="lbl">Window length (Welch) <output id="sp2wo"></output></span>${seg('sp2w',[['256','0.5 s'],['512','1 s'],['1024','2 s'],['2048','4 s'],['4096','8 s']],'1024')}</div>
+      <div class="ctl"><span class="lbl">Frequency range</span>${seg('sp2r',[['50','0–50 Hz'],['250','0–250 Hz']],'250')}</div>
+      <div class="ctl"><span class="lbl">Power axis</span>${seg('sp2y',[['log','Log'],['lin','Linear']],'log')}</div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Frequency resolution</span><span class="v" id="sp2df">0</span></div>
+      <div class="readout"><span class="eyebrow">Windows averaged</span><span class="v" id="sp2k">0</span></div>
+      <div class="readout"><span class="eyebrow">Alpha peak</span><span class="v" id="sp2pk">0</span></div>
+    </div>
+  </div>`;
+  const CP=specComponents(); const S={on:Object.fromEntries(SPEC_PARTS.map(p=>[p[0],p[3]])), nper:1024, fmax:250, y:'log'};
+  const ts=setupCanvas($('#sp2t',root),()=>150), ss=setupCanvas($('#sp2s',root),w=>Math.max(250,Math.min(320,w*0.4)));
+  let X, W, geo;
+  function build(){ X=new Float64Array(SP_N); SPEC_PARTS.forEach(([k,,A])=>{ if(!S.on[k]) return; const c=CP[k]; for(let i=0;i<SP_N;i++) X[i]+=A*c[i]; }); spec(); drawT(); }
+  function spec(){ W=welchPSD(X,SP_FS,S.nper); $('#sp2df',root).textContent=W.df.toFixed(W.df<1?3:2)+' Hz'; $('#sp2k',root).textContent=W.K; $('#sp2wo',root).textContent='';
+    let bk=0,bv=-1; for(let k=0;k<W.P.length;k++){ const f=k*W.df; if(f>=7&&f<=13&&W.P[k]>bv){ bv=W.P[k]; bk=k; } } $('#sp2pk',root).textContent=S.on.alpha?(bk*W.df).toFixed(2)+' Hz':'no alpha in the recording'; drawS(); }
+  function drawT(){ const ctx=ts.ctx,{w,h}=ts; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=40,R=w-12,mid=h/2+8, n=5*SP_FS, i0=10*SP_FS; let mx=20; for(let i=0;i<n;i++) mx=Math.max(mx,Math.abs(X[i0+i])); const sc=(h/2-22)/mx;
+    cTitle(ctx,'5 seconds of the simulated recording',12,17); cText(ctx,`±${Math.round(mx)} µV`,R,17,C.muted,'right');
+    ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<n;i+=2){ const x=L+i/n*(R-L), y=mid-X[i0+i]*sc; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+  function drawS(){ const ctx=ss.ctx,{w,h}=ss; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=54,R=w-14,T=30,B=h-30; const xs=f=>L+f/S.fmax*(R-L);
+    const kmax=Math.floor(S.fmax/W.df); let mx=0, mn=Infinity; for(let k=1;k<=kmax;k++){ mx=Math.max(mx,W.P[k]); mn=Math.min(mn,W.P[k]); }
+    let ys; if(S.y==='log'){ const hi=Math.ceil(Math.log10(mx)), lo=Math.max(hi-6,Math.floor(Math.log10(mn))); ys=p=>B-(clamp(Math.log10(Math.max(p,1e-12)),lo,hi)-lo)/(hi-lo)*(B-T); ctx.strokeStyle=C.line; for(let e=lo;e<=hi;e++){ ctx.beginPath(); ctx.moveTo(L,ys(10**e)); ctx.lineTo(R,ys(10**e)); ctx.stroke(); cText(ctx,'1e'+e,L-6,ys(10**e)+4,C.muted,'right'); } }
+    else { ys=p=>B-p/mx*(B-T); ctx.strokeStyle=C.line; [0,0.5,1].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v*mx)); ctx.lineTo(R,ys(v*mx)); ctx.stroke(); cText(ctx,(v*mx).toPrecision(2),L-6,ys(v*mx)+4,C.muted,'right'); }); }
+    cTitle(ctx,`Power spectrum (µV²/Hz, ${S.y==='log'?'log':'linear'} scale)`,12,17);
+    (S.fmax>60?[0,10,20,40,60,100,150,200,250]:[0,4,8,13,20,30,40,50]).forEach(f=>cText(ctx,f+'',xs(f),B+14,C.muted,'center')); cText(ctx,'Hz',R,h-3,C.muted,'right');
+    ctx.fillStyle=rgb(C.accentRGB,0.15); ctx.strokeStyle=C.accent; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(xs(W.df),B); for(let k=1;k<=kmax;k++) ctx.lineTo(xs(k*W.df),ys(W.P[k])); ctx.lineTo(xs(kmax*W.df),B); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); for(let k=1;k<=kmax;k++){ const x=xs(k*W.df), y=ys(W.P[k]); k===1?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke();
+    const lab=(f,t)=>{ if(f<=S.fmax) cText(ctx,t,xs(f),T+10,C.muted,'center',10.5); };
+    if(S.on.alpha) lab(10,'alpha'); if(S.on.line) lab(60,'line noise'); geo={L,R,T,B,xs,ys}; }
+  $('#sp2c',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const k=b.dataset.k; S.on[k]=!S.on[k]; b.setAttribute('aria-pressed',S.on[k]); build(); });
+  bindSeg(root,'sp2w',v=>{ S.nper=+v; spec(); }); bindSeg(root,'sp2r',v=>{ S.fmax=+v; drawS(); }); bindSeg(root,'sp2y',v=>{ S.y=v; drawS(); });
+  const cv=$('#sp2s',root), tip=$('#sp2tip',root);
+  cv.addEventListener('pointermove',e=>{ if(!geo) return; const p=ptr(e,cv); if(p.x<geo.L||p.x>geo.R){ tip.hidden=true; return; } const f=(p.x-geo.L)/(geo.R-geo.L)*S.fmax; const k=Math.max(1,Math.round(f/W.df)); tip.hidden=false; tip.style.left=geo.xs(k*W.df)+'px'; tip.style.top=geo.ys(W.P[k])+'px'; tip.textContent=`${(k*W.df).toFixed(2)} Hz · ${W.P[k].toPrecision(3)} µV²/Hz`; });
+  cv.addEventListener('pointerleave',()=>tip.hidden=true);
+  ts.onresize=()=>X&&drawT(); ss.onresize=()=>W&&drawS(); const redraw=()=>{ drawT(); drawS(); }; themeListeners.add(redraw);
+  build();
+  return ()=>{ ts.destroy(); ss.destroy(); themeListeners.delete(redraw); };
+}
+
+/* =========================================================================
+   M4 LAB 3: FILTERS IN FREQUENCY AND TIME
+   ========================================================================= */
+const FL_FS=500;
+function testSignal(kind){ const n=4*FL_FS, x=new Float64Array(n), t=i=>i/FL_FS-1; const rng=seeded(11);
+  for(let i=0;i<n;i++){ const tt=t(i);
+    if(kind==='step') x[i]=tt>=0.5?10:0;
+    else if(kind==='spike'){ const d=(tt-0.5)/0.004; x[i]=25*Math.exp(-0.5*d*d); }
+    else if(kind==='erp'){ const g=(m,s)=>Math.exp(-0.5*((tt-m)/s)*((tt-m)/s)); x[i]=-4*g(0.1,0.02)+5*g(0.2,0.04)+8*g(0.4,0.1)+5*g(0.75,0.2); }
+    else { x[i]=8*Math.sin(2*Math.PI*10*tt+1)*(0.7+0.3*Math.sin(2*Math.PI*0.6*tt))+5*Math.sin(2*Math.PI*60*tt); } }
+  if(kind==='eeg'){ let a=0; for(let i=0;i<n;i++){ a=0.9*a+gauss(rng)*1.5; x[i]+=a; } }
+  return x; }
+function labFilters(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Filter</span>${seg('fl3t',[['hp','High-pass'],['lp','Low-pass'],['bp','Band-pass'],['notch','Notch (60 Hz)']],'hp')}<span class="grow"></span>${seg('fl3ph',[['zero','Zero-phase (offline)'],['causal','Causal (online)']],'zero')}</div>
+    <div class="split even">
+      <div class="stage scroll"><canvas id="fl3f" aria-label="Frequency response"></canvas></div>
+      <div class="stage scroll"><canvas id="fl3i" aria-label="Impulse response"></canvas></div>
+    </div>
+    <div class="lab-bar" style="border-top:1px solid var(--line)"><span class="eyebrow">Test signal</span>${seg('fl3s',[['step','Sustained shift'],['spike','Sharp transient'],['erp','ERP'],['eeg','EEG with 60 Hz noise']],'step')}</div>
+    <div class="stage scroll"><canvas id="fl3o" aria-label="Test signal before and after filtering"></canvas></div>
+    <div class="controls">
+      <div class="ctl" id="fl3hpw"><label for="fl3hp">High-pass cutoff <output id="fl3hpo"></output></label><input type="range" id="fl3hp" min="0" max="100" value="50"></div>
+      <div class="ctl" id="fl3lpw"><label for="fl3lp">Low-pass cutoff <output id="fl3lpo"></output></label><input type="range" id="fl3lp" min="5" max="100" value="30"></div>
+      <div class="ctl" id="fl3ow"><span class="lbl">Steepness (Butterworth order)</span>${seg('fl3o',[['2','Gentle (2)'],['4','Medium (4)'],['8','Steep (8)']],'4')}</div>
+      <div class="ctl" id="fl3qw" hidden><label for="fl3q">Notch width <output id="fl3qo"></output></label><input type="range" id="fl3q" min="2" max="60" value="30"></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Gain at 10 Hz / at 60 Hz</span><span class="v" id="fl3g">0</span></div>
+      <div class="readout"><span class="eyebrow">Largest distortion of the test signal</span><span class="v" id="fl3d">0</span></div>
+      <div class="readout"><span class="eyebrow">Change starts before the event?</span><span class="v" id="fl3pre">0</span></div>
+    </div>
+  </div>`;
+  const S={type:'hp', zero:true, sig:'step', hpS:50, lp:30, order:4, q:30};
+  const hpHz=()=>Math.pow(10,-2+3*S.hpS/100); // 0.01 to 10 Hz, log
+  const cf=setupCanvas($('#fl3f',root),w=>Math.max(220,Math.min(260,w*0.62))), ci=setupCanvas($('#fl3i',root),w=>Math.max(220,Math.min(260,w*0.62))), co=setupCanvas($('#fl3o',root),()=>240);
+  function spec(){ return {hp:(S.type==='hp'||S.type==='bp')?hpHz():null, lp:(S.type==='lp'||S.type==='bp')?S.lp:null, notch:S.type==='notch'?60:null, notchQ:S.q, order:S.order}; }
+  function update(){ const sp=spec(), sos=designSOS(sp,FL_FS); const gain=f=>{ const g=sosGain(sos,f,FL_FS); return S.zero?g*g:g; };
+    $('#fl3hpo',root).textContent=hpHz()<0.1?hpHz().toFixed(3)+' Hz':hpHz()<1?hpHz().toFixed(2)+' Hz':hpHz().toFixed(1)+' Hz'; $('#fl3lpo',root).textContent=S.lp+' Hz'; $('#fl3qo',root).textContent=`about ${(60/S.q).toFixed(1)} Hz wide`;
+    $('#fl3hpw',root).hidden=!(S.type==='hp'||S.type==='bp'); $('#fl3lpw',root).hidden=!(S.type==='lp'||S.type==='bp'); $('#fl3ow',root).hidden=S.type==='notch'; $('#fl3qw',root).hidden=S.type!=='notch';
+    const db=v=>v<1e-6?'< −120 dB':(20*Math.log10(v)).toFixed(1)+' dB'; $('#fl3g',root).textContent=`${db(gain(10))} / ${db(gain(60))}`;
+    // frequency response
+    { const ctx=cf.ctx,{w,h}=cf; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=48,R=w-12,T=30,B=h-30; const fmin=0.01,fmax=250; const xs=axisLog(ctx,L,R,B,fmin,fmax,[0.01,0.1,1,10,100]); const ys=d=>T+(-clamp(d,-60,3)+3)/63*(B-T);
+      cTitle(ctx,'Frequency response'+(S.zero?' (applied twice: forward and backward)':''),12,17);
+      ctx.strokeStyle=C.line; ctx.lineWidth=1; [0,-3,-20,-40,-60].forEach(d=>{ ctx.beginPath(); ctx.moveTo(L,ys(d)); ctx.lineTo(R,ys(d)); ctx.stroke(); cText(ctx,d+' dB',L-6,ys(d)+4,C.muted,'right'); });
+      ctx.fillStyle=rgb(C.accentRGB,0.08); ctx.fillRect(xs(1),T,xs(30)-xs(1),B-T); cText(ctx,'most EEG',xs(5.5),B-6,C.accent,'center',10);
+      ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<=400;i++){ const f=fmin*Math.pow(fmax/fmin,i/400); const y=ys(20*Math.log10(Math.max(gain(f),1e-9))); i?ctx.lineTo(xs(f),y):ctx.moveTo(xs(f),y); } ctx.stroke(); cText(ctx,'Hz',R,h-3,C.muted,'right'); }
+    // impulse response
+    { const n=4*FL_FS, imp=new Float64Array(n); imp[n/2]=1; const y=applyFilter(sos,imp,S.zero,n); const ctx=ci.ctx,{w,h}=ci; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h);
+      const span=S.type==='hp'&&hpHz()<0.5?1.5:S.type==='notch'?0.6:0.4; const L=14,R=w-12,T=34,B=h-30, mid=(T+B)/2; const xs=t=>L+(t+span)/(2*span)*(R-L);
+      const clip=S.type!=='lp'; let mx=1e-12; for(let i=0;i<n;i++){ const t=(i-n/2)/FL_FS; if(Math.abs(t)<=span && !(clip&&Math.abs(t)<0.006)) mx=Math.max(mx,Math.abs(y[i])); }
+      cTitle(ctx,'Impulse response: what one brief click turns into',12,17);
+      ctx.strokeStyle=C.line; ctx.beginPath(); ctx.moveTo(L,mid); ctx.lineTo(R,mid); ctx.stroke(); ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xs(0),T); ctx.lineTo(xs(0),B); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle=C.accent; ctx.lineWidth=1.8; ctx.beginPath(); let first=true; for(let i=0;i<n;i++){ const t=(i-n/2)/FL_FS; if(Math.abs(t)>span) continue; const yy=mid-clamp(y[i]/mx,-1.05,1.05)*(B-T)/2*0.9; first?ctx.moveTo(xs(t),yy):ctx.lineTo(xs(t),yy); first=false; } ctx.stroke(); if(clip) cText(ctx,'click itself clipped to show the slow tail',R,T-2,C.muted,'right');
+      cText(ctx,`−${Math.round(span*1000)} ms`,L,h-8,C.muted,'left'); cText(ctx,'click',xs(0),h-8,C.ink,'center'); cText(ctx,`+${Math.round(span*1000)} ms`,R,h-8,C.muted,'right'); }
+    // test signal
+    { const x=testSignal(S.sig), y=applyFilter(sos,x,S.zero); const n=x.length; const ctx=co.ctx,{w,h}=co; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h);
+      const t0=-0.5,t1=2.5; const L=50,R=w-12,T=30,B=h-28; const xs=t=>L+(t-t0)/(t1-t0)*(R-L); let mx=1; for(let i=0;i<n;i++){ const t=i/FL_FS-1; if(t>=t0&&t<=t1){ mx=Math.max(mx,Math.abs(x[i]),Math.abs(y[i])); } } const ys=v=>(T+B)/2-v/mx*(B-T)/2*0.92;
+      cTitle(ctx,'Before (grey) and after (teal) filtering',12,17); cText(ctx,`±${mx.toFixed(0)} µV`,R,17,C.muted,'right');
+      ctx.strokeStyle=C.line; ctx.beginPath(); ctx.moveTo(L,ys(0)); ctx.lineTo(R,ys(0)); ctx.stroke();
+      const ev=S.sig==='step'||S.sig==='spike'?0.5:0; ctx.setLineDash([3,3]); ctx.strokeStyle=C.ink; ctx.beginPath(); ctx.moveTo(xs(ev),T); ctx.lineTo(xs(ev),B); ctx.stroke(); ctx.setLineDash([]); cText(ctx,S.sig==='step'?'shift':S.sig==='spike'?'transient':S.sig==='erp'?'stimulus':'',xs(ev)+4,T+8,C.ink,'left');
+      const line=(arr,c,lw)=>{ ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.beginPath(); let f=true; for(let i=0;i<n;i++){ const t=i/FL_FS-1; if(t<t0||t>t1) continue; f?ctx.moveTo(xs(t),ys(arr[i])):ctx.lineTo(xs(t),ys(arr[i])); f=false; } ctx.stroke(); };
+      line(x,rgb(C.inkRGB,0.4),1.4); line(y,C.accent,2);
+      [-0.5,0,0.5,1,1.5,2].forEach(t=>cText(ctx,(t*1000)+'',xs(t),h-8,C.muted,'center')); cText(ctx,'ms',R,h-8,C.muted,'right');
+      let dmax=0, pre=0; for(let i=0;i<n;i++){ const t=i/FL_FS-1; if(t<t0||t>t1) continue; let d; if(S.sig==='eeg'){ d=Math.abs(y[i]-(x[i]-5*Math.sin(2*Math.PI*60*t))); } else d=Math.abs(y[i]-x[i]); if(d>dmax) dmax=d; if(t<ev-0.01 && S.sig!=='eeg') pre=Math.max(pre,Math.abs(y[i]-x[i])); }
+      $('#fl3d',root).textContent=S.sig==='eeg'?`${dmax.toFixed(1)} µV from the clean signal`:`${dmax.toFixed(1)} µV (${Math.round(dmax/mx*100)}% of the signal)`;
+      $('#fl3pre',root).textContent=S.sig==='eeg'?'n/a for ongoing EEG':pre>0.02*mx?`yes, up to ${pre.toFixed(2)} µV`:'no'; } }
+  bindSeg(root,'fl3t',v=>{ S.type=v; update(); }); bindSeg(root,'fl3ph',v=>{ S.zero=v==='zero'; update(); }); bindSeg(root,'fl3s',v=>{ S.sig=v; update(); }); bindSeg(root,'fl3o',v=>{ S.order=+v; update(); });
+  $('#fl3hp',root).oninput=e=>{ S.hpS=+e.target.value; update(); }; $('#fl3lp',root).oninput=e=>{ S.lp=+e.target.value; update(); }; $('#fl3q',root).oninput=e=>{ S.q=+e.target.value; update(); };
+  cf.onresize=ci.onresize=co.onresize=update; themeListeners.add(update); update();
+  return ()=>{ cf.destroy(); ci.destroy(); co.destroy(); themeListeners.delete(update); };
+}
+
+/* =========================================================================
+   M4 LAB 4: WHEN FILTERS CREATE EFFECTS (high-pass and slow ERPs)
+   ========================================================================= */
+function labHPArtifact(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Phase</span>${seg('ha4ph',[['zero','Zero-phase (offline)'],['causal','Causal (online)']],'zero')}<span class="grow"></span><span class="eyebrow">Steepness</span>${seg('ha4o',[['2','12 dB/octave'],['4','24 dB/octave']],'2')}</div>
+    <div class="split even">
+      <div class="stage scroll"><canvas id="ha4c" aria-label="Two conditions before and after filtering"></canvas></div>
+      <div class="stage scroll"><canvas id="ha4d" aria-label="Difference wave before and after filtering"></canvas></div>
+    </div>
+    <div class="controls"><div class="ctl"><label for="ha4hp">High-pass cutoff <output id="ha4hpo"></output></label><input type="range" id="ha4hp" min="0" max="100" step="0.1" value="43.5"></div>
+      <div class="ctl"><span class="lbl">Quick settings</span><div class="chips" id="ha4q"><button class="chip" data-v="0" type="button">0.01 Hz</button><button class="chip" data-v="43.5" type="button">0.1 Hz</button><button class="chip" data-v="64.2" type="button">0.3 Hz</button><button class="chip" data-v="80.2" type="button">0.7 Hz</button><button class="chip" data-v="87" type="button">1 Hz</button><button class="chip" data-v="100" type="button">2 Hz</button></div></div></div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Late positivity effect kept</span><span class="v" id="ha4keep">0</span></div>
+      <div class="readout"><span class="eyebrow">Artificial effect, 300–500 ms</span><span class="v" id="ha4art">0</span></div>
+      <div class="readout"><span class="eyebrow">Would it pass as an N400 effect?</span><span class="v" id="ha4n4">0</span></div>
+    </div>
+  </div>`;
+  const FS=250, PAD=40*FS, n=Math.round(1.4*FS), t=i=>i/FS-0.2; const g=(tt,m,s)=>Math.exp(-0.5*((tt-m)/s)*((tt-m)/s));
+  const base=i=>{ const tt=t(i); return -4*g(tt,0.1,0.025)+5*g(tt,0.2,0.04)+2*g(tt,0.32,0.06); };
+  const late=i=>{ const tt=t(i); return 5*g(tt,0.78,0.11); };
+  const A=Float64Array.from({length:n},(_,i)=>base(i)+late(i)), Bc=Float64Array.from({length:n},(_,i)=>base(i));
+  const S={hpS:43.5, zero:true, order:2}; const hp=()=>Math.pow(10,-2+2.3*S.hpS/100);
+  const cc=setupCanvas($('#ha4c',root),w=>Math.max(230,Math.min(280,w*0.66))), cd=setupCanvas($('#ha4d',root),w=>Math.max(230,Math.min(280,w*0.66)));
+  function filt(x){ const sos=designSOS({hp:hp(),order:S.order},FS); const p=new Float64Array(n+2*PAD); p.set(x,PAD); const y=S.zero?applyFilter(sos,p,true,0):applyFilter(sos,p,false,0); const out=y.slice(PAD,PAD+n); let b=0; const nb=Math.round(0.2*FS); for(let i=0;i<nb;i++) b+=out[i]; b/=nb; return out.map(v=>v-b); }
+  function plot(st,title,series,shade){ const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=40,R=w-12,T=30,B=h-28; const xs=tt=>L+(tt+0.2)/1.4*(R-L), ym=12; const ys=v=>(T+B)/2-clamp(v,-ym,ym)/ym*(B-T)/2;
+    cTitle(ctx,title,12,17); if(shade){ ctx.fillStyle=rgb(C.negRGB,0.1); ctx.fillRect(xs(0.3),T,xs(0.5)-xs(0.3),B-T); cText(ctx,'N400 window',xs(0.4),T+10,C.neg,'center',10); }
+    ctx.strokeStyle=C.line; ctx.lineWidth=1; [-10,0,10].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v)); ctx.lineTo(R,ys(v)); ctx.stroke(); cText(ctx,(v>0?'+':'')+v,L-6,ys(v)+4,C.muted,'right'); });
+    [0,0.4,0.8].forEach(tt=>cText(ctx,Math.round(tt*1000)+'',xs(tt),h-8,C.muted,'center')); cText(ctx,'ms',R,h-8,C.muted,'right'); cText(ctx,'µV, positive up',R,T-4,C.muted,'right');
+    series.forEach(([arr,c,lw,dash])=>{ ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.setLineDash(dash||[]); ctx.beginPath(); for(let i=0;i<n;i++){ const x=xs(t(i)), y=ys(arr[i]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); ctx.setLineDash([]); }); }
+  function update(){ const fA=filt(A), fB=filt(Bc); const dT=A.map((v,i)=>v-Bc[i]), dF=fA.map((v,i)=>v-fB[i]); const hz=hp();
+    $('#ha4hpo',root).textContent=hz<0.1?hz.toFixed(3)+' Hz':hz.toFixed(2)+' Hz';
+    plot(cc,'Two conditions: with (dark) and without (teal) a late positivity',[[A,rgb(C.inkRGB,0.3),1.2,[4,3]],[Bc,rgb(C.accentRGB,0.4),1.2,[4,3]],[fA,C.ink,2],[fB,C.accent,2]],false);
+    plot(cd,'Difference wave: true (dashed) and after filtering',[[dT,C.muted,1.4,[5,4]],[dF,C.pos,2.4]],true);
+    let pk=0,pkT=0; for(let i=0;i<n;i++){ if(t(i)>0.5&&t(i)<1.0) pk=Math.max(pk,dF[i]); if(t(i)>0.5&&t(i)<1.0) pkT=Math.max(pkT,dT[i]); }
+    let art=0, cnt=0; for(let i=0;i<n;i++){ if(t(i)>=0.3&&t(i)<=0.5){ art+=dF[i]; cnt++; } } art/=cnt;
+    $('#ha4keep',root).textContent=Math.round(pk/pkT*100)+'% of its true size'; $('#ha4art',root).textContent=(art>=0?'+':'')+art.toFixed(2)+' µV (true value 0)';
+    $('#ha4n4',root).textContent=art<-0.5?'yes: a spurious negativity':art<-0.2?'borderline':'no'; $('#ha4n4',root).style.color=art<-0.5?'var(--pos)':art<-0.2?'var(--warn)':'var(--ok)'; }
+  bindSeg(root,'ha4ph',v=>{ S.zero=v==='zero'; update(); }); bindSeg(root,'ha4o',v=>{ S.order=+v; update(); });
+  $('#ha4hp',root).oninput=e=>{ S.hpS=+e.target.value; update(); };
+  $('#ha4q',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; S.hpS=+b.dataset.v; $('#ha4hp',root).value=S.hpS; update(); });
+  cc.onresize=cd.onresize=update; themeListeners.add(update); update();
+  return ()=>{ cc.destroy(); cd.destroy(); themeListeners.delete(update); };
+}
+
+/* =========================================================================
+   M4 LAB 5: RECORDING CHAIN AND REPORTING
+   ========================================================================= */
+const CHAIN=[
+  {k:'scalp',name:'Scalp and electrodes',what:'Brain potentials, plus eye, muscle, sweat and movement signals, reach the electrodes. Electrode impedance and gel bridges shape what is picked up.',rev:'Not a filter, but nothing later can recover a poor contact.',doc:'Net or cap, sizes, impedance criteria.'},
+  {k:'amp',name:'Amplifier (hardware filters)',what:'An anti-aliasing low-pass filter removes frequencies too high for the sampling rate. Some systems also apply a hardware high-pass or are DC-coupled.',rev:'Irreversible. What the hardware removes is gone.',doc:'Hardware filter settings and whether the amplifier is DC-coupled.'},
+  {k:'adc',name:'Digitizer (sampling)',what:'The voltage is measured at fixed intervals. The sampling rate sets the Nyquist frequency; anything above it that survived the anti-aliasing filter would alias.',rev:'Irreversible. Aliasing cannot be undone, and frequencies above Nyquist are not recorded.',doc:'Sampling rate and resolution.'},
+  {k:'raw',name:'Raw file',what:'The recording as saved: continuous data, event markers and the recording reference.',rev:'Keep it unchanged. Everything after this point can be redone from it.',doc:'File format, where it is stored, the recording reference.'},
+  {k:'off',name:'Offline preprocessing',what:'High-pass, low-pass and notch filters, re-referencing and resampling, applied in software.',rev:'Reversible in practice: rerun from the raw file with different settings. Results still depend on the choice.',doc:'Filter type, cutoffs, order or transition band, zero-phase or causal, software and version, order of steps.'},
+  {k:'ana',name:'Analysis',what:'Epochs, averages, spectra and time-frequency analyses, each with its own windows and parameters.',rev:'Reversible from the preprocessed data.',doc:'Epoch windows, baseline, spectral and wavelet parameters.'}
+];
+function labChain(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">The recording chain</b><span class="grow"></span><span style="font-size:13px;color:var(--muted)">Click a stage</span></div>
+    <div class="chain" id="ch5">${CHAIN.map((c,i)=>`<button type="button" class="chain-step${i<3?' hw':''}" data-k="${c.k}" aria-pressed="${i===1}"><span class="n">${i+1}</span>${esc(c.name)}<small>${i<3?'fixed at recording':'redo from raw'}</small></button>`).join('<span class="chain-arrow" aria-hidden="true">→</span>')}</div>
+    <div class="note-box" id="ch5d"></div>
+  </div>
+  <div class="lab">
+    <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Write the methods paragraph</b></div>
+    <div class="controls">
+      <div class="ctl"><label for="mb_fs">Sampling rate</label><select id="mb_fs"><option>250</option><option selected>500</option><option>1000</option></select></div>
+      <div class="ctl"><label for="mb_aa">Hardware anti-aliasing low-pass (Hz)</label><input type="text" id="mb_aa" value="" placeholder="from the amplifier manual"></div>
+      <div class="ctl"><label for="mb_an">Main analysis</label><select id="mb_an"><option value="erp">ERPs</option><option value="spec">Resting spectra</option><option value="tf">Time-frequency</option></select></div>
+      <div class="ctl"><label for="mb_hp">Offline high-pass (Hz)</label><select id="mb_hp"><option value="">none</option><option>0.01</option><option>0.05</option><option selected>0.1</option><option>0.5</option><option>1</option></select></div>
+      <div class="ctl"><label for="mb_lp">Offline low-pass (Hz)</label><select id="mb_lp"><option value="">none</option><option selected>30</option><option>40</option><option>45</option><option>70</option><option>100</option></select></div>
+      <div class="ctl"><label for="mb_nt">Notch</label><select id="mb_nt"><option value="">none</option><option value="60">60 Hz</option></select></div>
+      <div class="ctl"><label for="mb_ty">Filter type</label><select id="mb_ty"><option value="fir">FIR (windowed sinc)</option><option value="iir">IIR (Butterworth)</option></select></div>
+      <div class="ctl"><label for="mb_ph">Phase</label><select id="mb_ph"><option value="zero">Zero-phase (non-causal)</option><option value="causal">Causal</option></select></div>
+      <div class="ctl"><label for="mb_or">Order or transition band</label><input type="text" id="mb_or" placeholder="e.g. 4th order, or 0.1 Hz transition"></div>
+      <div class="ctl"><label for="mb_sw">Software and version</label><input type="text" id="mb_sw" value="MNE-Python"></div>
+    </div>
+    <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:10px">
+      <div class="panel" style="background:var(--sunk)"><p id="mb_out" style="max-width:none"></p></div>
+      <ul class="list" id="mb_warn"></ul>
+      <div><button class="btn" id="mb_copy" type="button">Copy paragraph</button></div>
+      <textarea id="mb_fb" hidden readonly aria-label="Methods paragraph"></textarea>
+    </div>
+  </div>`;
+  const detail=k=>{ const c=CHAIN.find(x=>x.k===k); $('#ch5d',root).innerHTML=`<div style="display:flex;flex-direction:column;gap:8px"><b style="font-family:var(--f-display);font-size:17px">${esc(c.name)}</b><p>${esc(c.what)}</p><p><span class="eyebrow">Reversible?</span><br>${esc(c.rev)}</p><p><span class="eyebrow">Document</span><br>${esc(c.doc)}</p></div>`; };
+  $('#ch5',root).addEventListener('click',e=>{ const b=e.target.closest('.chain-step'); if(!b) return; $$('#ch5 .chain-step',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); detail(b.dataset.k); }); detail('amp');
+  const v=id=>$('#'+id,root).value.trim();
+  function build(){ const fs=+v('mb_fs'), hp=v('mb_hp'), lp=v('mb_lp'), nt=v('mb_nt'), ty=v('mb_ty'), ph=v('mb_ph'), or=v('mb_or'), aa=v('mb_aa'), sw=v('mb_sw'), an=v('mb_an');
+    const parts=[]; parts.push(`EEG was recorded at ${fs} Hz${aa?` with a hardware anti-aliasing low-pass filter at ${aa} Hz`:''}.`);
+    const fl=[]; if(hp) fl.push(`a high-pass filter at ${hp} Hz`); if(lp) fl.push(`a low-pass filter at ${lp} Hz`); if(nt) fl.push(`a notch filter at ${nt} Hz`);
+    if(fl.length) parts.push(`Offline, the continuous data were filtered with ${fl.join(', ').replace(/, ([^,]*)$/,' and $1')}, using ${ph==='zero'?'zero-phase (forward and backward) ':'causal '}${ty==='fir'?'FIR (windowed sinc)':'IIR Butterworth'} filters${or?` (${or})`:''}${sw?` in ${sw}`:''}.`);
+    else parts.push('No offline filters were applied.');
+    parts.push(`Filters were applied to the continuous data before epoching.`);
+    $('#mb_out',root).textContent=parts.join(' ');
+    const W=[]; if(lp && +lp>=fs/2) W.push(`The low-pass cutoff (${lp} Hz) is at or above the Nyquist frequency (${fs/2} Hz).`);
+    if(an==='erp' && hp && +hp>0.1) W.push(`A high-pass above 0.1 Hz can shrink slow ERP components and create artificial effects (Lab 4). Justify it or lower it.`);
+    if(nt) W.push('A notch removes real activity near 60 Hz and can ring. Fix line noise at the source first, and report why the notch was needed.');
+    if(ph==='causal') W.push('Causal filters shift latencies. Report it, and avoid comparing latencies across differently filtered data.');
+    if(!or) W.push('Add the filter order or transition band; cutoffs alone do not define a filter.');
+    if(!aa) W.push('Add the hardware anti-aliasing setting from the amplifier documentation.');
+    if(an!=='erp' && hp && +hp>=1) W.push('A 1 Hz high-pass removes delta and distorts the low end of the spectrum.');
+    $('#mb_warn',root).innerHTML=W.length?W.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>No obvious problems. Check the paragraph against your protocol.</li>'; }
+  root.addEventListener('input',e=>{ if(e.target.closest('.controls')) build(); }); root.addEventListener('change',e=>{ if(e.target.closest('.controls')) build(); });
+  $('#mb_copy',root).onclick=async()=>{ const txt=$('#mb_out',root).textContent, b=$('#mb_copy',root); try{ await navigator.clipboard.writeText(txt); b.textContent='Copied'; }catch(err){ const ta=$('#mb_fb',root); ta.hidden=false; ta.value=txt; ta.select(); b.textContent='Select the text below and copy it'; } setTimeout(()=>b.textContent='Copy paragraph',2500); };
+  build();
+}
+
+/* =========================================================================
+   M4 PYTHON DEMONSTRATIONS
+   ========================================================================= */
+function pythonPage(page){
+  const block=(id,title,intro,code,out)=>`<section class="panel" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h3 style="flex:1;min-width:220px">${title}</h3><button class="btn" data-copy="${id}" type="button">Copy code</button></div>
+    <p style="color:var(--muted);max-width:72ch">${intro}</p><div class="tbl-wrap"><pre class="code" id="${id}">${esc(code)}</pre></div><span class="eyebrow">Expected printout</span><pre class="code out">${esc(out)}</pre></section>`;
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Module 4 · Code</span><h1>Python demonstrations</h1>
+      <div class="prose"><p class="lead">Two short scripts that reproduce the labs with real tools. They use NumPy, SciPy, Matplotlib and MNE-Python, and were tested with MNE-Python 1.13. Install with <span class="mono">pip install mne</span>, run each script, then compare its printout with the one shown.</p></div></header>
+    ${block('py1','Demonstration 1: sampling, aliasing and spectra','Samples a 10 Hz plus 60 Hz signal at 250 and 100 Hz, with and without an anti-aliasing filter, then builds a two-minute signal and reads its spectrum with Welch’s method. Pairs with Labs 1 and 2.',PY_DEMO1,"250 Hz, no anti-aliasing filter        Nyquist = 125.0 Hz; peaks at [10. 60.] Hz\n100 Hz, no anti-aliasing filter        Nyquist =  50.0 Hz; peaks at [10. 40.] Hz\n100 Hz with anti-aliasing filter       Nyquist =  50.0 Hz; peaks at [10.] Hz\nLargest peak above 20 Hz: 60.0 Hz (line noise)")}
+    ${block('py2','Demonstration 2: filters and a slow ERP component','Builds a continuous recording with a slow late positivity after each event, inspects a 1 Hz high-pass filter, then filters with several cutoffs before epoching and averaging. Pairs with Labs 3 and 4.',PY_DEMO2,"unfiltered         peak  5.23 µV; dip at 200-400 ms  0.09 µV\nhigh-pass 0.1 Hz   peak  5.23 µV; dip at 200-400 ms  0.09 µV\nhigh-pass 0.5 Hz   peak  4.99 µV; dip at 200-400 ms -0.06 µV\nhigh-pass 1.0 Hz   peak  3.93 µV; dip at 200-400 ms -0.72 µV")}
+    <section class="callout"><b>Going further</b><span style="color:var(--muted)">Change the cutoffs, switch <span class="mono">phase="zero"</span> to <span class="mono">phase="minimum"</span> (causal), or replace the simulated data with one of our own recordings loaded with <span class="mono">mne.io.read_raw_egi</span> or <span class="mono">mne.io.read_raw</span>.</span></section>`;
+  page.addEventListener('click',async e=>{ const b=e.target.closest('[data-copy]'); if(!b) return; const pre=$('#'+b.dataset.copy,page); try{ await navigator.clipboard.writeText(pre.textContent); b.textContent='Copied'; }catch(err){ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected; press Ctrl+C'; } setTimeout(()=>b.textContent='Copy code',2500); });
+}
+
+/* =========================================================================
+   MODULE 4 PAGES
+   ========================================================================= */
+const QUIZ4=[
+  {q:"A recording is sampled at 500 Hz. What is the Nyquist frequency?", o:["500 Hz","1000 Hz","250 Hz","50 Hz"], a:2, why:"The Nyquist frequency is half the sampling rate. Anything above 250 Hz cannot be represented at 500 Hz.", link:"sampling"},
+  {q:"60 Hz line noise is sampled at 100 Hz with no anti-aliasing filter. Where does it appear?", o:["At 60 Hz","At 40 Hz","It disappears","At 120 Hz"], a:1, why:"Frequencies above Nyquist (50 Hz) fold back: 100 − 60 = 40 Hz. It now sits inside the EEG range and looks like real activity.", link:"sampling"},
+  {q:"Why is anti-aliasing done in hardware, before digitizing?", o:["It is cheaper","After sampling, aliased energy is mixed with real activity at the same frequency and cannot be separated","Software filters cannot remove high frequencies","It improves the reference"], a:1, why:"Once a 150 Hz signal has folded to 100 Hz, nothing in the samples distinguishes it from true 100 Hz activity. Only a filter before sampling can prevent it.", link:"chain"},
+  {q:"True or false: filtering just removes noise.", o:["True","False"], a:1, why:"False. A filter changes everything in its stopband and transition band, signal included, and signal and noise often share frequencies.", link:"filters"},
+  {q:"True or false: a 60 Hz notch filter is harmless.", o:["True","False"], a:1, why:"False. It removes real activity near 60 Hz and can ring after sharp events. Fix line noise at the source first.", link:"filters"},
+  {q:"True or false: a higher sampling rate always gives better data.", o:["True","False"], a:1, why:"False. It gives access to higher frequencies and finer timing, at the cost of larger files, and adds nothing for slow signals.", link:"sampling"},
+  {q:"A 1 Hz high-pass filter is applied to data with a slow late positivity. What can happen?", o:["Nothing; the positivity is above 1 Hz","The positivity shrinks, and opposite-polarity deflections can appear nearby, sometimes looking like a real effect","The positivity grows","Only the latency changes"], a:1, why:"A high-pass filter removes slow parts of the waveform. With zero-phase filtering, the missing slow component shows up as negative dips before and after the positivity, which can look like an N400 effect (Lab 4).", link:"hpartifact"},
+  {q:"True or false: if a filter makes the plot look clean, it is correct.", o:["True","False"], a:1, why:"False. A clean plot says nothing about distortion. Check the filter's frequency and impulse responses and compare with less filtered data.", link:"filters"}
+];
+PAGES.m4=(page)=>{
+  const objs=["Explain sampling and aliasing, state the Nyquist frequency, and explain why anti-aliasing is done in hardware before digitization.","Describe a signal as a sum of sinusoids and read a power spectrum at a conceptual level, including line noise and the 1/f shape.","Explain what high-pass, low-pass, band-pass and notch filters do, both in frequency terms and in terms of waveform shape over time.","Describe filter trade-offs: transition bandwidth, ringing, and phase distortion.","Explain why aggressive high-pass filtering can distort slow ERP components and create effects that were not in the brain.","Predict the effect of a given filter on a given waveform before applying it."];
+  const outline=[
+    ["primer","Optional primer","Pre-test, then build signals from sine waves. Skip it if you score 4 or 5."],
+    ["sampling","Sampling and aliasing","The sampling rate sets the Nyquist frequency; anything above it folds back and cannot be fixed after recording."],
+    ["spectrum","Reading a power spectrum","The 1/f decline, the line-noise peak, broad peaks like alpha, and how window length trades resolution for stability."],
+    ["filters","Filters in frequency and time","Every filter is also an operation on the waveform: ringing, smearing, and phase shifts."],
+    ["hpartifact","When filters create effects","Aggressive high-pass filtering shrinks slow components and creates effects that were not in the brain."],
+    ["chain","Recording chain and reporting","Where each filter happens, which choices are reversible, and how to report them."],
+    ["python","Python demonstrations","The same ideas in MNE-Python."]
+  ];
+  const M=modOf('m4');
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Theory Track · Module 4</span><h1>Signal fundamentals</h1>
+      <p class="lead" style="max-width:68ch">${esc(M.summary)}</p>
+      <div class="meta-row"><span><b>Optional primer</b> 60 to 90 min</span><span><b>Prep</b> 45 to 60 min</span><span><b>Discussion</b> 60 min</span></div></header>
+    <section class="panel"><h3>Learning objectives</h3><p style="color:var(--muted);font-size:13.5px;margin-bottom:8px">Tick each one when you can explain it to a colleague without notes.</p><div class="obj" id="objs">${objs.map((o,i)=>`<label><input type="checkbox" data-i="${i}" ${store.data.obj[keyFor('m4',i)]?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></section>
+    <section class="panel"><h3>Explainer outline</h3><div class="outline">${outline.map(([id,t,d],i)=>`<a href="#${id}" data-go="${id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${t}</b><span class="d">${d}</span></span><span class="tag">${esc(SEC(id).kind)}</span></a>`).join('')}</div></section>
+    <section class="panel"><h3>Prep reading</h3>
+      <div class="reading"><span class="eyebrow">Core</span><i>Analyzing Neural Time Series Data</i><span>Cohen (2014), MIT Press. Sections 6.6 (which sampling rate), 11.1 to 11.4 and 11.8 (Fourier ideas), 14.3 to 14.6 (filter types, construction and checking) and 9.2 (filtering ERPs). Concepts only; skip the code.</span></div>
+      <div class="reading"><span class="eyebrow">Optional deeper</span><i>Digital filter design for electrophysiological data: a practical approach</i><span>Widmann, Schröger and Maess (2015), Journal of Neuroscience Methods, 250, 34–46.</span></div>
+      <div class="reading"><span class="eyebrow">Optional deeper</span><i>How inappropriate high-pass filters can produce artifactual effects and incorrect conclusions in ERP studies of language and cognition</i><span>Tanner, Morgan-Short and Luck (2015), Psychophysiology. <a href="https://doi.org/10.1111/psyp.12437" target="_blank" rel="noopener">doi.org/10.1111/psyp.12437</a></span></div>
+      <div class="reading"><span class="eyebrow">For trainers</span><i>An Introduction to the Event-Related Potential Technique</i><span>Luck. The chapter on filtering.</span></div>
+    </section>
+    <section class="panel"><h3>Common misconceptions</h3><div class="grid2">
+      <div class="callout"><b>"Filtering just removes noise."</b><span style="color:var(--muted)">It also changes the signal of interest, and noise and signal often overlap in frequency.</span></div>
+      <div class="callout"><b>"A notch filter at 60 Hz is harmless."</b><span style="color:var(--muted)">It removes real activity near that frequency and can ring, so fix line noise at the source first.</span></div>
+      <div class="callout"><b>"A higher sampling rate always gives better data."</b><span style="color:var(--muted)">It gives higher frequencies and finer timing, at the cost of larger files and no benefit for slow signals.</span></div>
+      <div class="callout"><b>"If a filter makes the plot look clean, it is correct."</b><span style="color:var(--muted)">A clean plot says nothing about distortion.</span></div></div></section>
+    <section class="callout"><b>How the labs are built</b><span style="color:var(--muted)">Filters in the labs are Butterworth designs built from second-order sections, applied either once (causal) or forward and backward (zero-phase). Analysis packages such as MNE-Python default to FIR filters, which behave similarly in these respects; the Python demonstrations use them. Signals are simulated.</span></section>
+    <section class="related" id="related" hidden></section>`;
+  $('#objs',page).addEventListener('change',e=>{ store.data.obj[keyFor('m4',e.target.dataset.i)]=e.target.checked; store.save(); updateProgress(); });
+  return renderRelated($('#related',page),'m4','m4');
+};
+PAGES.primer=primerPage;
+PAGES.sampling=labPage(SEC('sampling'),
+  `<p class="lead">Sampling turns a continuous voltage into numbers at fixed intervals. The sampling rate sets the highest frequency that can be represented: half the rate, the Nyquist frequency. Anything faster folds back and masquerades as a slower frequency. This cannot be fixed after recording, which is why the amplifier filters before digitizing.</p>`,
+  labSampling,
+  ["Start with 60 Hz line noise at 100 Hz. The samples trace out a slower wave; read its frequency.","Drag the signal frequency from 1 to 300 Hz at 250 Hz sampling and follow the dot on the folding diagram.","Turn on the anti-aliasing filter and repeat. Note what reaches the digitizer above one third of the sampling rate."],
+  "The sampling rate is a promise about which frequencies the data can hold. Choose it for the fastest activity you need, with room for the anti-aliasing filter's transition band. Aliasing is irreversible; filter choices made offline can be redone from the raw file.");
+PAGES.spectrum=labPage(SEC('spectrum'),
+  `<p class="lead">Any waveform is a sum of sinusoids with different frequencies, amplitudes and phases. A power spectrum shows how much of each frequency is present. Learn to read its common features, and see how the window length used to estimate it trades frequency resolution against stability.</p>`,
+  labSpectrum,
+  ["With the defaults, find the 1/f decline, the alpha peak and the narrow line-noise peak. Switch the power axis to Linear and see what disappears.","Add Muscle, then Slow drift, then Eye blinks. Note where each one lands in the spectrum.","Change the window from 0.5 s to 8 s. Watch resolution sharpen and the estimate get noisier as fewer windows are averaged."],
+  "A spectrum is a summary, not a picture of brain rhythms alone. Artifacts have spectral signatures too: line noise is narrow, muscle is broad and high, drift and blinks pile up at the low end. Read spectra on a log power axis, and report the window length and averaging used.");
+PAGES.filters=labPage(SEC('filters'),
+  `<p class="lead">A filter is described by what it does to frequencies, but it is also an operation on the waveform over time. Sharp edges and large events smear and ring. A high-pass filter turns a sustained shift into a transient that returns to baseline. Steeper filters have narrower transition bands but ring more, and causal filters shift timing.</p>`,
+  labFilters,
+  ["High-pass with Sustained shift: raise the cutoff and watch the shift decay back to zero. Switch to Causal and compare.","Low-pass at 30 Hz with Sharp transient: compare Gentle and Steep, and look for ringing before the event in Zero-phase.","Notch with EEG with 60 Hz noise: make the notch narrow, then wide, and compare the gain at 60 Hz with the distortion."],
+  "Look at the filter, not just the cutoff. The frequency response shows what is removed; the impulse response shows what happens to every sharp event in your data. Zero-phase filters keep latencies but spread changes in both directions in time, so effects can appear before an event. Causal filters never act before an event but delay and reshape it.");
+PAGES.hpartifact=labPage(SEC('hpartifact'),
+  `<p class="lead">Two conditions differ only in a slow late positivity. Nothing differs at 300 to 500 ms. Raise the high-pass cutoff and watch the difference wave: the late effect shrinks, and an opposite-polarity deflection appears in the N400 window. With real data, that could be published as an N400 effect.</p>`,
+  labHPArtifact,
+  ["Start at 0.1 Hz, then try 0.3, 0.7 and 1 Hz. Read the artificial effect in the N400 window each time.","Switch to 24 dB/octave and compare. Then switch to Causal and see where the distortion moves.","Return to 0.01 Hz and confirm the difference wave matches the truth."],
+  "High-pass filtering removes the slow parts of a component. What is removed has to go somewhere in time, so it shows up as opposite-polarity deflections around the component. For ERPs, cutoffs of about 0.1 Hz or lower are widely recommended; higher cutoffs need a justification and a check that effects survive with gentler filtering.");
+PAGES.chain=(page)=>{
+  page.innerHTML=`<header class="head"><span class="eyebrow">Module 4 · Lab 5</span><h1>Recording chain and reporting</h1>
+    <div class="prose"><p class="lead">Filtering happens at several points between the scalp and the analysis. Some choices are fixed at recording time and cannot be undone; others can be redone from the raw file. Because filter choices can create or erase effects, the lab fixes them in the protocol and reports them with the rationale.</p></div></header>
+    <div id="labRoot" style="display:flex;flex-direction:column;gap:16px"></div><section class="related" id="related" hidden></section>`;
+  labChain($('#labRoot',page)); return renderRelated($('#related',page),'m4','chain'); };
+PAGES.python=pythonPage;
+PAGES['m4-check']=quizPage('m4', QUIZ4, "Eight questions from the module's objectives and misconceptions. Each answer links back to the lab that shows it.");
+PAGES['m4-discussion']=discussionPage('m4', [
+  ["Why can aliasing not be undone after the fact, while some filter distortions can be avoided at analysis time?","chain","Lab 5"],
+  ["Two labs filter the same data differently and report opposite effects. How would you decide which analysis to trust?","hpartifact","Lab 4"],
+  ["Which of our own tasks (resting state, ERP, active) is most sensitive to high-pass filter choice, and why?","hpartifact","Lab 4"],
+  ["Where in the recording chain does each type of filtering happen, and which choices are reversible?","chain","Lab 5"],
+  ["Check for understanding: explain to a colleague why a stronger high-pass filter can make a slow ERP component look smaller and sometimes create an opposite-polarity deflection nearby.","hpartifact","Lab 4"]]);
+
 function plannedPage(mod){
   return (page)=>{
     page.innerHTML=`
@@ -2117,8 +3318,8 @@ COURSE.modules.filter(m=>m.status!=='live').forEach(m=>PAGES[m.id]=plannedPage(m
    NAVIGATION
    ========================================================================= */
 const ORDER=[...LIVE().flatMap(m=>m.sections.map(s=>s.id)),'media'];
-const QUIZZES={m1:QUIZ, m2:(typeof QUIZ2!=='undefined'?QUIZ2:[])};
-const NOBJ={m1:5, m2:6};
+const QUIZZES={m1:QUIZ, m2:QUIZ2, m3:QUIZ3, m4:QUIZ4};
+const NOBJ={m1:5, m2:6, m3:6, m4:6};
 function titleOf(id){ const s=SEC(id); if(s){ const m=modOf(id); return s.title==='Overview'?'Module '+m.n+' · '+m.title:s.title; } if(id==='media') return 'Slides and videos'; const m=COURSE.modules.find(x=>x.id===id); return m?m.title:''; }
 let navMod='m1';
 function renderNav(cur){

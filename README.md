@@ -1,7 +1,7 @@
 # EEG Fellows Training
 
 Open-source interactive training platform for the lab's EEG fellows program.
-Theory Track, Module 1 (Origin of the EEG signal) and Module 2 (Volume conduction, source problems, reference and montage).
+Theory Track, Modules 1 to 4: Origin of the EEG signal; Volume conduction, source problems, reference and montage; Applications; Signal fundamentals.
 
 The whole site is one file, `index.html`, with no build step and no dependencies
 beyond Google Fonts and (for PDF slides only) pdf.js from cdnjs.
@@ -34,6 +34,37 @@ beyond Google Fonts and (for PDF slides only) pdf.js from cdnjs.
 | Reading a scalp channel | Synthesis, checklist, what to report, misconceptions |
 | Misconceptions check | 8-question quiz |
 | Discussion | The four seminar questions with private notes |
+
+## What is in Module 3
+
+| Section | What it does |
+|---|---|
+| Overview | Objectives, explainer outline, prep readings |
+| Lab 1: EEG among imaging methods | EEG, MEG, ECoG, microelectrodes, fMRI, PET and fNIRS by time and space resolution, with filters and a comparison table |
+| Lab 2: Brain rhythms | Simulated EEG from known generators in seven states (eyes closed/open, movement, arithmetic, drowsy, N2, N3); trace, spectrum and band topography |
+| Lab 3: Resting state and task designs | Peak alpha frequency reliability versus recording length; P3 averaging noise versus trial count (1/√N) |
+| Lab 4: Evoked and induced activity | Single trials, ERP, and total, phase-locked and non-phase-locked time-frequency power (Morlet wavelets); latency jitter and phase clustering |
+| Lab 5: Applications explorer | 22 clinical, pain, cognitive and motor uses, filtered by evidence level (standard clinical, FDA-cleared aid, research), with schematics |
+| Your mental map | Interactive concept map of Modules 1 to 3 with notes, self-checks, custom concepts and outline export |
+| Misconceptions check | 8-question quiz |
+| Discussion | Four seminar questions with private notes |
+
+## What is in Module 4
+
+| Section | What it does |
+|---|---|
+| Overview | Objectives, outline, readings, common misconceptions |
+| Optional primer | Five-question pre-test (score 4 or 5 to skip), then a sum-of-sines builder with a spectrum and a "listen" button |
+| Lab 1: Sampling and aliasing | Samples of a sine at 100 to 1000 Hz, the folding diagram, and an optional anti-aliasing filter |
+| Lab 2: Reading a power spectrum | Welch spectrum of a simulated recording with toggles for alpha, line noise, muscle, drift and blinks; window length versus resolution |
+| Lab 3: Filters in frequency and time | High-pass, low-pass, band-pass and notch (Butterworth sections); frequency response, impulse response, and effects on a step, a transient, an ERP and EEG; zero-phase versus causal |
+| Lab 4: When filters create effects | Two conditions that differ only in a slow late positivity; high-pass cutoffs from 0.01 to 2 Hz create a spurious N400-window effect |
+| Lab 5: Recording chain and reporting | Where each filter happens and what is reversible, plus a methods-paragraph builder with warnings |
+| Python demonstrations | The two scripts in `python/`, with expected output |
+| Misconceptions check | 8-question quiz |
+| Discussion | Four seminar questions and the check-for-understanding prompt |
+
+The scripts in `python/` need `pip install mne` and were tested with MNE-Python 1.13.
 
 Models are deliberately simple (point sources and dipoles in a uniform medium,
 relative units). Module 1 leaves out the skull. Module 2 approximates it as a spatial blur plus attenuation and uses spherical splines (Perrin et al., m = 4) for maps and the surface Laplacian. Geodesic layouts are illustrative; use the net's sensor file for analysis.
