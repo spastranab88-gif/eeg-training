@@ -1,6 +1,11 @@
-<title>EEG Fellows Training</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG Fellows Training</title><meta name="claude:search" content="An interactive course website for training EEG fellows, with four theory modules and two practical modules on recording and analyzing EEG. Learners work through simulation labs such as a 3D head with electrodes, impedance maps, artifact identification, ICA and filter explorers, plus quizzes, discussion notes and a slides and video library. It resembles an online course or e-learning textbook with a sidebar of modules.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Open-source interactive training platform for EEG fellows. Theory Track, Modules 1 to 4.">
+<meta name="description" content="Open-source interactive training platform for EEG fellows: four theory modules and two practical modules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -241,6 +246,23 @@ input[type=text], input[type=url], select{border:1px solid var(--line); border-r
 }
 @media (max-width:640px){ .grid2,.grid3,.tri{grid-template-columns:minmax(0,1fr)} .tri > .stage + .stage{border-left:0; border-top:1px solid var(--line)} }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+.tl{display:flex; gap:6px; padding:14px 16px; overflow-x:auto}
+.tl-step{position:relative; min-width:104px; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:8px 10px 12px; display:flex; flex-direction:column; gap:2px; overflow:hidden; color:var(--ink)}
+.tl-step b{font-size:12.5px; line-height:1.25}
+.tl-step small{color:var(--muted); font:500 11.5px var(--f-mono)}
+.tl-step i{position:absolute; left:0; bottom:0; height:4px; background:var(--ok)}
+.tl-step.on{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--pos)} .dot.low{background:var(--neg)}
+.pipe{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.pipe li{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:6px 8px; background:var(--surface)}
+.pipe li.bad{border-color:var(--warn); background:color-mix(in srgb, var(--warn) 9%, var(--surface))}
+.pipe .n{font:600 12px var(--f-mono); color:var(--muted); width:20px; text-align:right}
+.pipe .t{flex:1; font-size:14px}
+.pipe .mv{display:flex; gap:4px}
+.pipe .mv .btn{padding:4px 10px; min-height:0}
+[hidden]{display:none !important}
 </style>
 
 <div class="topbar">
@@ -251,7 +273,7 @@ input[type=text], input[type=url], select{border:1px solid var(--line); border-r
   <aside class="side" id="side" aria-label="Course contents">
     <div class="brand">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><path d="M4 19h5l2-6 3 12 3-17 3 14 2-5h8" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b>EEG Fellows Training</b><span>Theory Track</span></div>
+      <div><b>EEG Fellows Training</b><span>Theory and practical tracks</span></div>
     </div>
     <nav class="nav nav-group" id="nav"></nav>
     <div class="side-foot">
@@ -326,12 +348,36 @@ const COURSE = {
         {id:"m4-check",  title:"Misconceptions check", kind:"Quiz"},
         {id:"m4-discussion", title:"Discussion", kind:"Seminar"}
       ]},
-    { id:"p1", n:"P1", title:"Practical: EEG data collection", status:"planned",
-      summary:"Hands-on recording with the lab's nets and protocols.", points:["Net application and impedance","Recording protocols and documentation"]},
-    { id:"p2", n:"P2", title:"Practical: EEG analysis", status:"planned",
-      summary:"Preprocessing and analysis pipelines in MNE-Python.", points:["Preprocessing and artifact handling","Spectral and ERP analysis"]}
+    { id:"p1", n:"P1", title:"Practical: EEG data collection", status:"live", debrief:true,
+      summary:"Recording good data is a skill learned by doing. These labs rehearse each part of a session with the lab's high-density saline nets, so supervised practice can focus on the participant and the details.",
+      sections:[
+        {id:"p1",        title:"Overview", kind:"Start here"},
+        {id:"session",   title:"Session timeline", kind:"Lab 1"},
+        {id:"vertex",    title:"Measuring the head", kind:"Lab 2"},
+        {id:"impedance", title:"Impedance check", kind:"Lab 3"},
+        {id:"rawsignal", title:"Reading the live signal", kind:"Lab 4"},
+        {id:"markers",   title:"Tasks and event markers", kind:"Lab 5"},
+        {id:"runsheet",  title:"Session run sheet", kind:"Tool"},
+        {id:"p1-check",  title:"Knowledge check", kind:"Quiz"},
+        {id:"p1-discussion", title:"Debrief", kind:"Debrief"}
+      ]},
+    { id:"p2", n:"P2", title:"Practical: EEG analysis", status:"live", debrief:true,
+      summary:"Turning a recording into a result takes a sequence of decisions, each of which can change the answer. These labs walk through a standard MNE-Python pipeline for the lab's recordings and the reasons behind each step.",
+      sections:[
+        {id:"p2",          title:"Overview", kind:"Start here"},
+        {id:"pipeline",    title:"Building a pipeline", kind:"Lab 1"},
+        {id:"badchannels", title:"Bad channels", kind:"Lab 2"},
+        {id:"ica",         title:"ICA for artifacts", kind:"Lab 3"},
+        {id:"epochs",      title:"Epochs and rejection", kind:"Lab 4"},
+        {id:"measures",    title:"Choosing a measure", kind:"Lab 5"},
+        {id:"p2-code",     title:"Python scripts", kind:"Code"},
+        {id:"p2-check",    title:"Knowledge check", kind:"Quiz"},
+        {id:"p2-discussion", title:"Debrief", kind:"Debrief"}
+      ]}
   ]
 };
+function modName(m){ return typeof m.n==='number'?'Module '+m.n:'Practical '+String(m.n).slice(1); }
+function shortT(m){ return m.title.replace('Practical: ',''); }
 const STATIC_MEDIA = [
   /* Example for a self-hosted copy:
   { module:"m1", section:"membrane", kind:"slides", title:"Session 1 slides", src:"media/m1-session1.pdf" },
@@ -357,7 +403,7 @@ const C = {};
 function hexRGB(h){ h=h.trim().replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
 function readColors(){
   const cs=getComputedStyle(document.documentElement);
-  ['bg','surface','sunk','ink','muted','line','accent','pos','neg','neutral'].forEach(k=>{ C[k]=cs.getPropertyValue('--'+k).trim(); C[k+'RGB']=hexRGB(C[k]); });
+  ['bg','surface','sunk','ink','muted','line','accent','pos','neg','neutral','ok','warn'].forEach(k=>{ C[k]=cs.getPropertyValue('--'+k).trim(); C[k+'RGB']=hexRGB(C[k]); });
 }
 readColors();
 const themeListeners = new Set();
@@ -1145,7 +1191,7 @@ function kindOf(file){
 }
 const KIND_LABEL={slides:'Slides · PDF',video:'Video',image:'Image',link:'Link'};
 function fmtSize(b){ if(!b) return ''; return b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB'; }
-function sectionTitle(mod,sec){ const m=COURSE.modules.find(x=>x.id===mod); if(!m) return ''; if(!sec||sec==='general') return 'Module '+m.n+' · general'; const s=(m.sections||[]).find(x=>x.id===sec); return 'Module '+m.n+' · '+(s?s.title:sec); }
+function sectionTitle(mod,sec){ const m=COURSE.modules.find(x=>x.id===mod); if(!m) return ''; if(!sec||sec==='general') return modName(m)+' · general'; const s=(m.sections||[]).find(x=>x.id===sec); return modName(m)+' · '+(s?s.title:sec); }
 function mediaCard(m){
   return `<button class="mcard" type="button" data-mid="${esc(m.id)}"><span class="kind ${esc(m.kind)}">${esc(KIND_LABEL[m.kind]||m.kind)}</span><b>${esc(m.title||'Untitled')}</b><small>${esc(sectionTitle(m.module,m.section))}${m.sizeBytes?' · '+fmtSize(m.sizeBytes):''}${m.local?' · this session only':''}</small></button>`;
 }
@@ -1227,7 +1273,7 @@ function labPage(sec, intro, mount, tryList, key){
   return (page)=>{
     const mod=modOf(sec.id);
     page.innerHTML=`
-      <header class="head"><span class="eyebrow">Module ${mod.n} · ${esc(sec.kind)}</span><h1>${esc(sec.title)}</h1><div class="prose">${intro}</div></header>
+      <header class="head"><span class="eyebrow">${modName(mod)} · ${esc(sec.kind)}</span><h1>${esc(sec.title)}</h1><div class="prose">${intro}</div></header>
       <div id="labRoot" style="display:flex;flex-direction:column;gap:16px"></div>
       <div class="grid2">
         <div class="panel try"><h3>Try this</h3><ol>${tryList.map(t=>`<li>${t}</li>`).join('')}</ol></div>
@@ -1333,7 +1379,7 @@ function quizPage(mod, QZ, lead){
   return (page)=>{
   const ans=quizStore(mod); const M=modOf(mod);
   page.innerHTML=`
-    <header class="head"><span class="eyebrow">Module ${M.n} · Quiz</span><h1>Misconceptions check</h1>
+    <header class="head"><span class="eyebrow">${modName(M)} · Quiz</span><h1>Misconceptions check</h1>
       <div class="prose"><p class="lead">${lead}</p></div>
       <div style="display:flex;gap:16px;align-items:center"><span class="score" id="qScore"></span><button class="btn" id="qReset" type="button">Start over</button></div></header>
     <section class="panel" id="qList">${QZ.map((q,i)=>`
@@ -1356,7 +1402,7 @@ function discussionPage(mod, Q){
   return (page)=>{
   const M=modOf(mod);
   page.innerHTML=`
-    <header class="head"><span class="eyebrow">Module ${M.n} · Seminar (60 min)</span><h1>Discussion</h1>
+    <header class="head"><span class="eyebrow">${modName(M)} · ${M.debrief?'Debrief':'Seminar (60 min)'}</span><h1>Discussion</h1>
       <div class="prose"><p class="lead">Draft your thinking before the session. Notes are private and saved in this browser only.</p></div></header>
     ${Q.map(([q,l,k],i)=>`<section class="panel" style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap"><h3 style="flex:1;min-width:240px">${esc(q)}</h3><a class="btn" href="#${l}" data-go="${l}">Revisit ${esc(k)}</a></div>
@@ -1383,7 +1429,7 @@ PAGES.media=(page)=>{
       <h3>Add to the library</h3>
       <div class="controls" style="padding:0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
         <div class="ctl"><label for="mTitle">Title</label><input type="text" id="mTitle" placeholder="e.g. Session 1 slides"></div>
-        <div class="ctl"><label for="mMod">Module</label><select id="mMod">${mods.map(m=>`<option value="${m.id}">Module ${m.n}: ${esc(m.title)}</option>`).join('')}</select></div>
+        <div class="ctl"><label for="mMod">Module</label><select id="mMod">${mods.map(m=>`<option value="${m.id}">${modName(m)}: ${esc(shortT(m))}</option>`).join('')}</select></div>
         <div class="ctl"><label for="mSec">Section</label><select id="mSec"></select></div>
       </div>
       <div class="empty drop" id="mDrop" style="margin-top:14px">
@@ -1397,7 +1443,7 @@ PAGES.media=(page)=>{
       </div>
       <div id="mStatus" style="margin-top:10px"></div>
     </section>
-    <div class="chips" id="mFilter"><button class="chip" data-f="all" aria-pressed="true" type="button">All modules</button>${mods.map(m=>`<button class="chip" data-f="${m.id}" type="button">Module ${m.n}</button>`).join('')}</div>
+    <div class="chips" id="mFilter"><button class="chip" data-f="all" aria-pressed="true" type="button">All modules</button>${mods.map(m=>`<button class="chip" data-f="${m.id}" type="button">${modName(m)}</button>`).join('')}</div>
     <section id="mGrid"></section>`;
   const secSel=$('#mSec',page), modSel=$('#mMod',page);
   function fillSecs(){ const m=mods.find(x=>x.id===modSel.value); secSel.innerHTML=`<option value="general">General</option>`+(m.sections||[]).map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join(''); }
@@ -3301,6 +3347,773 @@ PAGES['m4-discussion']=discussionPage('m4', [
   ["Where in the recording chain does each type of filtering happen, and which choices are reversible?","chain","Lab 5"],
   ["Check for understanding: explain to a colleague why a stronger high-pass filter can make a slow ERP component look smaller and sometimes create an opposite-polarity deflection nearby.","hpartifact","Lab 4"]]);
 
+/* =========================================================================
+   PRACTICAL 1: EEG DATA COLLECTION
+   Content is general good practice for saline high-density nets.
+   Values marked as examples should be set to the lab's SOP.
+   ========================================================================= */
+const P1_PHASES=[
+  {k:'before',name:'Before the day',min:30,steps:[
+    'Confirm the participant is scheduled, consent materials are ready, and the protocol version is current.',
+    'Run every task script on the recording computer and confirm that event markers arrive in the recording.',
+    'Check that the amplifier, acquisition computer and stimulus computer start and talk to each other.',
+    'Pick out nets in the likely sizes; check they are clean, dry and undamaged.',
+    'Lay out supplies: measuring tape, wax pencil, electrolyte, pipettes, towels, timer and the run sheet.'],
+   problems:['A task that ran last week fails today: software updates and display settings change. Always rerun before the session.','Markers missing in a test recording: check the cable or network connection between the stimulus and acquisition computers before the participant arrives.']},
+  {k:'arrive',name:'Arrival and briefing',min:10,steps:[
+    'Greet the participant, explain what the net feels like and how long the session lasts.',
+    'Confirm consent per the protocol and answer questions.',
+    'Ask the participant to remove earrings, hair clips and glasses if possible; check the hair is free of heavy products.',
+    'Seat them comfortably, at the planned distance from the screen; phones off and out of reach.'],
+   problems:['Thick or braided hair: allow extra time for parting hair under the electrodes and note it on the run sheet.','Anxiety about the net: show it, let them touch it, and explain that it is wet, not sticky.']},
+  {k:'apply',name:'Measuring and net application',min:15,steps:[
+    'Measure head circumference and choose the net size from the manufacturer’s size chart (circumference, not age).',
+    'Find and mark the vertex: halfway from nasion to inion, and halfway between the preauricular points.',
+    'Soak the net in electrolyte for the time given in the net manual while you measure.',
+    'Place the net with the vertex electrode on the mark, centered left to right, front edge aligned to the landmarks shown in the manual.',
+    'Adjust the chin strap so the net is snug but comfortable; check symmetry from the front and back.'],
+   problems:['Net rotated or shifted back: the vertex electrode is off the mark. Re-seat the net now; it cannot be fixed in the data later.','Solution dripping: excess electrolyte can connect neighboring electrodes (salt bridges). Blot with a towel.']},
+  {k:'imp',name:'Impedance check',min:10,steps:[
+    'Start the impedance check in the acquisition software.',
+    'For high channels, part the hair under the electrode and add a little electrolyte with a pipette.',
+    'Recheck until channels meet the lab’s threshold or no longer improve.',
+    'Write down channels that stay high and the impedance summary on the run sheet.'],
+   problems:['A whole region high: often hair under the back of the net or a shifted net. Fix the cause, not each electrode.','Suspiciously low and identical neighbors: possible salt bridge. Blot and recheck.']},
+  {k:'rec',name:'Recording',min:45,steps:[
+    'Give the task instructions and run a short practice if the protocol includes one.',
+    'Start the recording before the task starts, and confirm markers appear for the first trials.',
+    'Watch the live signal; note blinks, movement and bad channels with the time on the run sheet.',
+    'Check comfort between blocks; for long sessions, rewet the net and recheck impedance as the SOP specifies.'],
+   problems:['Saline nets dry over time: impedance rises in long sessions. Plan breaks to rewet.','Participant drowsy in resting blocks: note it; alertness changes the EEG (Module 3, Lab 2).']},
+  {k:'remove',name:'Removal and cleanup',min:15,steps:[
+    'Stop and save the recording; confirm the file is complete before removing the net.',
+    'Remove the net gently from back to front; offer a towel.',
+    'Rinse and disinfect the net exactly as the net manual and your institution’s infection-control policy specify.',
+    'Hang the net to dry and return supplies.'],
+   problems:['Recording not saved before the net came off: always confirm the file first.','Skipping disinfection between participants is a cross-contamination risk.']},
+  {k:'after',name:'After the session',min:15,steps:[
+    'Back up the raw file to the lab’s approved storage, named with the study ID only.',
+    'Complete the run sheet: bad channels, deviations, events check, notes.',
+    'Flag problems for the next session (damaged electrodes, missing markers).'],
+   problems:['Raw files left only on the acquisition computer: one disk failure loses the session.','File names with participant names or birth dates: use study IDs only.']}
+];
+function labSession(root){
+  store.data.p1check=store.data.p1check||{};
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">A session, start to finish</span><span class="grow"></span>
+      <div class="ctl" style="flex-direction:row;align-items:center;gap:8px"><label for="ss1rec" style="font-size:12.5px;font-weight:600">Recording time (min)</label><input type="text" inputmode="numeric" id="ss1rec" value="45" style="width:64px"></div>
+      <span class="mono" id="ss1tot" style="font-size:13px"></span></div>
+    <div class="tl" id="ss1bar"></div>
+    <div class="note-box" id="ss1d"></div>
+    <div class="lab-foot"><span style="color:var(--muted);font-size:13px;align-self:center">Ticks are saved in this browser, so you can use this as a checklist during a session.</span><span class="grow"></span><button class="btn" id="ss1reset" type="button">Clear all ticks</button></div>
+  </div>`;
+  let sel='apply';
+  const mins=()=>P1_PHASES.map(p=>p.k==='rec'?Math.max(5,+($('#ss1rec',root).value)||45):p.min);
+  function bar(){ const m=mins(), day=m.slice(1).reduce((a,x)=>a+x,0); $('#ss1tot',root).textContent=`about ${Math.floor(day/60)} h ${day%60} min with the participant, plus preparation`;
+    $('#ss1bar',root).innerHTML=P1_PHASES.map((p,i)=>{ const ck=store.data.p1check[p.k]||{}; const done=p.steps.filter((_,j)=>ck[j]).length;
+      return `<button type="button" class="tl-step${p.k===sel?' on':''}" data-k="${p.k}" style="flex:${Math.max(m[i],10)} 1 0"><b>${esc(p.name)}</b><small>${m[i]} min · ${done}/${p.steps.length}</small><i style="width:${Math.round(done/p.steps.length*100)}%"></i></button>`; }).join(''); }
+  function detail(){ const p=P1_PHASES.find(x=>x.k===sel); const ck=store.data.p1check[p.k]||{};
+    $('#ss1d',root).innerHTML=`<div style="display:flex;flex-direction:column;gap:10px"><b style="font-family:var(--f-display);font-size:18px">${esc(p.name)}</b>
+      <div class="obj">${p.steps.map((s,j)=>`<label><input type="checkbox" data-j="${j}" ${ck[j]?'checked':''}><span>${esc(s)}</span></label>`).join('')}</div>
+      <span class="eyebrow">What goes wrong here</span><ul class="list">${p.problems.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }
+  $('#ss1bar',root).addEventListener('click',e=>{ const b=e.target.closest('.tl-step'); if(!b) return; sel=b.dataset.k; bar(); detail(); });
+  $('#ss1d',root).addEventListener('change',e=>{ const j=e.target.dataset.j; if(j==null) return; const c=(store.data.p1check[sel]=store.data.p1check[sel]||{}); c[j]=e.target.checked; store.save(); bar(); });
+  $('#ss1rec',root).addEventListener('input',bar);
+  $('#ss1reset',root).onclick=e=>{ const b=e.target; if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='Clear every tick?'; return; } store.data.p1check={}; store.save(); b.dataset.c=''; b.textContent='Clear all ticks'; bar(); detail(); };
+  bar(); detail();
+}
+
+/* ---------- Lab 2: measuring the head ---------- */
+function labVertex(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="split even">
+      <div class="stage scroll"><canvas id="vx2s" aria-label="Side view: nasion to inion"></canvas></div>
+      <div class="stage scroll"><canvas id="vx2f" aria-label="Front view: ear to ear"></canvas></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="vx2c">Head circumference <output id="vx2co"></output></label><input type="range" id="vx2c" min="50" max="62" step="0.5" value="56"></div>
+      <div class="ctl"><label for="vx2n">Nasion to inion, over the top <output id="vx2no"></output></label><input type="range" id="vx2n" min="30" max="42" step="0.5" value="36"></div>
+      <div class="ctl"><label for="vx2p">Left to right preauricular, over the top <output id="vx2po"></output></label><input type="range" id="vx2p" min="30" max="42" step="0.5" value="35"></div>
+    </div>
+    <div class="note-box" id="vx2d"></div>
+  </div>`;
+  const S={c:56,n:36,p:35};
+  const sv=setupCanvas($('#vx2s',root),w=>Math.max(220,Math.min(270,w*0.62))), fv=setupCanvas($('#vx2f',root),w=>Math.max(220,Math.min(270,w*0.62)));
+  function arcView(st,title,ends,total,label){ const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const cx=w/2, base=h*0.82, Ra=Math.min(w*0.36,h*0.62);
+    cTitle(ctx,title,12,17);
+    ctx.fillStyle=rgb(C.inkRGB,0.05); ctx.strokeStyle=rgb(C.inkRGB,0.25); ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(cx,base,Ra*1.08,Math.PI,0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx,base,Ra,Math.PI,0); ctx.stroke();
+    [[0,ends[0]],[1,ends[1]]].forEach(([f,n])=>{ const a=Math.PI*(1-f); const x=cx+Ra*Math.cos(a), y=base-Ra*Math.sin(a); ctx.fillStyle=C.ink; ctx.beginPath(); ctx.arc(x,y,4,0,7); ctx.fill(); cText(ctx,n,x,y+18,C.ink,'center',11); });
+    const top=[cx,base-Ra]; ctx.fillStyle=C.pos; ctx.beginPath(); ctx.arc(top[0],top[1],7,0,7); ctx.fill(); cText(ctx,'vertex mark',top[0],top[1]-14,C.pos,'center',11);
+    cText(ctx,`${(total/2).toFixed(1)} cm`,cx-Ra*0.48,base-Ra*0.45,C.accent,'center',12); cText(ctx,`${(total/2).toFixed(1)} cm`,cx+Ra*0.48,base-Ra*0.45,C.accent,'center',12);
+    cText(ctx,label,cx,h-6,C.muted,'center'); }
+  function update(){ $('#vx2co',root).textContent=S.c.toFixed(1)+' cm'; $('#vx2no',root).textContent=S.n.toFixed(1)+' cm'; $('#vx2po',root).textContent=S.p.toFixed(1)+' cm';
+    arcView(sv,'Side view: measure nasion to inion',['Nasion','Inion'],S.n,'tape over the top of the head, on the midline');
+    arcView(fv,'Front view: measure ear to ear',['Left','Right'],S.p,'from just in front of each ear (preauricular points)');
+    const ratio=S.n/S.c, odd=ratio<0.55||ratio>0.75||S.p/S.c<0.55||S.p/S.c>0.75;
+    $('#vx2d',root).innerHTML=`<div style="display:flex;flex-direction:column;gap:8px"><b style="font-family:var(--f-display);font-size:17px">Where to mark</b>
+      <p>Mark ${(S.n/2).toFixed(1)} cm back from the nasion along the midline, and ${(S.p/2).toFixed(1)} cm up from either preauricular point. The vertex is where the two marks meet; if they are more than about 1 cm apart, measure again.</p>
+      <p>Choose the net size from the manufacturer’s chart for a ${S.c.toFixed(1)} cm head circumference. When a head sits between sizes, follow the manual’s guidance and write the choice on the run sheet.</p>
+      ${odd?'<p style="color:var(--warn)"><b>Check your numbers.</b> These measurements are an unusual fraction of the circumference; a tape that slipped off the midline is the usual cause.</p>':''}</div>`; }
+  $('#vx2c',root).oninput=e=>{ S.c=+e.target.value; update(); }; $('#vx2n',root).oninput=e=>{ S.n=+e.target.value; update(); }; $('#vx2p',root).oninput=e=>{ S.p=+e.target.value; update(); };
+  sv.onresize=fv.onresize=update; themeListeners.add(update); update();
+  return ()=>{ sv.destroy(); fv.destroy(); themeListeners.delete(update); };
+}
+
+/* ---------- Lab 3: impedance check ---------- */
+const IMP_SCEN={
+  first:{label:'First check',note:'A typical first check: most channels are fine, a scattering are high where hair sits under the electrode.'},
+  hair:{label:'Hair under the back',note:'A block of high channels over the back of the head. The net is fine; hair is lifting the occipital electrodes off the scalp.'},
+  dry:{label:'Long session, net drying',note:'Everything has crept up. Saline nets dry over a long session; plan a break to rewet the whole net.'},
+  bridge:{label:'Too much solution',note:'Impedances look excellent, but a few neighboring pairs are suspiciously low and nearly identical. Excess electrolyte can join neighboring electrodes (a salt bridge), so they record the same signal.'},
+  contact:{label:'Lifted electrodes',note:'A few channels are extremely high: those electrodes are not touching the scalp at all. Press them gently into place and add solution.'}
+};
+function labImpedance(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><span class="eyebrow">Scenario</span><div class="chips" id="im3s">${Object.entries(IMP_SCEN).map(([k,s],i)=>`<button class="chip" data-s="${k}" aria-pressed="${i===0}" type="button">${s.label}</button>`).join('')}</div></div>
+    <div class="split">
+      <div class="stage"><canvas id="im3m" aria-label="Impedance map; click an electrode"></canvas><div class="tip" id="im3tip" hidden></div></div>
+      <div class="stage" style="padding:16px;display:flex;flex-direction:column;gap:12px" id="im3side"></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="im3t">Threshold (example; use your SOP) <output id="im3to"></output></label><input type="range" id="im3t" min="10" max="100" step="5" value="50"></div>
+      <div class="ctl"><span class="lbl">Act on the net</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="im3fixall" type="button">Fix every high channel</button><button class="btn" id="im3reset" type="button">Start this scenario again</button></span></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Above threshold</span><span class="v" id="im3n">0</span></div>
+      <div class="readout"><span class="eyebrow">Suspected bridges</span><span class="v" id="im3b">0</span></div>
+      <div class="readout"><span class="eyebrow">Time spent fixing</span><span class="v" id="im3time">0</span></div>
+      <div class="legend"><span style="display:inline-flex;gap:10px;align-items:center"><i class="dot ok"></i>below <i class="dot warn"></i>up to 2× <i class="dot bad"></i>above 2× <i class="dot low"></i>suspiciously low</span></div>
+    </div>
+  </div>`;
+  const NET=geodesic(129,4).map((e,i)=>({...e,n:i===0?'VREF':'E'+i})); const N=NET.length;
+  const nb=NET.map((e,i)=>NET.map((f,j)=>({j,d:Math.acos(clamp(dot3(e.p,f.p),-1,1))})).filter(x=>x.j!==i).sort((a,b)=>a.d-b.d).slice(0,5).map(x=>x.j));
+  const S={scen:'first', thr:50, imp:[], bridged:new Set(), sel:null, secs:0};
+  const region=e=>{ const a=e.az, c=e.colat; if(c>95) return 'below the ears'; if(Math.abs(a)<=45) return 'frontal'; if(Math.abs(a)>=135) return 'occipital'; return c>55?(a<0?'left temporal':'right temporal'):(a<0?'left central':'right central'); };
+  function build(){ const rng=seeded(({first:3,hair:5,dry:7,bridge:9,contact:11})[S.scen]); const ln=(m,s)=>Math.exp(Math.log(m)+s*gauss(rng));
+    S.bridged=new Set(); S.secs=0; S.sel=null;
+    S.imp=NET.map(e=>{ let v=ln(22,0.45);
+      if(S.scen==='first' && rng()<0.13) v=ln(110,0.5);
+      if(S.scen==='hair' && Math.abs(e.az)>120 && e.colat>40 && e.colat<115) v=ln(160,0.45);
+      if(S.scen==='dry') v=ln(85,0.5);
+      if(S.scen==='bridge') v=ln(14,0.35);
+      if(S.scen==='contact' && rng()<0.04) v=ln(2500,0.3);
+      return v; });
+    if(S.scen==='bridge'){ [12,40,77].forEach(i=>{ const j=nb[i][0]; S.bridged.add(i); S.bridged.add(j); S.imp[i]=1.2+rng(); S.imp[j]=1.1+rng(); }); }
+    update(); }
+  const cls=v=>v<4?'low':v<=S.thr?'ok':v<=2*S.thr?'warn':'bad';
+  const colOf=v=>{ const c=cls(v); return c==='ok'?C.ok:c==='warn'?C.warn:c==='bad'?C.pos:C.neg; };
+  let proj=[];
+  function draw(){ const st=mp, ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const SC=130, Rt=Math.min(w/2-24,h/2-24), geo={cx:w/2,cy:h/2+8,Rt}; const ear=Rt*90/SC;
+    ctx.fillStyle=rgb(C.accentRGB,0.06); ctx.beginPath(); ctx.arc(geo.cx,geo.cy,ear,0,7); ctx.fill(); headOutline(ctx,{cx:geo.cx,cy:geo.cy,Rt:ear});
+    cTitle(ctx,'Impedance at each electrode (kΩ), seen from above',12,18);
+    proj=NET.map((e,i)=>{ const [dx,dy]=sphToFlat(e.p,SC); return {i,x:geo.cx+dx*Rt,y:geo.cy+dy*Rt}; });
+    proj.forEach(({i,x,y})=>{ const v=S.imp[i]; ctx.fillStyle=colOf(v); ctx.strokeStyle=i===S.sel?C.ink:C.surface; ctx.lineWidth=i===S.sel?2.5:1; ctx.beginPath(); ctx.arc(x,y,NET[i].n==='VREF'?7:5.2,0,7); ctx.fill(); ctx.stroke(); });
+    cText(ctx,'illustrative 129-electrode layout; numbers are not your net’s labels',12,h-8,C.muted); }
+  function side(){ const el=$('#im3side',root); if(S.sel==null){ el.innerHTML=`<b style="font-family:var(--f-display);font-size:17px">${esc(IMP_SCEN[S.scen].label)}</b><p>${esc(IMP_SCEN[S.scen].note)}</p><p style="color:var(--muted)">Click an electrode to see its value and what to do, or use Fix every high channel to simulate one pass around the net.</p>`; return; }
+    const e=NET[S.sel], v=S.imp[S.sel], c=cls(v); const br=S.bridged.has(S.sel);
+    const advice=br?'Unusually low and matching a neighbor: blot excess solution around both electrodes and recheck. If the pair stays identical in the live signal, note both as possibly bridged.':v>1000?'Not touching the scalp. Press the pedestal gently down through the hair, then add a little solution.':c==='ok'?'Fine as it is. Leave it alone; extra solution here only risks bridges.':'Part the hair under the electrode with the pipette tip and add a little solution, then recheck.';
+    el.innerHTML=`<b style="font-family:var(--f-display);font-size:17px">${e.n} · ${region(e)}</b><p class="mono" style="font-size:22px">${v>=1000?(v/1000).toFixed(1)+' MΩ':v.toFixed(0)+' kΩ'}</p><p>${advice}</p>
+      <div><button class="btn" id="im3fix" type="button" ${c==='ok'&&!br?'disabled':''}>${br?'Blot excess solution':v>1000?'Press into place and add solution':'Part hair and add solution'}</button></div>`;
+    const fb=$('#im3fix',root); if(fb) fb.onclick=()=>{ fixOne(S.sel); update(); }; }
+  function fixOne(i){ const rng=Math.random; S.secs+=20; if(S.bridged.has(i)){ S.bridged.forEach(j=>{ if(j===i||nb[i].includes(j)){ S.imp[j]=12+10*rng(); S.bridged.delete(j); } }); return; }
+    const v=S.imp[i]; S.imp[i]=v>1000?25+30*rng():Math.max(8,v*(0.2+0.3*rng())+5*rng()); }
+  function update(){ const hi=S.imp.filter(v=>v>S.thr).length, bridges=[...S.bridged].length; $('#im3to',root).textContent=S.thr+' kΩ';
+    $('#im3n',root).textContent=`${hi} of ${N} (${Math.round(hi/N*100)}%)`; $('#im3b',root).textContent=bridges?`${bridges} electrodes`:'none';
+    $('#im3time',root).textContent=`${Math.floor(S.secs/60)} min ${S.secs%60} s`; draw(); side(); }
+  const mp=setupCanvas($('#im3m',root),w=>Math.max(300,Math.min(460,w*0.95))); const tip=$('#im3tip',root), cv=$('#im3m',root);
+  const near=p=>{ let b=null,bd=150; proj.forEach(o=>{ const d=(o.x-p.x)**2+(o.y-p.y)**2; if(d<bd){bd=d;b=o;} }); return b; };
+  cv.addEventListener('click',e=>{ const b=near(ptr(e,cv)); if(b){ S.sel=b.i; update(); } });
+  cv.addEventListener('pointermove',e=>{ const b=near(ptr(e,cv)); if(!b){ tip.hidden=true; return; } const v=S.imp[b.i]; tip.hidden=false; tip.style.left=b.x+'px'; tip.style.top=b.y+'px'; tip.textContent=`${NET[b.i].n}  ${v>=1000?(v/1000).toFixed(1)+' MΩ':v.toFixed(0)+' kΩ'}`; });
+  cv.addEventListener('pointerleave',()=>tip.hidden=true);
+  $('#im3s',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#im3s .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); S.scen=b.dataset.s; build(); });
+  $('#im3t',root).oninput=e=>{ S.thr=+e.target.value; update(); };
+  $('#im3fixall',root).onclick=()=>{ S.imp.forEach((v,i)=>{ if(v>S.thr||S.bridged.has(i)) fixOne(i); }); update(); };
+  $('#im3reset',root).onclick=build;
+  mp.onresize=()=>S.imp.length&&draw(); themeListeners.add(draw); build();
+  return ()=>{ mp.destroy(); themeListeners.delete(draw); };
+}
+
+/* ---------- Lab 4: reading the live signal ---------- */
+const LV_CH=['Fp1','Fp2','F7','F8','C3','Cz','C4','O1','O2'];
+const LV_ART=[
+  {k:'blink',name:'Eye blinks',look:'Large, smooth positive bumps lasting a few hundred milliseconds, biggest at Fp1 and Fp2 and fading toward the back.',now:'Nothing to fix. If blinks are very frequent, remind the participant to blink between trials, not during them.',later:'Remove with ICA (Practical 2) or reject affected trials.'},
+  {k:'saccade',name:'Horizontal eye movements',look:'Box-shaped steps of opposite polarity at F7 and F8 that hold while the gaze stays to one side.',now:'If the task needs fixation, remind the participant to keep their eyes on the cross.',later:'ICA or trial rejection; check that conditions do not differ in eye movements.'},
+  {k:'muscle',name:'Muscle (EMG)',look:'Fast, spiky, high-frequency activity, often over temporal and frontal sites, from jaw clenching or forehead tension.',now:'Ask the participant to relax the jaw and forehead, or let the mouth fall slightly open.',later:'Hard to remove; it overlaps beta and gamma (Module 3). Reject or interpret high frequencies with care.'},
+  {k:'line',name:'Line noise (60 Hz)',look:'A thick, fuzzy band on one or a few channels, from a regular 60 Hz oscillation.',now:'Check those electrodes’ impedance and move cables away from power sources.',later:'Notch or other line-noise removal, with the caveats from Module 4.'},
+  {k:'pop',name:'Electrode pop',look:'A sudden vertical jump on a single channel, followed by a slow return, with nothing similar on neighbors.',now:'Check that electrode’s contact and add solution.',later:'Mark the segment as bad, or interpolate the channel if it keeps happening.'},
+  {k:'drift',name:'Sweat or slow drift',look:'Very slow, large waves on several channels, often frontal, in warm rooms or long sessions.',now:'Cool the room, offer a break, and check the net is not drying unevenly.',later:'High-pass filtering helps, but slow ERP components share these frequencies (Module 4, Lab 4).'},
+  {k:'bridge',name:'Bridged channels',look:'Two neighboring channels with identical traces.',now:'Blot excess solution between them and recheck.',later:'Treat both as bad and interpolate; identical channels also break ICA and average reference assumptions.'},
+  {k:'flat',name:'Flat channel',look:'A channel with almost no signal at all.',now:'Check the electrode is in contact and the connector is seated.',later:'Mark as bad and interpolate.'},
+  {k:'ecg',name:'Heartbeat (ECG)',look:'Small, sharp, regular spikes about once a second on several channels at the same moment.',now:'Usually nothing; check the net is not pressing on a pulsing vessel if one channel shows pulse-shaped waves.',later:'ICA can remove it.'},
+  {k:'move',name:'Head or body movement',look:'Large, irregular deflections on most channels at once.',now:'Ask the participant to stay still and comfortable; note the time on the run sheet.',later:'Reject the segment.'}
+];
+function liveSnippet(kind){ const fs=250, n=8*fs, rng=seeded(kind.length*101+7), t=i=>i/fs; const X=LV_CH.map(()=>new Float64Array(n));
+  const common=new Float64Array(n); let a=0; for(let i=0;i<n;i++){ a=0.97*a+gauss(rng)*1.2; common[i]=a; }
+  LV_CH.forEach((ch,c)=>{ let b=0; const post=ch[0]==='O'?1:ch==='Cz'||ch[0]==='C'?0.4:0.15; const ph=rng()*6.28;
+    for(let i=0;i<n;i++){ b=0.9*b+gauss(rng)*2.2; X[c][i]=b+0.6*common[i]+12*post*Math.sin(2*Math.PI*10*t(i)+ph)*(0.7+0.3*Math.sin(2*Math.PI*0.4*t(i)+ph)); } });
+  const ix=Object.fromEntries(LV_CH.map((c,i)=>[c,i])); const g=(x,m,s)=>Math.exp(-0.5*((x-m)/s)*((x-m)/s));
+  if(kind==='blink'){ [1.1,3.4,5.2,7.0].forEach(tb=>LV_CH.forEach((ch,c)=>{ const w={Fp1:1,Fp2:1,F7:0.45,F8:0.45,C3:0.1,Cz:0.12,C4:0.1,O1:0.02,O2:0.02}[ch]; for(let i=0;i<n;i++) X[c][i]+=110*w*g(t(i),tb,0.09); })); }
+  if(kind==='saccade'){ const seq=[[1,3,1],[4,6.2,-1]]; seq.forEach(([t0,t1,s])=>{ for(let i=0;i<n;i++){ const on=1/(1+Math.exp(-(t(i)-t0)/0.02))-1/(1+Math.exp(-(t(i)-t1)/0.02)); X[ix.F7][i]+=s*45*on; X[ix.F8][i]-=s*45*on; X[ix.Fp1][i]+=s*12*on; X[ix.Fp2][i]-=s*12*on; } }); }
+  if(kind==='muscle'){ for(let i=0;i<n;i++){ const env=g(t(i),2.5,0.6)+g(t(i),5.8,0.8); ['F7','F8','Fp1','Fp2'].forEach((ch,k)=>{ X[ix[ch]][i]+=(k<2?28:12)*env*gauss(rng); }); } }
+  if(kind==='line'){ for(let i=0;i<n;i++){ X[ix.C4][i]+=40*Math.sin(2*Math.PI*60*t(i)); X[ix.O2][i]+=25*Math.sin(2*Math.PI*60*t(i)+0.5); } }
+  if(kind==='pop'){ [2.2,5.9].forEach(tp=>{ for(let i=0;i<n;i++) if(t(i)>=tp) X[ix.C3][i]+=160*Math.exp(-(t(i)-tp)/0.6); }); }
+  if(kind==='drift'){ for(let i=0;i<n;i++){ const d=70*Math.sin(2*Math.PI*0.17*t(i)+1)+30*Math.sin(2*Math.PI*0.31*t(i)); ['Fp1','Fp2','F7','F8'].forEach((ch,k)=>X[ix[ch]][i]+=d*(k<2?1:0.7)); X[ix.C3][i]+=0.4*d; } }
+  if(kind==='bridge'){ for(let i=0;i<n;i++){ const v=(X[ix.C3][i]+X[ix.Cz][i])/2; X[ix.C3][i]=v; X[ix.Cz][i]=v; } }
+  if(kind==='flat'){ for(let i=0;i<n;i++) X[ix.O2][i]=0.3*gauss(rng); }
+  if(kind==='ecg'){ for(let k=0;k<10;k++){ const tq=0.6+k*0.86; LV_CH.forEach((ch,c)=>{ const w={F7:0.8,C3:0.9,O1:1,Fp1:0.4,Cz:0.3,F8:-0.5,C4:-0.6,O2:-0.7,Fp2:-0.3}[ch]; for(let i=0;i<n;i++) X[c][i]+=w*14*(g(t(i),tq,0.012)-0.3*g(t(i),tq+0.03,0.02)); }); } }
+  if(kind==='move'){ for(let i=0;i<n;i++){ const env=g(t(i),4.2,0.45); LV_CH.forEach((ch,c)=>X[c][i]+=env*(120*Math.sin(2*Math.PI*1.3*t(i)+c)+60*gauss(rng)*0.3)); } }
+  return {X,fs,n}; }
+function labLiveSignal(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar">${seg('lv4m',[['quiz','Identify it'],['explore','Explore all']],'quiz')}<span class="grow"></span><span class="mono" id="lv4sc" style="font-size:13px"></span><button class="btn" id="lv4next" type="button">Next trace</button></div>
+    <div class="lab-bar" id="lv4list" hidden><div class="chips">${LV_ART.map((a,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}" type="button">${a.name}</button>`).join('')}</div></div>
+    <div class="stage scroll"><canvas id="lv4c" aria-label="Eight seconds of a simulated recording"></canvas></div>
+    <div id="lv4q" class="q" style="padding:16px;display:flex;flex-direction:column;gap:10px"></div>
+    <div class="note-box" id="lv4d" hidden></div>
+  </div>`;
+  const S={mode:'quiz', cur:0, order:[], pos:0, right:0, done:0, answered:false};
+  { const r=seeded(Date.now()%1e6); S.order=LV_ART.map((_,i)=>i).sort(()=>r()-0.5); S.cur=S.order[0]; }
+  const st=setupCanvas($('#lv4c',root),()=>380);
+  function draw(){ const {X,fs,n}=liveSnippet(LV_ART[S.cur].k); const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=46,R=w-12,T=24,B=h-24, rh=(B-T)/LV_CH.length; const sc=rh/2/60;
+    cTitle(ctx,'Eight seconds, as on the acquisition screen',12,16); cText(ctx,'row height 120 µV · 10-20 labels for readability',R,16,C.muted,'right');
+    for(let s=0;s<=8;s++){ const x=L+s/8*(R-L); ctx.strokeStyle=C.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,B); ctx.stroke(); cText(ctx,s+' s',x,h-8,C.muted,'center'); }
+    LV_CH.forEach((ch,c)=>{ const y0=T+rh*(c+0.5); cText(ctx,ch,L-8,y0+4,C.ink,'right',11); ctx.save(); ctx.beginPath(); ctx.rect(L,y0-rh*0.75,R-L,rh*1.5); ctx.clip(); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<n;i+=1){ const x=L+i/(n-1)*(R-L), y=y0-X[c][i]*sc; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); ctx.restore(); }); }
+  function card(a){ return `<div style="display:flex;flex-direction:column;gap:8px"><b style="font-family:var(--f-display);font-size:17px">${esc(a.name)}</b><p><span class="eyebrow">How it looks</span><br>${esc(a.look)}</p><div class="grid2"><p><span class="eyebrow">During recording</span><br>${esc(a.now)}</p><p><span class="eyebrow">Offline</span><br>${esc(a.later)}</p></div></div>`; }
+  function quizUI(){ const a=LV_ART[S.cur]; const r=seeded(S.cur*13+S.pos); const opts=[S.cur]; while(opts.length<4){ const k=Math.floor(r()*LV_ART.length); if(!opts.includes(k)) opts.push(k); } opts.sort(()=>r()-0.5);
+    $('#lv4q',root).innerHTML=`<b>What is the main problem in this trace?</b><div class="opts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">${opts.map(k=>`<button class="opt q-opt" type="button" data-k="${k}">${esc(LV_ART[k].name)}</button>`).join('')}</div>`;
+    $('#lv4d',root).hidden=true; S.answered=false; $('#lv4sc',root).textContent=`${S.right} of ${S.done} correct`; }
+  function show(){ draw(); if(S.mode==='quiz'){ $('#lv4q',root).hidden=false; $('#lv4next',root).hidden=false; $('#lv4list',root).hidden=true; quizUI(); } else { $('#lv4q',root).hidden=true; $('#lv4next',root).hidden=true; $('#lv4list',root).hidden=false; $('#lv4sc',root).textContent=''; $('#lv4d',root).hidden=false; $('#lv4d',root).innerHTML=card(LV_ART[S.cur]); } }
+  $('#lv4q',root).addEventListener('click',e=>{ const b=e.target.closest('.q-opt'); if(!b||S.answered) return; S.answered=true; S.done++; const k=+b.dataset.k; if(k===S.cur) S.right++;
+    $$('.q-opt',root).forEach(x=>{ const kk=+x.dataset.k; x.classList.toggle('right',kk===S.cur); x.classList.toggle('wrong',kk===k&&k!==S.cur); x.disabled=true; });
+    $('#lv4sc',root).textContent=`${S.right} of ${S.done} correct`; $('#lv4d',root).hidden=false; $('#lv4d',root).innerHTML=card(LV_ART[S.cur]); });
+  $('#lv4next',root).onclick=()=>{ S.pos=(S.pos+1)%S.order.length; S.cur=S.order[S.pos]; show(); };
+  $('#lv4list',root).addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; $$('#lv4list .chip',root).forEach(c=>c.setAttribute('aria-pressed',c===b)); S.cur=+b.dataset.i; show(); });
+  bindSeg(root,'lv4m',v=>{ S.mode=v; if(v==='explore'){ S.cur=+($('#lv4list .chip[aria-pressed="true"]',root)?.dataset.i||0); } else S.cur=S.order[S.pos]; show(); });
+  st.onresize=draw; themeListeners.add(draw); show();
+  return ()=>{ st.destroy(); themeListeners.delete(draw); };
+}
+
+/* ---------- Lab 5: tasks and event markers ---------- */
+function labMarkers(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">How marker timing changes an ERP</b></div>
+    <div class="stage scroll"><canvas id="mk5c" aria-label="True ERP and the average built from markers"></canvas></div>
+    <div class="controls">
+      <div class="ctl"><label for="mk5d">Constant delay between stimulus and marker <output id="mk5do"></output></label><input type="range" id="mk5d" min="0" max="60" value="20"></div>
+      <div class="ctl"><label for="mk5j">Trial-to-trial jitter (SD) <output id="mk5jo"></output></label><input type="range" id="mk5j" min="0" max="40" value="0"></div>
+      <div class="ctl"><span class="lbl">Correction</span><label class="check"><input type="checkbox" id="mk5fix"> Shift events by the delay measured in a timing test</label></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">N1 latency, measured</span><span class="v" id="mk5lat">0</span></div>
+      <div class="readout"><span class="eyebrow">N1 amplitude kept</span><span class="v" id="mk5amp">0</span></div>
+      <div class="readout"><span class="eyebrow">Fixable offline?</span><span class="v" id="mk5ok">0</span></div>
+    </div>
+  </div>
+  <div class="grid3" id="mk5cards"></div>
+  <section class="panel"><h3>Before collecting data with a new or changed task</h3><ul class="list">
+    <li>Run a timing test: a light sensor on the screen (or a microphone for sounds) recorded alongside the EEG shows the true stimulus onset relative to each marker.</li>
+    <li>Check that every event code arrives, that codes match the task log, and that the number of events equals the number of trials.</li>
+    <li>Record the measured delay and its variability in the protocol; correct a constant delay in the analysis code, the same way for every participant.</li>
+    <li>Repeat the test after changing the display, computer, software version or task script.</li></ul></section>`;
+  $('#mk5cards',root).innerHTML=[
+    ['Resting state','Eyes-open and eyes-closed blocks, often several minutes each, alternated or counterbalanced as the protocol says.',['Use the same instructions, wording and room lighting every time.','Eyes open: a fixation cross reduces eye movements.','Note drowsiness; it changes the spectrum.','Mark the start and end of each block with events.']],
+    ['ERP task','Many short trials time-locked to stimuli, for example an oddball task.',['Plan enough trials per condition for the components of interest (Module 3, Lab 3).','Jitter the interval between trials so activity does not phase-lock to a rhythm.','Include a short practice block.','Keep blinks between trials with a cue if the protocol allows.']],
+    ['Active task','Tasks with movements or responses, such as motor or cognitive tasks.',['Mark stimulus and response events separately.','Expect muscle and movement artifacts; minimize unnecessary movement.','Record response accuracy and times with the EEG markers.','Pilot the full task length for fatigue.']]
+  ].map(([t,d,l])=>`<div class="panel"><h3>${t}</h3><p style="color:var(--muted);margin-bottom:8px">${d}</p><ul class="list">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const S={d:20,j:0,fix:false}; const st=setupCanvas($('#mk5c',root),()=>260);
+  const erp=t=>-6*Math.exp(-0.5*((t-0.1)/0.018)**2)+7*Math.exp(-0.5*((t-0.19)/0.035)**2)+5*Math.exp(-0.5*((t-0.35)/0.08)**2);
+  function measured(t){ const shift=(S.fix?0:S.d)/1000, sd=S.j/1000; if(sd<1e-4) return erp(t+shift); let s=0,ws=0; for(let k=-40;k<=40;k++){ const u=k/40*3*sd; const w=Math.exp(-0.5*(u/sd)**2); s+=w*erp(t+shift-u); ws+=w; } return s/ws; }
+  function update(){ $('#mk5do',root).textContent=S.d+' ms'; $('#mk5jo',root).textContent=S.j?'±'+S.j+' ms':'none';
+    const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=44,R=w-14,T=28,B=h-28; const xs=t=>L+(t+0.1)/0.6*(R-L), ym=10, ys=v=>(T+B)/2-v/ym*(B-T)/2;
+    cTitle(ctx,w<560?'True response (dashed), marker-aligned average (teal)':'True brain response (dashed) and the average aligned to markers (teal)',12,17); cText(ctx,'µV, positive up',R,17,C.muted,'right');
+    ctx.strokeStyle=C.line; [-10,0,10].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v)); ctx.lineTo(R,ys(v)); ctx.stroke(); cText(ctx,(v>0?'+':'')+v,L-6,ys(v)+4,C.muted,'right'); });
+    [-0.1,0,0.1,0.2,0.3,0.4].forEach(t=>cText(ctx,Math.round(t*1000)+'',xs(t),h-8,C.muted,'center')); cText(ctx,'ms from the marker',R,h-8,C.muted,'right');
+    const line=(fn,c,lw,dash)=>{ ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.setLineDash(dash||[]); ctx.beginPath(); for(let i=0;i<=600;i++){ const t=-0.1+i/1000; i?ctx.lineTo(xs(t),ys(fn(t))):ctx.moveTo(xs(t),ys(fn(t))); } ctx.stroke(); ctx.setLineDash([]); };
+    line(erp,C.muted,1.5,[5,4]); line(measured,C.accent,2.4);
+    let mn=0,tm=0; for(let i=0;i<=300;i++){ const t=i/1000; const v=measured(t); if(v<mn){ mn=v; tm=t; } }
+    $('#mk5lat',root).textContent=`${Math.round(tm*1000)} ms (true 100 ms)`; $('#mk5amp',root).textContent=Math.round(mn/-6*100)+'%';
+    $('#mk5ok',root).textContent=S.j===0?(S.d===0?'nothing to fix':S.fix?'fixed by the shift':'yes: shift every event by the measured delay'):'no: jitter blurs each trial differently'; }
+  $('#mk5d',root).oninput=e=>{ S.d=+e.target.value; update(); }; $('#mk5j',root).oninput=e=>{ S.j=+e.target.value; update(); }; $('#mk5fix',root).onchange=e=>{ S.fix=e.target.checked; update(); };
+  st.onresize=update; themeListeners.add(update); update();
+  return ()=>{ st.destroy(); themeListeners.delete(update); };
+}
+
+/* ---------- Run sheet tool ---------- */
+const RS_FIELDS=[['study','Study'],['pid','Participant study ID'],['sess','Session or visit'],['op','Operator(s)'],['net','Net size and net ID'],['room','Room and setup'],['start','Recording start time'],['end','Recording end time'],['impBefore','Impedance before recording (summary)'],['impAfter','Impedance after recording (summary)'],['bad','Channels to check or treat as bad'],['tasks','Tasks run, with file names'],['events','Event check (codes and counts as expected?)'],['dev','Deviations from the protocol'],['notes','Notes (alertness, movement, comfort)']];
+function runSheetPage(page){
+  store.data.runsheet=store.data.runsheet||{}; const D=store.data.runsheet;
+  page.innerHTML=`<header class="head"><span class="eyebrow">Practical 1 · Tool</span><h1>Session run sheet</h1>
+    <div class="prose"><p class="lead">Fill this in during the session, then copy it into the lab’s official record. The draft is kept in this browser until you clear it.</p>
+    <p class="notice err"><b>Use study IDs only.</b> Do not enter names, dates of birth or any other identifying information here.</p></div></header>
+    <section class="panel"><div class="controls" style="padding:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${RS_FIELDS.map(([k,l])=>`<div class="ctl"><label for="rs_${k}">${l}</label>${['bad','tasks','dev','notes','impBefore','impAfter'].includes(k)?`<textarea id="rs_${k}" data-k="${k}" style="min-height:70px">${esc(D[k]||'')}</textarea>`:`<input type="text" id="rs_${k}" data-k="${k}" value="${esc(D[k]||'')}">`}</div>`).join('')}</div></section>
+    <section class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>Text to copy</h3><pre class="code out" id="rs_out" style="white-space:pre-wrap"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="rs_copy" type="button">Copy</button><button class="btn" id="rs_clear" type="button">Clear for the next session</button></div></section>
+    <section class="related" id="related" hidden></section>`;
+  const out=()=>{ $('#rs_out',page).textContent=RS_FIELDS.map(([k,l])=>`${l}: ${(D[k]||'').trim()||'(blank)'}`).join('\n'); };
+  let tm; page.addEventListener('input',e=>{ const k=e.target.dataset.k; if(!k) return; D[k]=e.target.value; out(); clearTimeout(tm); tm=setTimeout(()=>store.save(),300); });
+  $('#rs_copy',page).onclick=async e=>{ const b=e.target; try{ await navigator.clipboard.writeText($('#rs_out',page).textContent); b.textContent='Copied'; }catch(err){ const r=document.createRange(); r.selectNodeContents($('#rs_out',page)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected; press Ctrl+C'; } setTimeout(()=>b.textContent='Copy',2500); };
+  $('#rs_clear',page).onclick=e=>{ const b=e.target; if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='Clear every field?'; return; } Object.keys(D).forEach(k=>delete D[k]); store.save(); $$('input,textarea',page).forEach(x=>{ if(x.dataset.k) x.value=''; }); b.dataset.c=''; b.textContent='Clear for the next session'; out(); };
+  out(); return renderRelated($('#related',page),'p1','runsheet');
+}
+
+/* ---------- Practical 1 pages ---------- */
+const QUIZP1=[
+  {q:"How do you choose the net size?", o:["By the participant's age","By head circumference, using the manufacturer's size chart","By the largest size available","By the nasion to inion distance alone"], a:1, why:"Size charts are based on head circumference, not age. Record the size used on the run sheet.", link:"vertex"},
+  {q:"Where does the vertex electrode go?", o:["Wherever the net settles","On the point halfway from nasion to inion and halfway between the preauricular points","Two centimeters behind the hairline","Above the left ear"], a:1, why:"The two halfway measurements cross at the vertex. If the net is placed off this mark, every electrode is shifted, and that cannot be fixed later.", link:"vertex"},
+  {q:"A block of electrodes over the back of the head reads high. What is the most likely cause?", o:["The amplifier is broken","Hair is lifting the occipital electrodes off the scalp","The participant is drowsy","The reference is bad"], a:1, why:"Regional patterns usually have a single cause. Part the hair under those electrodes and add solution, rather than treating each one separately.", link:"impedance"},
+  {q:"Two neighboring channels show very low impedance and identical signals. What should you suspect?", o:["Excellent contact","A salt bridge from excess electrolyte","Line noise","An eye blink"], a:1, why:"Excess solution can connect neighboring electrodes, so they record the same signal. Blot and recheck; if it persists, treat both as bad.", link:"impedance"},
+  {q:"Large smooth positive bumps at Fp1 and Fp2, fading toward the back. What are they?", o:["Electrode pops","Eye blinks","Muscle","Line noise"], a:1, why:"Blinks are largest at the frontal poles and decrease with distance from the eyes. They are handled offline with ICA or trial rejection.", link:"rawsignal"},
+  {q:"A timing test shows markers arrive 20 ms after stimuli, the same on every trial. What do you do?", o:["Discard the data","Shift every event by 20 ms in the analysis, the same way for all participants","Nothing; 20 ms never matters","Increase the sampling rate"], a:1, why:"A constant delay is fully correctable offline. Variable delays (jitter) are not, because they blur each trial differently.", link:"markers"},
+  {q:"Why rewet the net during a long session?", o:["To cool the participant","Saline nets dry over time and impedances rise","To remove line noise","It is never needed"], a:1, why:"As the electrolyte dries, contact worsens. Plan breaks in long sessions to rewet and recheck.", link:"session"},
+  {q:"What belongs in the file name and the run sheet?", o:["The participant's full name","The study ID, never identifying details","Date of birth","Phone number"], a:1, why:"Use study IDs only, and keep identifying information in the approved, secured records the protocol specifies.", link:"runsheet"}
+];
+PAGES.p1=(page)=>{
+  const objs=["Run a recording session from preparation to cleanup in the right order, using the lab’s checklist.","Measure the head, choose the net size and place the vertex electrode correctly.","Read an impedance map, recognize common patterns (hair, drying, lifted electrodes, salt bridges) and fix their causes.","Recognize common artifacts in the live signal and decide what to fix during recording and what to handle offline.","Verify event markers with a timing test and explain which timing errors can be corrected offline.","Document a session completely with study IDs only."];
+  const outline=[["session","Session timeline","Every phase of a session as a checklist, with what tends to go wrong."],["vertex","Measuring the head","Find the vertex from two measurements and choose the net size."],["impedance","Impedance check","Five scenarios to diagnose and fix on a 129-electrode map."],["rawsignal","Reading the live signal","Identify ten common artifacts and what to do about each."],["markers","Tasks and event markers","Resting, ERP and active designs, and why marker timing matters."],["runsheet","Session run sheet","A form for documenting each session."]];
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Practical Track · Practical 1</span><h1>EEG data collection</h1>
+      <p class="lead" style="max-width:68ch">${esc(modOf('p1').summary)}</p>
+      <div class="meta-row"><span><b>Prerequisites</b> Modules 1 to 4</span><span><b>Format</b> online labs, then supervised practice sessions</span></div></header>
+    <section class="callout"><b>Before you record a participant</b><span style="color:var(--muted)">These labs prepare you; they do not replace hands-on training. Work under supervision until signed off by the lab, follow the approved protocol and the net manual, and complete the required human-subjects training.</span></section>
+    <section class="panel"><h3>Learning objectives</h3><div class="obj" id="objs">${objs.map((o,i)=>`<label><input type="checkbox" data-i="${i}" ${store.data.obj[keyFor('p1',i)]?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></section>
+    <section class="panel"><h3>Outline</h3><div class="outline">${outline.map(([id,t,d],i)=>`<a href="#${id}" data-go="${id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${t}</b><span class="d">${d}</span></span><span class="tag">${esc(SEC(id).kind)}</span></a>`).join('')}</div></section>
+    <section class="panel"><h3>Reading and reference</h3>
+      <div class="reading"><span class="eyebrow">Core</span><i>The net’s technical manual and the lab’s SOP</i><span>Net application, electrolyte, impedance, rinsing and disinfection. These take precedence over anything on this site.</span></div>
+      <div class="reading"><span class="eyebrow">Core</span><i>Committee report: Publication guidelines and recommendations for studies using electroencephalography and magnetoencephalography</i><span>Keil et al. (2014), Psychophysiology. Read the recording sections and the checklist. <a href="https://doi.org/10.1111/psyp.12147" target="_blank" rel="noopener">doi.org/10.1111/psyp.12147</a></span></div>
+      <div class="reading"><span class="eyebrow">Optional deeper</span><i>An Introduction to the Event-Related Potential Technique</i><span>Luck. Chapters on recording and artifacts.</span></div></section>
+    <section class="related" id="related" hidden></section>`;
+  $('#objs',page).addEventListener('change',e=>{ store.data.obj[keyFor('p1',e.target.dataset.i)]=e.target.checked; store.save(); updateProgress(); });
+  return renderRelated($('#related',page),'p1','p1');
+};
+PAGES.session=labPage(SEC('session'),`<p class="lead">A recording session has a fixed order, and most problems come from skipping a step. Click a phase to see its checklist and what tends to go wrong. Set the recording time to match your protocol.</p>`,labSession,
+  ["Click each phase and read its checklist before your first observed session.","Set the recording time to your protocol and check the total time with the participant.","During a supervised session, tick steps as you go and note anything the checklist missed."],
+  "The checklist is the lab’s memory. Steps that can’t be redone afterwards, like net placement, saving the file and backing it up, are where care matters most.");
+PAGES.vertex=labPage(SEC('vertex'),`<p class="lead">Net placement depends on one point: the vertex. Two tape measurements over the top of the head, nasion to inion and ear to ear, cross there. A net placed off the vertex shifts every electrode, and that cannot be fixed in the data.</p>`,labVertex,
+  ["Enter a colleague’s measurements and mark both halfway points on their head with a wax pencil.","Check that the two marks agree within about 1 cm; if not, measure again.","Look up the net size for the circumference in the manufacturer’s chart."],
+  "Measure twice, mark once. Net size comes from head circumference, and position comes from the vertex mark. Write both on the run sheet.");
+PAGES.impedance=labPage(SEC('impedance'),`<p class="lead">Impedance tells you how well each electrode contacts the scalp. The map is more useful than the list: patterns point to causes. Work through each scenario, find the pattern, and fix the cause with as little time and fuss for the participant as possible.</p>`,labImpedance,
+  ["Open each scenario and name the pattern before clicking anything.","In Too much solution, find the suspiciously low pairs and blot them.","Move the threshold and watch how many channels count as high. Which threshold does our SOP use?"],
+  "Fix causes, not numbers. Regional highs mean hair or placement, global highs mean drying, and unusually low matching neighbors mean bridges. Set the threshold to your lab’s SOP and write down what stays bad.");
+PAGES.rawsignal=labPage(SEC('rawsignal'),`<p class="lead">During recording, your job is to keep the data usable: notice problems early, fix what can be fixed now, and note the rest for analysis. Identify the artifact in each trace, then read what to do during recording and offline.</p>`,labLiveSignal,
+  ["Work through the Identify it traces without looking ahead. Aim for all ten.","Switch to Explore all and compare blinks with horizontal eye movements, and a pop with a flat channel.","For each artifact, decide whether you would stop the task to fix it."],
+  "Some problems should be fixed now (contact, bridges, line noise, muscle tension) and some are expected and handled offline (blinks, heartbeat). Either way, write the time and channel on the run sheet.");
+PAGES.markers=labPage(SEC('markers'),`<p class="lead">Every ERP and event-related analysis depends on event markers: codes sent by E-Prime, Inquisit or other task software into the recording. If a marker arrives late, the ERP shifts. If the delay varies from trial to trial, the ERP smears and shrinks.</p>`,labMarkers,
+  ["Set a 20 ms constant delay and read the measured N1 latency. Then tick the correction.","Add 20 ms of jitter and watch the N1 shrink. Note that the correction no longer fully helps.","Read the timing-test checklist and find out when the lab last ran one for each task."],
+  "Measure, don’t assume. A timing test with a light sensor or microphone gives the true delay. A constant delay is corrected in the analysis; jitter has to be reduced at the source.");
+PAGES.runsheet=runSheetPage;
+PAGES['p1-check']=quizPage('p1', QUIZP1, "Eight questions on session flow, net placement, impedance, artifacts, markers and documentation.");
+PAGES['p1-discussion']=discussionPage('p1', [
+  ["After your first observed session, which step took longest, and what would make it faster without cutting corners?","session","Lab 1"],
+  ["Describe an impedance pattern you saw in a real session, the cause you suspected, and what you did.","impedance","Lab 3"],
+  ["Which artifacts would make you pause a task to fix something, and which would you only note?","rawsignal","Lab 4"],
+  ["When was the last timing test for each of our tasks, and what did it show?","markers","Lab 5"]]);
+
+const PY_P2={"sim": "\"\"\"Simulated HydroCel GSN 129 recordings for practising the Practical 2 scripts.\n\nReal recordings replace this: set RAW_FILE in each script to your .mff file.\n\"\"\"\nimport numpy as np\nimport mne\n\n\n# Approximate 10-20 equivalents on the HydroCel GSN 129 net. Check them against\n# the net's documentation before using them in a study protocol.\nGSN129_1020 = {\"Fp1\": \"E22\", \"Fp2\": \"E9\", \"F7\": \"E33\", \"F3\": \"E24\", \"Fz\": \"E11\", \"F4\": \"E124\",\n               \"F8\": \"E122\", \"T7\": \"E45\", \"C3\": \"E36\", \"Cz\": \"Cz\", \"C4\": \"E104\", \"T8\": \"E108\",\n               \"P7\": \"E58\", \"P3\": \"E52\", \"Pz\": \"E62\", \"P4\": \"E92\", \"P8\": \"E96\",\n               \"O1\": \"E70\", \"Oz\": \"E75\", \"O2\": \"E83\"}\n\n\ndef nearest_channels(info, names_1020):\n    \"\"\"HydroCel channel names for 10-20 labels, e.g. [\"Pz\"] -> [\"E62\"].\n\n    Recordings exported with the reference as \"VREF\" or \"E129\" are handled too.\n    \"\"\"\n    out = []\n    for name in names_1020:\n        ch = GSN129_1020[name]\n        if ch == \"Cz\" and ch not in info[\"ch_names\"]:\n            ch = next(c for c in (\"VREF\", \"E129\") if c in info[\"ch_names\"])\n        out.append(ch)\n    return out\n\n\ndef simulate_recording(minutes=4.0, seed=0):\n    \"\"\"Oddball recording: posterior alpha, frontal blinks, P3 to targets, one noisy and one flat channel.\"\"\"\n    rng = np.random.default_rng(seed)\n    montage = mne.channels.make_standard_montage(\"GSN-HydroCel-129\")\n    sfreq = 250.0\n    info = mne.create_info(montage.ch_names, sfreq, \"eeg\")\n    info.set_montage(montage)\n    pos = np.array([info[\"chs\"][i][\"loc\"][:3] for i in range(len(info[\"chs\"]))])\n    unit = pos / np.linalg.norm(pos, axis=1, keepdims=True)\n    n = int(minutes * 60 * sfreq)\n    t = np.arange(n) / sfreq\n\n    def weights(name, width):\n        center = unit[info[\"ch_names\"].index(GSN129_1020[name])]\n        d = np.arccos(np.clip(unit @ center, -1, 1))\n        return np.exp(-0.5 * (d / width) ** 2)\n\n    data = 1e-6 * rng.standard_normal((len(pos), n))                       # sensor noise\n    # spatially smooth background: 30 broad sources with 1/f time courses\n    freqs = np.fft.rfftfreq(n, 1 / sfreq)\n    for _ in range(30):\n        center = rng.standard_normal(3)\n        center /= np.linalg.norm(center)\n        spatial = np.exp(-0.5 * (np.arccos(np.clip(unit @ center, -1, 1)) / 0.5) ** 2)\n        spec = (rng.standard_normal(len(freqs)) + 1j * rng.standard_normal(len(freqs))) / np.maximum(freqs, 0.5)\n        course = np.fft.irfft(spec, n)\n        data += 4e-6 * np.outer(spatial, course / course.std())\n    alpha = np.sin(2 * np.pi * 10 * t) * (1 + 0.5 * np.sin(2 * np.pi * 0.2 * t))\n    data += 12e-6 * np.outer(weights(\"Oz\", 0.6), alpha)                     # posterior alpha\n    blink = np.zeros(n)\n    for tb in np.arange(2.0, t[-1] - 1, 3.7):\n        blink += np.exp(-0.5 * ((t - tb) / 0.08) ** 2)\n    data += 120e-6 * np.outer(0.5 * (weights(\"Fp1\", 0.45) + weights(\"Fp2\", 0.45)), blink)                  # blinks\n    # events: standards (1) and targets (2) every ~1.2 s, targets 20 %\n    onsets = np.arange(1.0, t[-1] - 1.0, 1.2)\n    codes = np.where(rng.random(len(onsets)) < 0.2, 2, 1)\n    p3 = np.zeros(n)\n    for on, c in zip(onsets, codes):\n        amp = 8e-6 if c == 2 else 2e-6\n        p3 += amp * np.exp(-0.5 * ((t - on - 0.35) / 0.08) ** 2)\n    data += np.outer(weights(\"Pz\", 0.5), p3)\n    names = info[\"ch_names\"]\n    data[names.index(\"E45\")] += 40e-6 * rng.standard_normal(n)              # noisy channel\n    data[names.index(\"E92\")] = 0.1e-6 * rng.standard_normal(n)              # flat channel\n    raw = mne.io.RawArray(data, info, verbose=False)\n    stim_info = mne.create_info([\"STI 014\"], sfreq, \"stim\")\n    stim = np.zeros((1, n))\n    stim[0, (onsets * sfreq).astype(int)] = codes\n    raw.add_channels([mne.io.RawArray(stim, stim_info, verbose=False)], force_update_info=True)\n    return raw\n", "pre": "\"\"\"Practical 2, script 1: preprocess one HydroCel GSN recording with MNE-Python.\n\nSteps: load -> filter -> flag bad channels -> ICA for blinks -> interpolate\n-> average reference -> save. Settings at the top belong in the protocol and\nshould be the same for every participant.\n\nSet RAW_FILE to a .mff recording to run on real data. Left as None, the script\nuses a simulated recording (eeg_sim.py) so every step can be tried safely.\n\"\"\"\nfrom pathlib import Path\nimport numpy as np\nimport mne\nfrom eeg_sim import simulate_recording, nearest_channels\n\nRAW_FILE = None          # e.g. Path(\"data/sub-001_task-oddball.mff\")\nOUT_FILE = Path(\"sub-sim_clean_raw.fif\")\nL_FREQ, H_FREQ = 0.1, 40.0\nZ_THRESH = 3.5          # robust z-score of log channel SD (too noisy or too flat)\nCORR_MIN = 0.4          # median correlation with the 6 nearest neighbors\nN_ICA = 15\n\n# 1. Load ---------------------------------------------------------------------\nif RAW_FILE is None:\n    raw = simulate_recording()\nelse:\n    raw = mne.io.read_raw_egi(RAW_FILE, preload=True)\n    if raw.get_montage() is None:\n        raw.set_montage(\"GSN-HydroCel-129\", match_case=False)\nprint(raw)\n\n# 2. Filter the continuous data -------------------------------------------------\nraw.filter(l_freq=L_FREQ, h_freq=H_FREQ, picks=\"eeg\", verbose=False)\n\n# 3. Flag bad channels with two checks; always confirm by eye with raw.plot() -----\npicks = mne.pick_types(raw.info, eeg=True)\nnames = [raw.ch_names[i] for i in picks]\neeg = raw.get_data(picks=picks)\nlog_sd = np.log(eeg.std(axis=1))\nz = (log_sd - np.median(log_sd)) / (1.4826 * np.median(np.abs(log_sd - np.median(log_sd))))\npos = np.array([raw.info[\"chs\"][i][\"loc\"][:3] for i in picks])\ndist = np.linalg.norm(pos[:, None] - pos[None], axis=2)\nneighbors = np.argsort(dist, axis=1)[:, 1:7]\ncorr = np.corrcoef(eeg)\nneighbor_r = np.array([np.median(corr[i, nb]) for i, nb in enumerate(neighbors)])\nraw.info[\"bads\"] = [ch for ch, zz, r in zip(names, z, neighbor_r) if abs(zz) > Z_THRESH or r < CORR_MIN]\nfor ch in raw.info[\"bads\"]:\n    i = names.index(ch)\n    print(f\"Bad: {ch}  SD z = {z[i]:+.1f}  neighbor r = {neighbor_r[i]:.2f}\")\n\n# 4. ICA for blinks: fit on a 1 Hz high-passed copy, apply to the data ----------\nica_raw = raw.copy().filter(l_freq=1.0, h_freq=None, verbose=False)\nica = mne.preprocessing.ICA(n_components=N_ICA, method=\"infomax\", fit_params=dict(extended=True),\n                            random_state=97, max_iter=1000, verbose=\"error\")\nica.fit(ica_raw, picks=\"eeg\", verbose=False)\neye_chs = nearest_channels(raw.info, [\"Fp1\", \"Fp2\"])\neog_idx, scores = ica.find_bads_eog(raw, ch_name=eye_chs, verbose=False)\nprint(\"Eye reference channels:\", eye_chs, \"-> components removed:\", [int(i) for i in eog_idx])\nica.exclude = eog_idx\nica.apply(raw, verbose=False)\n\n# 5. Interpolate bad channels, then re-reference to the average -----------------\nraw.interpolate_bads(reset_bads=True, verbose=False)\nraw.set_eeg_reference(\"average\", verbose=False)\n\n# 6. Save ------------------------------------------------------------------------\nraw.save(OUT_FILE, overwrite=True, verbose=False)\nprint(\"Saved\", OUT_FILE)\n", "erp": "\"\"\"Practical 2, script 2: epochs, rejection, averaging and an ERP measure.\n\nReads the file saved by 01_preprocess.py. Event codes, windows and the\nrejection threshold belong in the protocol.\n\"\"\"\nfrom pathlib import Path\nimport mne\nfrom eeg_sim import nearest_channels\n\nCLEAN_FILE = Path(\"sub-sim_clean_raw.fif\")\nEVENT_ID = {\"standard\": 1, \"target\": 2}\nTMIN, TMAX = -0.2, 0.8\nREJECT_UV = 150          # peak-to-peak, microvolts\nWINDOW = (0.30, 0.50)    # P3 measurement window, seconds\n\nraw = mne.io.read_raw_fif(CLEAN_FILE, preload=True, verbose=False)\nevents = mne.find_events(raw, stim_channel=\"STI 014\", verbose=False)\nepochs = mne.Epochs(raw, events, EVENT_ID, tmin=TMIN, tmax=TMAX, baseline=(TMIN, 0),\n                    reject=dict(eeg=REJECT_UV * 1e-6), preload=True, verbose=False)\nfor cond in EVENT_ID:\n    print(f\"{cond:9s} kept {len(epochs[cond]):3d} of {sum(events[:, 2] == EVENT_ID[cond]):3d} epochs\")\n\npz = nearest_channels(raw.info, [\"Pz\"])[0]\nevokeds = {cond: epochs[cond].average() for cond in EVENT_ID}\nfor cond, ev in evokeds.items():\n    amp = ev.copy().pick([pz]).crop(*WINDOW).data.mean() * 1e6\n    print(f\"{cond:9s} mean amplitude {WINDOW[0]*1000:.0f}-{WINDOW[1]*1000:.0f} ms at {pz} (≈ Pz): {amp:5.2f} µV\")\ndiff = mne.combine_evoked([evokeds[\"target\"], evokeds[\"standard\"]], weights=[1, -1])\nprint(f\"target minus standard: {diff.copy().pick([pz]).crop(*WINDOW).data.mean() * 1e6:5.2f} µV\")\nmne.write_evokeds(\"sub-sim-ave.fif\", list(evokeds.values()), overwrite=True, verbose=False)\n# diff.plot_joint()  # uncomment to see the topography and waveform\n", "rest": "\"\"\"Practical 2, script 3: resting-state spectra, band power and peak alpha frequency.\n\nSet RAW_FILE to a resting recording that has gone through 01_preprocess.py.\nWith the simulated data it reads the practice oddball file, which also has alpha.\nBand edges and the PAF window belong in the protocol.\n\"\"\"\nfrom pathlib import Path\nimport numpy as np\nimport mne\nfrom eeg_sim import nearest_channels\n\nRAW_FILE = Path(\"sub-sim_clean_raw.fif\")\nBANDS = {\"delta\": (1, 4), \"theta\": (4, 8), \"alpha\": (8, 13), \"beta\": (13, 30)}\nPAF_WINDOW = (7, 13)\n\nraw = mne.io.read_raw_fif(RAW_FILE, preload=True, verbose=False)\nposterior = nearest_channels(raw.info, [\"O1\", \"Oz\", \"O2\", \"P3\", \"Pz\", \"P4\"])\nspec = raw.compute_psd(method=\"welch\", fmin=1, fmax=40, n_fft=int(4 * raw.info[\"sfreq\"]),\n                       picks=posterior, verbose=False)\npsd, freqs = spec.get_data(return_freqs=True)\npsd = psd.mean(axis=0) * 1e12          # average posterior channels, µV²/Hz\ntotal = np.trapezoid(psd, freqs)\nfor band, (lo, hi) in BANDS.items():\n    m = (freqs >= lo) & (freqs < hi)\n    power = np.trapezoid(psd[m], freqs[m])\n    print(f\"{band:6s} absolute {power:7.2f} µV²  relative {power / total:5.2f}  log10 {np.log10(power):5.2f}\")\nm = (freqs >= PAF_WINDOW[0]) & (freqs <= PAF_WINDOW[1])\npaf = np.sum(freqs[m] * psd[m]) / np.sum(psd[m])\nprint(f\"Peak alpha frequency (center of gravity {PAF_WINDOW[0]}-{PAF_WINDOW[1]} Hz): {paf:.2f} Hz\")\n", "out_pre": "<RawArray | 130 x 60000 (240.0 s), ~59.7 MiB, data loaded>\nBad: E45  SD z = +2.9  neighbor r = 0.11\nBad: E92  SD z = -9.9  neighbor r = 0.02\nEye reference channels: ['E22', 'E9'] -> components removed: [0]\nSaved sub-sim_clean_raw.fif", "out_erp": "standard  kept 160 of 160 epochs\ntarget    kept  39 of  39 epochs\nstandard  mean amplitude 300-500 ms at E62 (≈ Pz):  0.88 µV\ntarget    mean amplitude 300-500 ms at E62 (≈ Pz):  3.78 µV\ntarget minus standard:  2.90 µV", "out_rest": "delta  absolute    3.26 µV²  relative  0.12  log10  0.51\ntheta  absolute    0.50 µV²  relative  0.02  log10 -0.30\nalpha  absolute   22.92 µV²  relative  0.84  log10  1.36\nbeta   absolute    0.29 µV²  relative  0.01  log10 -0.53\nPeak alpha frequency (center of gravity 7-13 Hz): 9.99 Hz"};
+
+/* =========================================================================
+   PRACTICAL 2: EEG ANALYSIS (MNE-Python)
+   ========================================================================= */
+function ar1(n,rng,a){ const x=new Float64Array(n); let v=0; const s=Math.sqrt(1-a*a); for(let i=0;i<n;i++){ v=a*v+s*gauss(rng); x[i]=v; } return x; }
+function jacobiEig(M,n){ const A=M.map(r=>Float64Array.from(r)); const V=Array.from({length:n},(_,i)=>{ const r=new Float64Array(n); r[i]=1; return r; });
+  for(let sweep=0;sweep<60;sweep++){ let off=0; for(let p=0;p<n;p++) for(let q=p+1;q<n;q++) off+=A[p][q]*A[p][q]; if(off<1e-22) break;
+    for(let p=0;p<n;p++) for(let q=p+1;q<n;q++){ if(Math.abs(A[p][q])<1e-300) continue; const th=(A[q][q]-A[p][p])/(2*A[p][q]); const t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)); const c=1/Math.sqrt(t*t+1), s=t*c;
+      for(let k=0;k<n;k++){ const akp=A[k][p], akq=A[k][q]; A[k][p]=c*akp-s*akq; A[k][q]=s*akp+c*akq; }
+      for(let k=0;k<n;k++){ const apk=A[p][k], aqk=A[q][k]; A[p][k]=c*apk-s*aqk; A[q][k]=s*apk+c*aqk; }
+      for(let k=0;k<n;k++){ const vkp=V[k][p], vkq=V[k][q]; V[k][p]=c*vkp-s*vkq; V[k][q]=s*vkp+c*vkq; } } }
+  const vals=A.map((r,i)=>r[i]); const idx=vals.map((_,i)=>i).sort((a,b)=>vals[b]-vals[a]);
+  return {vals:idx.map(i=>vals[i]), vecs:idx.map(i=>V.map(r=>r[i]))}; }   // vecs[k] = k-th eigenvector
+function corr(a,b){ const n=a.length; let ma=0,mb=0; for(let i=0;i<n;i++){ ma+=a[i]; mb+=b[i]; } ma/=n; mb/=n; let sab=0,saa=0,sbb=0; for(let i=0;i<n;i++){ const x=a[i]-ma,y=b[i]-mb; sab+=x*y; saa+=x*x; sbb+=y*y; } return sab/Math.sqrt(saa*sbb||1e-30); }
+function traceRows(ctx,rows,{L,R,T,B,scale,labelW}){ const rh=(B-T)/rows.length;
+  rows.forEach((r,k)=>{ const y0=T+rh*(k+0.5); if(r.label) cText(ctx,r.label,L-6,y0+4,r.labelColor||C.ink,'right',11);
+    (r.lines||[]).forEach(l=>{ const x=l.x, n=x.length; let mu=0; for(let i=0;i<n;i++) mu+=x[i]; mu/=n; ctx.save(); ctx.beginPath(); ctx.rect(L,y0-rh*0.8,R-L,rh*1.6); ctx.clip(); ctx.strokeStyle=l.c; ctx.lineWidth=l.w||1; ctx.globalAlpha=l.a||1; ctx.beginPath();
+      for(let i=0;i<n;i++){ const px=L+i/(n-1)*(R-L), py=y0-(x[i]-mu)*scale; i?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.stroke(); ctx.restore(); }); }); }
+
+/* ---------- Lab 1: pipeline order ---------- */
+const PIPE=[
+  {k:'load',t:'Load the recording and set the montage',code:'raw = mne.io.read_raw_egi(RAW_FILE, preload=True)'},
+  {k:'inspect',t:'Look at the raw data',code:'raw.plot()  # scroll through all channels; compare with the run sheet'},
+  {k:'filter',t:'Filter the continuous data',code:'raw.filter(l_freq=0.1, h_freq=40.0)'},
+  {k:'bads',t:'Mark bad channels',code:'raw.info["bads"] = bad_channels  # from inspection, checks and the run sheet'},
+  {k:'ica',t:'Fit ICA and remove eye components',code:'ica.fit(raw.copy().filter(l_freq=1.0, h_freq=None))\nica.exclude = eye_components\nica.apply(raw)'},
+  {k:'interp',t:'Interpolate bad channels',code:'raw.interpolate_bads(reset_bads=True)'},
+  {k:'reref',t:'Re-reference to the average',code:'raw.set_eeg_reference("average")'},
+  {k:'epoch',t:'Cut epochs and correct the baseline',code:'epochs = mne.Epochs(raw, events, event_id, tmin=-0.2, tmax=0.8, baseline=(-0.2, 0), preload=True)'},
+  {k:'reject',t:'Reject epochs with remaining artifacts',code:'epochs.drop_bad(reject=dict(eeg=150e-6))'},
+  {k:'average',t:'Average and measure',code:'evoked = epochs["target"].average()'}];
+const PIPE_RULES=[
+  ['load','*','Nothing can happen before the data are loaded with the right channel positions.'],
+  ['inspect','filter','Look at the raw data before changing it, so you know what the filters are acting on.'],
+  ['inspect','bads','Most bad channels are found by looking at the data and reading the run sheet.'],
+  ['filter','epoch','Filter the continuous recording, not short epochs: filters need data on both sides of each point and create edge artifacts in short segments.'],
+  ['bads','ica','A bad channel can dominate ICA components. Mark it first so ICA leaves it out.'],
+  ['bads','reref','The average reference includes every good channel. A bad channel left in spreads its noise into all the others.'],
+  ['bads','interp','Only channels marked as bad are interpolated.'],
+  ['interp','reref','Interpolate first, so the average reference is computed over a complete set of channels.'],
+  ['ica','epoch','In this pipeline ICA is fit on the continuous data, which gives it more data to learn from.'],
+  ['epoch','reject','Epoch rejection needs epochs.'],
+  ['reject','average','Reject bad epochs before averaging, or the artifacts end up in the ERP.']];
+function labPipeline(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Put the steps in order</b><span class="grow"></span><span class="mono" id="pp1s" style="font-size:13px"></span><button class="btn" id="pp1sh" type="button">Shuffle</button><button class="btn" id="pp1ans" type="button">Show the recommended order</button></div>
+    <div class="split even">
+      <div class="stage" style="padding:12px"><ol class="pipe" id="pp1l"></ol></div>
+      <div class="stage" style="padding:12px;display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Problems with this order</span><ul class="list" id="pp1p"></ul></div>
+    </div>
+    <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:8px"><span class="eyebrow">The script this order would give</span><div class="tbl-wrap"><pre class="code" id="pp1c"></pre></div></div>
+  </div>`;
+  const shuffle=()=>{ const r=seeded(Date.now()%1e6); let o; do{ o=PIPE.map(p=>p.k).sort(()=>r()-0.5); }while(o[0]==='load'&&o[9]==='average'); return o; };
+  let order=shuffle();
+  function render(){ const pos=Object.fromEntries(order.map((k,i)=>[k,i])); const bad=PIPE_RULES.filter(([a,b])=>b==='*'?pos[a]!==0:pos[a]>pos[b]); const badSteps=new Set(bad.flatMap(([a,b])=>b==='*'?[a]:[a,b]));
+    $('#pp1l',root).innerHTML=order.map((k,i)=>{ const s=PIPE.find(p=>p.k===k); return `<li class="${badSteps.has(k)?'bad':''}"><span class="n">${i+1}</span><span class="t">${esc(s.t)}</span><span class="mv"><button class="btn ghost" type="button" data-up="${i}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="btn ghost" type="button" data-dn="${i}" aria-label="Move down" ${i===order.length-1?'disabled':''}>↓</button></span></li>`; }).join('');
+    $('#pp1p',root).innerHTML=bad.length?bad.map(([a,b,w])=>`<li><b>${esc(PIPE.find(p=>p.k===a).t)}</b> should come ${b==='*'?'first':`before <b>${esc(PIPE.find(p=>p.k===b).t.toLowerCase())}</b>`}. ${esc(w)}</li>`).join(''):'<li style="color:var(--ok)"><b>No problems.</b> This order satisfies every rule. Small variations (for example filtering before or after marking bad channels) are fine as long as they are written into the protocol and applied the same way to every participant.</li>';
+    $('#pp1s',root).textContent=`${PIPE_RULES.length-bad.length} of ${PIPE_RULES.length} rules met`;
+    $('#pp1c',root).textContent=order.map((k,i)=>{ const s=PIPE.find(p=>p.k===k); return `# ${i+1}. ${s.t}${badSteps.has(k)?'   <-- check the order':''}\n${s.code}`; }).join('\n\n'); }
+  $('#pp1l',root).addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+(b.dataset.up??b.dataset.dn), j=b.dataset.up!=null?i-1:i+1; [order[i],order[j]]=[order[j],order[i]]; render(); const nb=$(`[data-${b.dataset.up!=null?'up':'dn'}="${j}"]`,root); if(nb&&!nb.disabled) nb.focus(); });
+  $('#pp1sh',root).onclick=()=>{ order=shuffle(); render(); };
+  $('#pp1ans',root).onclick=()=>{ order=PIPE.map(p=>p.k); render(); };
+  render();
+}
+
+/* ---------- Lab 2: bad channels ---------- */
+function labBadChannels(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="split">
+      <div class="stage"><canvas id="bc2m" aria-label="Electrode map; click an electrode to inspect it"></canvas><div class="tip" id="bc2tip" hidden></div></div>
+      <div class="stage scroll"><canvas id="bc2t" aria-label="Selected channel and its neighbors"></canvas></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="bc2z">Variability limit (robust z of log SD) <output id="bc2zo"></output></label><input type="range" id="bc2z" min="2" max="6" step="0.5" value="3.5"></div>
+      <div class="ctl"><label for="bc2r">Minimum correlation with neighbors <output id="bc2ro"></output></label><input type="range" id="bc2r" min="0.1" max="0.9" step="0.05" value="0.4"></div>
+      <div class="ctl"><span class="lbl">Also flag</span><label class="check"><input type="checkbox" id="bc2b" checked> Identical neighbors (r above 0.98): possible bridge</label></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Flagged by the checks</span><span class="v" id="bc2f">0</span></div>
+      <div class="readout"><span class="eyebrow">Your bad list</span><span class="v" id="bc2u">none</span></div>
+      <span class="grow"></span><button class="btn" id="bc2acc" type="button">Mark all flagged as bad</button><button class="btn primary" id="bc2chk" type="button">Check against the answer</button>
+    </div>
+    <div class="note-box" id="bc2ans" hidden></div>
+    <div class="stage scroll"><canvas id="bc2ref" aria-label="Effect of bad channels on the average reference"></canvas></div>
+  </div>`;
+  const NET=geodesic(129,4); const N=NET.length, fs=100, T=2400, SHOW=400, rng=seeded(42);
+  const P=NET.map(e=>norm3(e.p)); const near=(v)=>{ const u=norm3(v); let b=0,bd=-2; P.forEach((p,i)=>{ const d=dot3(p,u); if(d>bd){bd=d;b=i;} }); return b; };
+  const nb=P.map((p,i)=>P.map((q,j)=>({j,d:dot3(p,q)})).filter(x=>x.j!==i).sort((a,b)=>b.d-a.d).slice(0,6).map(x=>x.j));
+  const X=P.map(()=>new Float64Array(T));
+  for(let s=0;s<26;s++){ const c=norm3([gauss(rng),gauss(rng),0.7*gauss(rng)+0.1]); const tc=ar1(T,rng,0.93); const w=P.map(p=>Math.exp(-0.5*(Math.acos(clamp(dot3(p,c),-1,1))/0.6)**2)); for(let i=0;i<N;i++) for(let t=0;t<T;t++) X[i][t]+=7*w[i]*tc[t]; }
+  const occ=norm3([0,-1,0.35]); for(let i=0;i<N;i++){ const w=Math.exp(-0.5*(Math.acos(clamp(dot3(P[i],occ),-1,1))/0.6)**2); for(let t=0;t<T;t++) X[i][t]+=10*w*Math.sin(2*Math.PI*10*t/fs)*(0.8+0.2*Math.sin(t/60)); }
+  for(let i=0;i<N;i++) for(let t=0;t<T;t++) X[i][t]+=0.8*gauss(rng);
+  const BAD={noisy:near([-1,-0.1,-0.05]), flat:near([0.75,-0.55,0.4]), drift:near([0.35,0.85,0.3]), popper:near([-0.55,0.35,0.75])};
+  const br1=near([0.5,-0.3,0.8]), br2=nb[br1][0]; BAD.bridgeA=br1; BAD.bridgeB=br2;
+  for(let t=0;t<T;t++){ X[BAD.noisy][t]+=28*gauss(rng); X[BAD.flat][t]=0.15*gauss(rng); X[BAD.drift][t]+=-150+90*Math.sin(2*Math.PI*0.07*t/fs)+70*Math.sin(2*Math.PI*0.3*t/fs); X[BAD.popper][t]+=(t>140?200*Math.exp(-(t-140)/30):0)+(t>300?150*Math.exp(-(t-300)/25):0); const m=(X[br1][t]+X[br2][t])/2; X[br1][t]=m+0.05*gauss(rng); X[br2][t]=m+0.05*gauss(rng); }
+  const TRUE=new Set(Object.values(BAD)); const WHY={[BAD.noisy]:'noisy (poor contact, high-frequency noise)',[BAD.flat]:'flat (not touching the scalp or disconnected)',[BAD.drift]:'large slow drift',[BAD.popper]:'electrode pops (sudden jumps)',[br1]:'bridged with '+NET[br2].n,[br2]:'bridged with '+NET[br1].n};
+  // metrics
+  const mean=a=>a.reduce((s,x)=>s+x,0)/a.length; const sd=a=>{ const m=mean(a); return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/a.length); };
+  const lsd=X.map(x=>Math.log(sd(x)+1e-9)); const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s[s.length>>1]; }; const m0=med(lsd), mad=1.4826*med(lsd.map(v=>Math.abs(v-m0)));
+  const Z=lsd.map(v=>(v-m0)/mad); const Rn=X.map((x,i)=>med(nb[i].map(j=>corr(x,X[j])))); const Rmax=X.map((x,i)=>Math.max(...nb[i].map(j=>corr(x,X[j]))));
+  const S={z:3.5,r:0.4,br:true,user:new Set(),sel:BAD.noisy,checked:false};
+  const flagged=()=>{ const f=new Set(); for(let i=0;i<N;i++){ if(Math.abs(Z[i])>S.z||Rn[i]<S.r||(S.br&&Rmax[i]>0.98)) f.add(i); } return f; };
+  const mp=setupCanvas($('#bc2m',root),w=>Math.max(300,Math.min(440,w*0.95))), tp=setupCanvas($('#bc2t',root),()=>300), rp=setupCanvas($('#bc2ref',root),()=>230);
+  let proj=[];
+  function drawMap(){ const ctx=mp.ctx,{w,h}=mp; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const SC=130, Rt=Math.min(w/2-24,h/2-26), cx=w/2, cy=h/2+8; headOutline(ctx,{cx,cy,Rt:Rt*90/SC});
+    cTitle(ctx,'Click an electrode to inspect it',12,18); const F=flagged();
+    proj=NET.map((e,i)=>{ const [dx,dy]=sphToFlat(e.p,SC); return {i,x:cx+dx*Rt,y:cy+dy*Rt}; });
+    proj.forEach(({i,x,y})=>{ const u=S.user.has(i), f=F.has(i); ctx.fillStyle=f?C.warn:rgb(C.inkRGB,0.28); ctx.beginPath(); ctx.arc(x,y,f?6:4.2,0,7); ctx.fill(); if(u) xMark(ctx,x,y,6,C.pos); if(i===S.sel){ ctx.strokeStyle=C.accent; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.stroke(); } });
+    cText(ctx,'● flagged by the checks   ✕ on your bad list',12,h-8,C.muted); }
+  function interpAt(i){ const good=[...Array(N).keys()].filter(j=>j!==i&&!S.user.has(j)); const sp=makeSpline(good.map(j=>P[j]),1e-5); const w=sp.row(P[i],'g'); const out=new Float64Array(SHOW); const v=new Float64Array(good.length);
+    for(let t=0;t<SHOW;t++){ for(let k=0;k<good.length;k++) v[k]=X[good[k]][t]; const c=sp.coef(v); let s=c[good.length]; for(let k=0;k<good.length;k++) s+=c[k]*w[k]; out[t]=s; } return out; }
+  let interpCache={};
+  function drawTraces(){ const ctx=tp.ctx,{w,h}=tp; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const i=S.sel; const e=NET[i];
+    cTitle(ctx,`${e.n}: SD z ${Z[i]>=0?'+':''}${Z[i].toFixed(1)} · neighbor r ${Rn[i].toFixed(2)} · max r ${Rmax[i].toFixed(2)}`,12,18);
+    const rows=[{label:e.n,labelColor:C.accent,lines:[{x:X[i].subarray(0,SHOW),c:C.accent,w:1.6}]}];
+    if(S.user.has(i)){ const key=i+':'+[...S.user].sort().join(','); if(!interpCache[key]) interpCache={[key]:interpAt(i)}; rows[0].lines.push({x:interpCache[key],c:C.ok,w:1.6}); }
+    nb[i].slice(0,4).forEach(j=>rows.push({label:NET[j].n,lines:[{x:X[j].subarray(0,SHOW),c:C.ink,w:1}]}));
+    traceRows(ctx,rows,{L:52,R:w-12,T:30,B:h-26,scale:(h-56)/rows.length/2/40});
+    cText(ctx,S.user.has(i)?'green: interpolated from the good channels (spherical splines)':'nearest neighbors below; first 4 s shown',12,h-8,S.user.has(i)?C.ok:C.muted); }
+  function drawRef(){ const ctx=rp.ctx,{w,h}=rp; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const tgt=near([0,-0.6,0.8]);
+    const avg=(excl)=>{ const out=new Float64Array(SHOW); const use=[...Array(N).keys()].filter(j=>!excl.has(j)); for(let t=0;t<SHOW;t++){ let s=0; for(const j of use) s+=X[j][t]; out[t]=s/use.length; } return out; };
+    const all=avg(new Set()), good=avg(S.user); const diff=all.map((v,t)=>good[t]-v); const rms=Math.sqrt(mean([...diff].map(v=>v*v)));
+    cTitle(ctx,w<600?`Average reference, ${NET[tgt].n} shown`:`What bad channels add to every channel under the average reference (${NET[tgt].n} shown)`,12,18);
+    const xt=X[tgt].subarray(0,SHOW); traceRows(ctx,[{label:'all in',lines:[{x:xt.map((v,t)=>v-all[t]),c:C.pos,w:1.2}]},{label:'bads out',lines:[{x:xt.map((v,t)=>v-good[t]),c:C.accent,w:1.4}]},{label:'difference',lines:[{x:diff.map(v=>v*5),c:C.warn,w:1.4}]}],{L:72,R:w-12,T:28,B:h-24,scale:(h-52)/3/2/30});
+    cText(ctx,w<600?`difference ×5; RMS ${rms.toFixed(2)} µV (×4 with 32 channels)`:`difference drawn ×5; RMS ${rms.toFixed(2)} µV with ${N} channels, about ${(rms*N/32).toFixed(1)} µV if the same bad channels were in a 32-channel montage`,12,h-8,C.muted); }
+  function update(){ $('#bc2zo',root).textContent=S.z.toFixed(1); $('#bc2ro',root).textContent=S.r.toFixed(2); const F=flagged(); $('#bc2f',root).textContent=F.size?[...F].map(i=>NET[i].n).join(', '):'none';
+    $('#bc2u',root).textContent=S.user.size?[...S.user].map(i=>NET[i].n).join(', '):'none'; drawMap(); drawTraces(); drawRef(); if(S.checked) check(); }
+  function check(){ S.checked=true; const hit=[...TRUE].filter(i=>S.user.has(i)), miss=[...TRUE].filter(i=>!S.user.has(i)), fa=[...S.user].filter(i=>!TRUE.has(i)); const el=$('#bc2ans',root); el.hidden=false;
+    el.innerHTML=`<div style="display:flex;flex-direction:column;gap:6px"><b>${hit.length} of ${TRUE.size} bad channels found${fa.length?`, ${fa.length} good channel${fa.length>1?'s':''} marked bad`:''}.</b>
+      <ul class="list">${[...TRUE].map(i=>`<li>${NET[i].n}: ${WHY[i]} ${S.user.has(i)?'<span style="color:var(--ok)">(found)</span>':'<span style="color:var(--pos)">(missed)</span>'}</li>`).join('')}${fa.map(i=>`<li>${NET[i].n}: a good channel. Marking good channels bad loses data, though one or two extra is a small cost.</li>`).join('')}</ul>
+      ${miss.includes(BAD.popper)?'<p>The checks often miss channels with brief problems such as pops, because over the whole recording they look almost normal. That is why you also scroll through the data.</p>':''}</div>`; }
+  const cv=$('#bc2m',root), tip=$('#bc2tip',root); const pick=p=>{ let b=null,bd=150; proj.forEach(o=>{ const d=(o.x-p.x)**2+(o.y-p.y)**2; if(d<bd){bd=d;b=o;} }); return b; };
+  cv.addEventListener('click',e=>{ const b=pick(ptr(e,cv)); if(!b) return; if(S.sel===b.i){ S.user.has(b.i)?S.user.delete(b.i):S.user.add(b.i); } S.sel=b.i; update(); });
+  cv.addEventListener('pointermove',e=>{ const b=pick(ptr(e,cv)); if(!b){ tip.hidden=true; return; } tip.hidden=false; tip.style.left=b.x+'px'; tip.style.top=b.y+'px'; tip.textContent=NET[b.i].n+(S.sel===b.i?' · click again to '+(S.user.has(b.i)?'unmark':'mark bad'):''); });
+  cv.addEventListener('pointerleave',()=>tip.hidden=true);
+  $('#bc2z',root).oninput=e=>{ S.z=+e.target.value; update(); }; $('#bc2r',root).oninput=e=>{ S.r=+e.target.value; update(); }; $('#bc2b',root).onchange=e=>{ S.br=e.target.checked; update(); };
+  $('#bc2acc',root).onclick=()=>{ flagged().forEach(i=>S.user.add(i)); update(); }; $('#bc2chk',root).onclick=check;
+  const redraw=()=>{ drawMap(); drawTraces(); drawRef(); }; mp.onresize=drawMap; tp.onresize=drawTraces; rp.onresize=drawRef; themeListeners.add(redraw); update();
+  return ()=>{ mp.destroy(); tp.destroy(); rp.destroy(); themeListeners.delete(redraw); };
+}
+
+/* ---------- Lab 3: ICA ---------- */
+let ICA_CACHE=null;
+function icaModel(){ if(ICA_CACHE) return ICA_CACHE; const fs=100, T=3000, rng=seeded(7); const EL=E1020_SET.map(e=>norm3(e.p)), NE=EL.length; const t=i=>i/fs;
+  const g=(x,m,s)=>Math.exp(-0.5*((x-m)/s)*((x-m)/s)); const dist=(p,q)=>Math.acos(clamp(dot3(p,q),-1,1));
+  const srcs=[];
+  { const c=new Float64Array(T); for(let tb=1.3;tb<T/fs;tb+=2.2+1.5*rng()) for(let i=0;i<T;i++) c[i]+=g(t(i),tb,0.09); const eye=norm3(sph(100,0)); srcs.push({short:'Blinks',k:'blink',name:'Eye blinks',art:true,tc:c,amp:100,topo:EL.map(p=>Math.exp(-dist(p,eye)/0.45))}); }
+  { const c=new Float64Array(T); let s=0; for(let i=0;i<T;i++){ if(rng()<0.004) s=[-1,0,1][Math.floor(rng()*3)]; c[i]=s; } srcs.push({short:'Eye movements',k:'sacc',name:'Horizontal eye movements',art:true,tc:c,amp:40,topo:EL.map(p=>p[0]*Math.max(0,p[1]+0.2)*2)}); }
+  { const c=new Float64Array(T); const env=ar1(T,rng,0.995); for(let i=0;i<T;i++) c[i]=Math.sin(2*Math.PI*10*t(i))*Math.max(0,0.3+env[i]); const oc=norm3(sph(75,180)); srcs.push({short:'Alpha',k:'alpha',name:'Posterior alpha',art:false,tc:c,amp:14,topo:EL.map(p=>Math.exp(-0.5*(dist(p,oc)/0.6)**2))}); }
+  { const c=new Float64Array(T); for(let i=0;i<T;i++) c[i]=Math.sin(2*Math.PI*6*t(i))*Math.max(0,Math.sin(2*Math.PI*0.21*t(i))); const fz=norm3(sph(40,0)); srcs.push({short:'Theta',k:'theta',name:'Frontal midline theta',art:false,tc:c,amp:8,topo:EL.map(p=>Math.exp(-0.5*(dist(p,fz)/0.5)**2))}); }
+  { const c=new Float64Array(T); for(let tq=0.4;tq<T/fs;tq+=0.92) for(let i=0;i<T;i++) c[i]+=g(t(i),tq,0.012)-0.25*g(t(i),tq+0.05,0.03); srcs.push({short:'Heartbeat',k:'ecg',name:'Heartbeat (ECG)',art:true,tc:c,amp:16,topo:EL.map(p=>-p[0]*0.8+0.4*(-p[2]))}); }
+  { const c=ar1(T,rng,0.0); for(let i=0;i<T;i++) c[i]*=g(t(i),18,3)+g(t(i),24,1.5); const tl=norm3(sph(100,-90)); srcs.push({short:'Muscle',k:'emg',name:'Left temporal muscle',art:true,tc:c,amp:14,topo:EL.map(p=>Math.exp(-0.5*(dist(p,tl)/0.35)**2))}); }
+  const X=EL.map(()=>new Float64Array(T));
+  srcs.forEach(s=>{ for(let ch=0;ch<NE;ch++){ const a=s.amp*s.topo[ch]; if(!a) continue; for(let i=0;i<T;i++) X[ch][i]+=a*s.tc[i]; } });
+  for(let k=0;k<3;k++){ const c=norm3([gauss(rng),gauss(rng),Math.abs(gauss(rng))+0.5]); const tc=ar1(T,rng,0.9); for(let ch=0;ch<NE;ch++){ const a=4*Math.exp(-0.5*(dist(EL[ch],c)/0.7)**2); for(let i=0;i<T;i++) X[ch][i]+=a*tc[i]; } }
+  for(let ch=0;ch<NE;ch++) for(let i=0;i<T;i++) X[ch][i]+=1.5*gauss(rng);
+  // center, PCA whiten to K components, FastICA (symmetric, tanh)
+  const K=10; const mu=X.map(x=>x.reduce((a,v)=>a+v,0)/T); const Xc=X.map((x,c)=>x.map(v=>v-mu[c]));
+  const Cov=Array.from({length:NE},(_,a)=>Array.from({length:NE},(_,b)=>{ let s=0; for(let i=0;i<T;i++) s+=Xc[a][i]*Xc[b][i]; return s/T; }));
+  const {vals,vecs}=jacobiEig(Cov,NE); const Ek=vecs.slice(0,K), dk=vals.slice(0,K);
+  const Zw=Ek.map((v,k)=>{ const z=new Float64Array(T); const sc=1/Math.sqrt(dk[k]); for(let i=0;i<T;i++){ let s=0; for(let c=0;c<NE;c++) s+=v[c]*Xc[c][i]; z[i]=s*sc; } return z; });
+  const rr=seeded(3); let W=Array.from({length:K},()=>Array.from({length:K},()=>gauss(rr)));
+  const symDecor=W=>{ const WWt=W.map(a=>W.map(b=>a.reduce((s,x,i)=>s+x*b[i],0))); const {vals:l,vecs:U}=jacobiEig(WWt,K); const Minv=Array.from({length:K},(_,a)=>Array.from({length:K},(_,b)=>U.reduce((s,u,k)=>s+u[a]*u[b]/Math.sqrt(Math.max(l[k],1e-12)),0))); return Minv.map(r=>W[0].map((_,j)=>r.reduce((s,x,k)=>s+x*W[k][j],0))); };
+  W=symDecor(W);
+  for(let it=0;it<200;it++){ const Wn=W.map(w=>{ const out=new Float64Array(K); let gp=0; for(let i=0;i<T;i++){ let u=0; for(let k=0;k<K;k++) u+=w[k]*Zw[k][i]; const gu=Math.tanh(u); gp+=1-gu*gu; for(let k=0;k<K;k++) out[k]+=Zw[k][i]*gu; } return Array.from(out,(v,k)=>v/T-gp/T*w[k]); });
+    const Wd=symDecor(Wn); const ch=Math.max(...Wd.map((w,a)=>1-Math.abs(w.reduce((s,x,k)=>s+x*W[a][k],0)))); W=Wd; if(ch<1e-7) break; }
+  let comps=W.map(w=>{ const s=new Float64Array(T); for(let i=0;i<T;i++){ let u=0; for(let k=0;k<K;k++) u+=w[k]*Zw[k][i]; s[i]=u; } const A=Array.from({length:NE},(_,c)=>Ek.reduce((acc,v,k)=>acc+v[c]*Math.sqrt(dk[k])*w[k],0)); return {s,A}; });
+  comps.forEach(cp=>{ cp.var=cp.A.reduce((a,x)=>a+x*x,0); let best=-1,bv=0; srcs.forEach((sr,j)=>{ const r=Math.abs(corr(cp.s,sr.tc)); if(r>bv){bv=r;best=j;} }); cp.match=bv>0.6?srcs[best]:null; cp.r=bv;
+    const mi=cp.A.reduce((b,x,i)=>Math.abs(x)>Math.abs(cp.A[b])?i:b,0); if(cp.A[mi]<0){ cp.A=cp.A.map(x=>-x); cp.s=cp.s.map(x=>-x); } });
+  comps.sort((a,b)=>b.var-a.var);
+  const sp=makeSpline(EL,1e-7), op=mapOperator(sp,48,'g');
+  comps.forEach(cp=>{ const m=cp.A.reduce((a,x)=>a+x,0)/NE; const v=cp.A.map(x=>x-m); cp.G=applyMap(op,sp.coef(v),0); cp.vmax=Math.max(...v.map(Math.abs))||1; });
+  ICA_CACHE={X,comps,EL,fs,T,srcs}; return ICA_CACHE; }
+function labICA(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Ten components from 21 channels</b><span class="grow"></span><span style="color:var(--muted);font-size:13px">Click a component to mark it for removal</span></div>
+    <div class="stage"><canvas id="ic3g" aria-label="Component topographies and time courses; click to mark for removal"></canvas><p id="ic3wait" style="padding:16px;color:var(--muted)">Running ICA…</p></div>
+    <div class="stage scroll"><canvas id="ic3t" aria-label="Channels before and after removing components"></canvas></div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Removed</span><span class="v" id="ic3n">none</span></div>
+      <div class="readout"><span class="eyebrow">Variance removed at Fp1</span><span class="v" id="ic3fp">0%</span></div>
+      <div class="readout"><span class="eyebrow">Alpha kept at O1</span><span class="v" id="ic3a">100%</span></div>
+      <span class="grow"></span><button class="btn" id="ic3clr" type="button">Clear</button><button class="btn primary" id="ic3chk" type="button">Check my choices</button>
+    </div>
+    <div class="note-box" id="ic3ans" hidden></div>
+  </div>`;
+  let alive=true, gp=null, tp=null, cleanup=null; const S={rm:new Set(), checked:false};
+  const lay=w=>{ const cols=w>=760?5:w>=470?4:w>=330?3:2, cw=w/cols, R=Math.min(cw*0.36,62); const ch=R*2.3+72; return {cols,cw,R,ch,rows:Math.ceil(10/cols)}; };
+  const done=()=>{ if(!alive) return; const M=icaModel(); const {X,comps,EL,fs,T}=M; const NE=EL.length; const nm=E1020_SET.map(e=>e.n); $('#ic3wait',root).remove();
+    const heat=makeHeat(); const tot=comps.reduce((a,x)=>a+x.var,0);
+    const cell=(k,L)=>{ const c=k%L.cols, r=Math.floor(k/L.cols); const x0=c*L.cw, y0=r*L.ch; return {x0,y0,cx:x0+L.cw/2,cy:y0+8+L.R*1.12}; };
+    gp=setupCanvas($('#ic3g',root),w=>{ const L=lay(w); return L.rows*L.ch; });
+    function drawGrid(){ const st=gp, ctx=st.ctx, L=lay(st.w); ctx.fillStyle=C.surface; ctx.fillRect(0,0,st.w,st.h);
+      drawHeat(st,heat,2,(x,y)=>{ const c=Math.floor(x/L.cw), r=Math.floor(y/L.ch), k=r*L.cols+c; if(k>=comps.length||c>=L.cols) return null; const g=cell(k,L); const dx=(x-g.cx)/L.R, dy=(y-g.cy)/L.R; if(dx*dx+dy*dy>0.6084) return null; return comps[k].G.sample(dx,dy)/comps[k].vmax; });
+      comps.forEach((cp,k)=>{ const g=cell(k,L); headOutline(ctx,{cx:g.cx,cy:g.cy,Rt:L.R});
+        const ty=g.cy+L.R*1.1+6, tw=L.cw-20, tx=g.x0+10, th=26; let mx=0; for(let i=0;i<600;i++) mx=Math.max(mx,Math.abs(cp.s[i]));
+        ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<600;i++){ const x=tx+i/599*tw, y=ty+th/2-cp.s[i]/mx*th*0.45; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke();
+        cText(ctx,`IC${String(k).padStart(2,'0')} · ${Math.round(cp.var/tot*100)}%`,g.cx,ty+th+12,C.ink,'center',11);
+        if(S.checked){ const art=cp.match?cp.match.art:false; cText(ctx,cp.match?cp.match.short:'Brain (mixed)',g.cx,ty+th+25,art?C.pos:C.ok,'center',10.5); }
+        if(S.rm.has(k)){ ctx.strokeStyle=C.pos; ctx.lineWidth=2.5; ctx.strokeRect(g.x0+3,g.y0+3,L.cw-6,L.ch-6); xMark(ctx,g.x0+16,g.y0+16,5,C.pos); } }); }
+    function clean(){ const Y=X.map(x=>Float64Array.from(x)); S.rm.forEach(k=>{ const cp=comps[k]; for(let c=0;c<NE;c++){ const a=cp.A[c]; for(let i=0;i<T;i++) Y[c][i]-=a*cp.s[i]; } }); return Y; }
+    const varOf=x=>{ const m=x.reduce((a,v)=>a+v,0)/x.length; return x.reduce((a,v)=>a+(v-m)**2,0)/x.length; };
+    const alphaPow=x=>{ let re=0,im=0; for(let i=0;i<x.length;i++){ re+=x[i]*Math.cos(2*Math.PI*10*i/fs); im+=x[i]*Math.sin(2*Math.PI*10*i/fs); } return re*re+im*im; };
+    function drawTraces(){ const Y=clean(); const ctx=tp.ctx,{w,h}=tp; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const chs=['Fp1','Fp2','F7','F8','T7','Cz','O1','O2']; const a=1500, b=2100;
+      cTitle(ctx,'6 s before (grey) and after removal (teal)',12,18);
+      traceRows(ctx,chs.map(n=>{ const c=nm.indexOf(n); return {label:n,lines:[{x:X[c].slice(a,b),c:C.muted,w:1,a:0.6},{x:Y[c].slice(a,b),c:C.accent,w:1.3}]}; }),{L:44,R:w-12,T:28,B:h-12,scale:(h-40)/chs.length/2/70});
+      const fp=nm.indexOf('Fp1'), o1=nm.indexOf('O1'); $('#ic3fp',root).textContent=Math.round((1-varOf(Y[fp])/varOf(X[fp]))*100)+'%'; $('#ic3a',root).textContent=Math.round(alphaPow(Y[o1])/alphaPow(X[o1])*100)+'%';
+      $('#ic3n',root).textContent=S.rm.size?[...S.rm].sort((x,y)=>x-y).map(k=>'IC'+String(k).padStart(2,'0')).join(', '):'none'; }
+    function check(){ S.checked=true; const el=$('#ic3ans',root); el.hidden=false; const lines=[]; let ok=0;
+      comps.forEach((cp,k)=>{ const lab=cp.match?cp.match.name:'Mixed brain activity'; const art=cp.match?cp.match.art:false; const rm=S.rm.has(k); if(rm===art) ok++; else lines.push(`<li>IC${String(k).padStart(2,'0')} (${esc(lab)}): ${art?'an artifact you kept':'brain activity you removed'}.</li>`); });
+      el.innerHTML=`<div style="display:flex;flex-direction:column;gap:6px"><b>${ok} of ${comps.length} components handled as intended.</b>${lines.length?`<ul class="list">${lines.join('')}</ul>`:''}<p style="color:var(--muted)">Labels now appear under each component. In real data, decide from the topography, time course and spectrum together, and remove only components you can name. Real components are rarely this clean, and tools such as ICLabel only suggest labels.</p></div>`; drawGrid(); }
+    const cv=$('#ic3g',root); cv.style.cursor='pointer';
+    cv.addEventListener('click',e=>{ const p=ptr(e,cv), L=lay(gp.w); const c=Math.floor(p.x/L.cw), r=Math.floor(p.y/L.ch), k=r*L.cols+c; if(c>=L.cols||k>=comps.length) return; S.rm.has(k)?S.rm.delete(k):S.rm.add(k); drawGrid(); drawTraces(); if(S.checked) check(); });
+    $('#ic3clr',root).onclick=()=>{ S.rm.clear(); drawGrid(); drawTraces(); if(S.checked) check(); };
+    $('#ic3chk',root).onclick=check;
+    tp=setupCanvas($('#ic3t',root),()=>330); tp.onresize=drawTraces; gp.onresize=drawGrid;
+    const redraw=()=>{ drawGrid(); drawTraces(); }; themeListeners.add(redraw); cleanup=()=>themeListeners.delete(redraw); redraw(); };
+  const timer=setTimeout(done,30);
+  return ()=>{ alive=false; clearTimeout(timer); cleanup&&cleanup(); gp&&gp.destroy(); tp&&tp.destroy(); };
+}
+
+/* ---------- Lab 4: epochs, baseline and rejection ---------- */
+let EP_CACHE=null;
+function epochData(){ if(EP_CACHE) return EP_CACHE; const fs=250, n=250, rng=seeded(11); const t=i=>-0.2+i/fs; const g=(x,m,s)=>Math.exp(-0.5*((x-m)/s)*((x-m)/s));
+  const erp=(i,tgt)=>-3*g(t(i),0.1,0.02)+3*g(t(i),0.2,0.03)+(tgt?9:2.5)*g(t(i),0.38,0.09);
+  const trials=[]; [['standard',160,false],['target',40,true]].forEach(([cond,N,tgt])=>{ for(let k=0;k<N;k++){ const x=new Float64Array(n); const bg=ar1(n,rng,0.96); const off=25*gauss(rng), slope=15*gauss(rng); const ph=rng()*6.28;
+    let art=null; const u=rng(); if(u<0.12) art='blink'; else if(u<0.18) art='move';
+    const tb=-0.1+rng()*0.9;
+    for(let i=0;i<n;i++){ x[i]=erp(i,tgt)+9*bg[i]+4*Math.sin(2*Math.PI*10*t(i)+ph)+off+slope*t(i);
+      if(art==='blink') x[i]+=(90+60*rng())*g(t(i),tb,0.08); if(art==='move') x[i]+=(t(i)>tb?140*Math.exp(-(t(i)-tb)/0.25):0); }
+    let mn=Infinity,mx=-Infinity; for(let i=0;i<n;i++){ mn=Math.min(mn,x[i]); mx=Math.max(mx,x[i]); } trials.push({cond,x,art,p2p:mx-mn}); } });
+  EP_CACHE={trials,fs,n,t,erp}; return EP_CACHE; }
+function labEpochs(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="stage scroll"><canvas id="ep4c" aria-label="Average ERPs for standard and target"></canvas></div>
+    <div class="controls">
+      <div class="ctl"><label for="ep4r">Peak-to-peak rejection limit <output id="ep4ro"></output></label><input type="range" id="ep4r" min="40" max="420" step="10" value="420"></div>
+      <div class="ctl"><span class="lbl">Baseline correction</span>${seg('ep4b',[['none','None'],['200','−200 to 0 ms'],['100','−100 to 0 ms']],'none')}</div>
+      <div class="ctl"><span class="lbl">Show</span><label class="check"><input type="checkbox" id="ep4s" checked> Individual target trials</label></div>
+    </div>
+    <div class="lab-foot">
+      <div class="readout"><span class="eyebrow">Targets kept</span><span class="v" id="ep4kt">0</span></div>
+      <div class="readout"><span class="eyebrow">Standards kept</span><span class="v" id="ep4ks">0</span></div>
+      <div class="readout"><span class="eyebrow">Noise in the target average</span><span class="v" id="ep4se">0</span></div>
+      <div class="readout"><span class="eyebrow">Target − standard, 300–500 ms</span><span class="v" id="ep4d">0</span></div>
+    </div>
+  </div>`;
+  const D=epochData(); const {trials,n,t}=D; const S={lim:420,base:'none',show:true}; const st=setupCanvas($('#ep4c',root),()=>320);
+  const trueDiff=(()=>{ let s=0,c=0; for(let i=0;i<n;i++) if(t(i)>=0.3&&t(i)<=0.5){ s+=D.erp(i,true)-D.erp(i,false); c++; } return s/c; })();
+  function prep(tr){ const x=Float64Array.from(tr.x); if(S.base!=='none'){ const b0=-(+S.base)/1000; let s=0,c=0; for(let i=0;i<n;i++) if(t(i)>=b0&&t(i)<0){ s+=x[i]; c++; } s/=c; for(let i=0;i<n;i++) x[i]-=s; } return x; }
+  function update(){ $('#ep4ro',root).textContent=S.lim>=420?'off':S.lim+' µV';
+    const kept=trials.filter(tr=>S.lim>=420||tr.p2p<=S.lim); const by=c=>kept.filter(tr=>tr.cond===c).map(prep);
+    const T_=by('target'), Sd=by('standard'); const avg=a=>{ const o=new Float64Array(n); a.forEach(x=>{ for(let i=0;i<n;i++) o[i]+=x[i]/a.length; }); return o; };
+    const at=avg(T_), as=avg(Sd); let se=0; for(let i=0;i<n;i++){ let v=0; T_.forEach(x=>v+=(x[i]-at[i])**2); se+=Math.sqrt(v/Math.max(1,T_.length-1)/Math.max(1,T_.length)); } se/=n;
+    let d=0,c=0; for(let i=0;i<n;i++) if(t(i)>=0.3&&t(i)<=0.5){ d+=at[i]-as[i]; c++; } d/=c;
+    const nT=trials.filter(x=>x.cond==='target').length, nS=trials.length-nT; const artKept=kept.filter(x=>x.art).length;
+    $('#ep4kt',root).textContent=`${T_.length} of ${nT}`; $('#ep4ks',root).textContent=`${Sd.length} of ${nS}`; $('#ep4se',root).textContent=`±${se.toFixed(2)} µV`; $('#ep4d',root).textContent=`${d.toFixed(1)} µV (true ${trueDiff.toFixed(1)})`;
+    const ctx=st.ctx,{w,h}=st; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=46,R=w-14,T0=28,B=h-30; const xs=tt=>L+(tt+0.2)/1.0*(R-L), ym=S.base==='none'?40:20, ys=v=>(T0+B)/2-v/ym*(B-T0)/2;
+    cTitle(ctx,`Averages: target (teal), standard (grey) · ${artKept} artifact trial${artKept===1?'':'s'} still included`,12,17); cText(ctx,'µV, positive up',R,17,C.muted,'right');
+    ctx.fillStyle=rgb(C.accentRGB,0.07); ctx.fillRect(xs(0.3),T0,xs(0.5)-xs(0.3),B-T0);
+    ctx.strokeStyle=C.line; [-ym,0,ym].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v)); ctx.lineTo(R,ys(v)); ctx.stroke(); cText(ctx,(v>0?'+':'')+v,L-6,ys(v)+4,C.muted,'right'); });
+    [-0.2,0,0.2,0.4,0.6].forEach(tt=>cText(ctx,Math.round(tt*1000)+'',xs(tt),h-10,C.muted,'center')); cText(ctx,'ms',R,h-10,C.muted,'right');
+    ctx.strokeStyle=C.ink; ctx.beginPath(); ctx.moveTo(xs(0),T0); ctx.lineTo(xs(0),B); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.rect(L,T0,R-L,B-T0); ctx.clip();
+    if(S.show) T_.forEach(x=>{ ctx.strokeStyle=rgb(C.accentRGB,0.12); ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<n;i++){ i?ctx.lineTo(xs(t(i)),ys(x[i])):ctx.moveTo(xs(t(i)),ys(x[i])); } ctx.stroke(); });
+    [[as,C.muted,2],[at,C.accent,2.6]].forEach(([a,c,lw])=>{ ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.beginPath(); for(let i=0;i<n;i++){ i?ctx.lineTo(xs(t(i)),ys(a[i])):ctx.moveTo(xs(t(i)),ys(a[i])); } ctx.stroke(); });
+    ctx.restore(); }
+  $('#ep4r',root).oninput=e=>{ S.lim=+e.target.value; update(); }; bindSeg(root,'ep4b',v=>{ S.base=v; update(); }); $('#ep4s',root).onchange=e=>{ S.show=e.target.checked; update(); };
+  st.onresize=update; themeListeners.add(update); update();
+  return ()=>{ st.destroy(); themeListeners.delete(update); };
+}
+
+/* ---------- Lab 5: choosing a measure ---------- */
+let MS_CACHE=null;
+function measureNoise(){ if(MS_CACHE) return MS_CACHE; const P=300, n=250, rng=seeded(5); const k=[]; const sd=5; for(let j=-15;j<=15;j++) k.push(Math.exp(-0.5*(j/sd)*(j/sd)));
+  const smooth=()=>{ const w=new Float64Array(n+30); for(let i=0;i<w.length;i++) w[i]=gauss(rng); const o=new Float64Array(n); let ss=0; for(let i=0;i<n;i++){ let s=0; for(let j=0;j<31;j++) s+=k[j]*w[i+j]; o[i]=s; ss+=s*s; } const f=1/Math.sqrt(ss/n); for(let i=0;i<n;i++) o[i]*=f; return o; };
+  MS_CACHE={P,n,A:Array.from({length:P},smooth),B:Array.from({length:P},smooth),fs:250}; return MS_CACHE; }
+function labMeasures(root){
+  root.innerHTML=`
+  <div class="lab">
+    <div class="lab-bar"><b style="font-family:var(--f-display);font-size:17px">Two conditions with the same true ERP, different numbers of trials</b></div>
+    <div class="split even">
+      <div class="stage scroll"><canvas id="ms5w" aria-label="One simulated participant"></canvas></div>
+      <div class="stage scroll"><canvas id="ms5b" aria-label="Apparent difference between conditions across 300 participants"></canvas></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="ms5n">Trials kept in condition B <output id="ms5no"></output></label><input type="range" id="ms5n" min="10" max="160" step="5" value="20"></div>
+      <div class="ctl"><span class="lbl">Measurement window</span>${seg('ms5win',[['w','300–500 ms'],['n','350–450 ms']],'w')}</div>
+      <div class="ctl"><label for="ms5p">Example participant <output id="ms5po"></output></label><input type="range" id="ms5p" min="1" max="20" value="1"></div>
+    </div>
+    <div class="note-box" id="ms5d"></div>
+  </div>
+  <section class="panel"><h3>Spectral measures (resting state)</h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th>Measure</th><th>What it is</th><th>Watch out for</th></tr></thead><tbody>
+    <tr><th>Absolute band power</th><td>Area under the spectrum between the band edges, in µV².</td><td>Depends on skull thickness, impedance and reference, so it differs between people for reasons unrelated to the brain.</td></tr>
+    <tr><th>Relative band power</th><td>Band power divided by total power over a stated range.</td><td>A change in one band changes all the others. Always report the range used for the total.</td></tr>
+    <tr><th>Log power</th><td>The logarithm of absolute power.</td><td>Makes skewed power values closer to normal for statistics; report the base and units.</td></tr>
+    <tr><th>Peak alpha frequency</th><td>The frequency of the alpha peak, or its center of gravity within a window.</td><td>Some people have no clear peak. Report the method, the window and how missing peaks were handled.</td></tr></tbody></table></div>
+    <p style="color:var(--muted);margin-top:10px">Script 3 on the Python scripts page computes all four. Module 3 covers what the bands reflect, and Module 4 how spectra are estimated.</p></section>`;
+  const M=measureNoise(); const {P,n,fs}=M; const t=i=>-0.2+i/fs; const sigma=25, NA=160; const g=(x,m,s)=>Math.exp(-0.5*((x-m)/s)*((x-m)/s)); const erp=i=>6*g(t(i),0.4,0.08);
+  const S={nb:20,win:'w',p:1}; const sw=setupCanvas($('#ms5w',root),w=>Math.max(220,Math.min(280,w*0.6))), sb=setupCanvas($('#ms5b',root),w=>Math.max(220,Math.min(280,w*0.6)));
+  const wave=(noise,N)=>{ const o=new Float64Array(n); const s=sigma/Math.sqrt(N); for(let i=0;i<n;i++) o[i]=erp(i)+s*noise[i]; return o; };
+  const meas=(x,[a,b])=>{ let s=0,c=0,pk=-Infinity; for(let i=0;i<n;i++) if(t(i)>=a&&t(i)<=b){ s+=x[i]; c++; pk=Math.max(pk,x[i]); } return {mean:s/c,peak:pk}; };
+  function update(){ const W=S.win==='w'?[0.3,0.5]:[0.35,0.45]; $('#ms5no',root).textContent=S.nb+' (A keeps 160)'; $('#ms5po',root).textContent='#'+S.p;
+    const dm=[],dp=[]; for(let p=0;p<P;p++){ const a=meas(wave(M.A[p],NA),W), b=meas(wave(M.B[p],S.nb),W); dm.push(b.mean-a.mean); dp.push(b.peak-a.peak); }
+    const st=a=>{ const m=a.reduce((x,y)=>x+y,0)/a.length; const sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)); return {m,ci:1.96*sd/Math.sqrt(a.length),sd}; }; const SM=st(dm), SP=st(dp);
+    { const ctx=sw.ctx,{w,h}=sw; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=40,R=w-12,T0=28,B=h-28; const xs=tt=>L+(tt+0.2)/1.0*(R-L), ys=v=>(T0+B)/2-v/14*(B-T0)/2;
+      cTitle(ctx,`Participant ${S.p}: A (grey, 160 trials) and B (teal, ${S.nb})`,12,17); ctx.fillStyle=rgb(C.accentRGB,0.08); ctx.fillRect(xs(W[0]),T0,xs(W[1])-xs(W[0]),B-T0);
+      ctx.strokeStyle=C.line; [-10,0,10].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v)); ctx.lineTo(R,ys(v)); ctx.stroke(); cText(ctx,(v>0?'+':'')+v,L-6,ys(v)+4,C.muted,'right'); });
+      [0,0.2,0.4,0.6].forEach(tt=>cText(ctx,Math.round(tt*1000)+'',xs(tt),h-10,C.muted,'center')); cText(ctx,'ms',R,h-10,C.muted,'right');
+      const line=(x,c,lw,dash)=>{ ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.setLineDash(dash||[]); ctx.beginPath(); for(let i=0;i<n;i++){ i?ctx.lineTo(xs(t(i)),ys(x[i])):ctx.moveTo(xs(t(i)),ys(x[i])); } ctx.stroke(); ctx.setLineDash([]); };
+      const tr=new Float64Array(n).map((_,i)=>erp(i)); line(tr,C.ink,1.2,[4,4]); line(wave(M.A[S.p-1],NA),C.muted,1.8); line(wave(M.B[S.p-1],S.nb),C.accent,2.2); }
+    { const ctx=sb.ctx,{w,h}=sb; ctx.fillStyle=C.surface; ctx.fillRect(0,0,w,h); const L=50,R=w-14,T0=30,B=h-34; const lim=Math.max(1.5,Math.ceil((Math.max(Math.abs(SP.m)+SP.ci,Math.abs(SM.m)+SM.ci))*1.3*2)/2); const ys=v=>(T0+B)/2-v/lim*(B-T0)/2;
+      cTitle(ctx,'B minus A, average of 300 participants (95% CI)',12,17);
+      ctx.strokeStyle=C.line; [-lim,0,lim].forEach(v=>{ ctx.beginPath(); ctx.moveTo(L,ys(v)); ctx.lineTo(R,ys(v)); ctx.stroke(); cText(ctx,(v>0?'+':'')+v.toFixed(1),L-6,ys(v)+4,C.muted,'right'); });
+      [[SM,'Mean amplitude',C.accent],[SP,'Peak amplitude',C.pos]].forEach(([s,lab,c],k)=>{ const x=L+(R-L)*(k===0?0.3:0.7); ctx.fillStyle=c; ctx.globalAlpha=0.85; ctx.fillRect(x-22,Math.min(ys(0),ys(s.m)),44,Math.abs(ys(s.m)-ys(0))); ctx.globalAlpha=1;
+        ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(x,ys(s.m-s.ci)); ctx.lineTo(x,ys(s.m+s.ci)); ctx.moveTo(x-6,ys(s.m-s.ci)); ctx.lineTo(x+6,ys(s.m-s.ci)); ctx.moveTo(x-6,ys(s.m+s.ci)); ctx.lineTo(x+6,ys(s.m+s.ci)); ctx.stroke();
+        cText(ctx,lab,x,h-18,C.ink,'center',11); cText(ctx,(s.m>=0?'+':'')+s.m.toFixed(2)+' µV',x,h-5,c,'center',11); }); }
+    const biased=SP.m-SP.ci>0;
+    $('#ms5d',root).innerHTML=`<p>The true ERPs are identical, so the right answer is no difference. <b>Mean amplitude</b>: ${SM.m>=0?'+':''}${SM.m.toFixed(2)} µV on average, ${Math.abs(SM.m)<SM.ci?'no systematic difference':'a small difference'}; noise makes individual participants vary (SD ${SM.sd.toFixed(1)} µV), but it does not push the measure in one direction. <b>Peak amplitude</b>: ${SP.m>=0?'+':''}${SP.m.toFixed(2)} µV. ${biased?'Noise adds to the largest point, and the noisier average (fewer trials) has larger peaks, so the peak measure reports an effect that does not exist.':'With similar trial counts the bias is similar in both conditions and mostly cancels.'}</p>`; }
+  $('#ms5n',root).oninput=e=>{ S.nb=+e.target.value; update(); }; $('#ms5p',root).oninput=e=>{ S.p=+e.target.value; update(); }; bindSeg(root,'ms5win',v=>{ S.win=v; update(); });
+  sw.onresize=sb.onresize=update; themeListeners.add(update); update();
+  return ()=>{ sw.destroy(); sb.destroy(); themeListeners.delete(update); };
+}
+
+/* ---------- Practical 2 code page ---------- */
+function p2CodePage(page){
+  const block=(id,title,intro,code,out)=>`<section class="panel" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h3 style="flex:1;min-width:220px">${title}</h3><button class="btn" data-copy="${id}" type="button">Copy code</button></div>
+    <p style="color:var(--muted);max-width:72ch">${intro}</p><div class="tbl-wrap"><pre class="code" id="${id}">${esc(code)}</pre></div>${out?`<span class="eyebrow">Expected printout with the simulated data</span><pre class="code out">${esc(out)}</pre>`:''}</section>`;
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Practical 2 · Code</span><h1>Python scripts</h1>
+      <div class="prose"><p class="lead">Three scripts that form a minimal pipeline for one HydroCel GSN recording, plus a helper that simulates a recording so every step can be practiced safely. They were tested with MNE-Python 1.13. Save all four files in one folder, install with <span class="mono">pip install mne</span>, and run them in order.</p>
+      <p>To use real data, set <span class="mono">RAW_FILE</span> in script 1 to an .mff recording. Settings at the top of each script (filters, thresholds, windows, event codes) belong in the lab’s analysis protocol and should be identical for every participant.</p></div></header>
+    ${block('p2s1','Script 1: preprocessing','Load, filter, flag bad channels with two checks, remove eye components with ICA, interpolate, re-reference to the average and save. Pairs with Labs 1 to 3.',PY_P2.pre,PY_P2.out_pre)}
+    ${block('p2s2','Script 2: epochs and ERP measures','Find events, cut and baseline-correct epochs, reject by peak-to-peak amplitude, average, and measure mean amplitude in a window. Pairs with Labs 4 and 5.',PY_P2.erp,PY_P2.out_erp)}
+    ${block('p2s3','Script 3: resting spectra','Welch spectra over posterior channels, absolute, relative and log band power, and peak alpha frequency by center of gravity. Pairs with Lab 5.',PY_P2.rest,PY_P2.out_rest)}
+    ${block('p2s0','Helper: eeg_sim.py','Simulates a 4-minute oddball recording on the HydroCel GSN 129 layout with alpha, blinks, a P3 to targets, one noisy and one flat channel. Also holds approximate 10-20 equivalents for HydroCel channel names.',PY_P2.sim,'')}
+    <section class="callout"><b>Going further</b><span style="color:var(--muted)">Look at every step: <span class="mono">raw.plot()</span>, <span class="mono">ica.plot_components()</span>, <span class="mono">ica.plot_properties()</span>, <span class="mono">epochs.plot_drop_log()</span> and <span class="mono">evoked.plot_joint()</span>. Automated checks support your judgment; they do not replace it.</span></section>
+    <section class="related" id="related" hidden></section>`;
+  page.addEventListener('click',async e=>{ const b=e.target.closest('[data-copy]'); if(!b) return; const pre=$('#'+b.dataset.copy,page); try{ await navigator.clipboard.writeText(pre.textContent); b.textContent='Copied'; }catch(err){ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected; press Ctrl+C'; } setTimeout(()=>b.textContent='Copy code',2500); });
+  return renderRelated($('#related',page),'p2','p2-code');
+}
+
+/* ---------- Practical 2 pages ---------- */
+const QUIZP2=[
+  {q:"Why filter the continuous recording instead of each epoch?", o:["It is faster","Filters need data on both sides of each point; short epochs create edge artifacts","Epochs cannot be filtered in MNE","It changes the reference"], a:1, why:"Filter long continuous data, then cut epochs. Edge effects then fall outside the epochs.", link:"pipeline"},
+  {q:"A noisy channel is left in when you apply the average reference. What happens?", o:["Nothing; it is averaged away","Its noise is subtracted from every other channel, diluted by the number of channels","Only that channel is affected","The data become rank deficient"], a:1, why:"The average reference subtracts the mean of all channels from each one, so a bad channel contaminates all of them. The effect is larger with fewer channels.", link:"badchannels"},
+  {q:"Which bad channel is the hardest for summary statistics to catch?", o:["A flat channel","A channel with constant high-frequency noise","A channel with a few brief pops","A bridged pair"], a:2, why:"Brief problems barely change whole-recording statistics. Scrolling through the data and the run sheet catch them.", link:"badchannels"},
+  {q:"Why fit ICA on a 1 Hz high-pass copy of the data?", o:["It removes the eye artifacts","Slow drifts make ICA decompositions worse; the solution is then applied to the original data","MNE requires it","It makes the components smaller"], a:1, why:"Fitting on high-passed data gives cleaner components; the weights are applied to the data filtered as your protocol specifies.", link:"ica"},
+  {q:"Which component should usually be kept?", o:["Large frontal component with blink-shaped time course","Component with opposite-polarity F7 and F8 and box-shaped steps","Posterior component with a 10 Hz rhythm","Component with regular sharp spikes about once a second"], a:2, why:"Posterior 10 Hz activity is alpha, brain activity. The others are blinks, horizontal eye movements and heartbeat.", link:"ica"},
+  {q:"Rejection limits that are too strict cause what problem?", o:["More artifacts in the average","Too few trials left, so the average is noisier","The baseline changes","The ERP latency shifts"], a:1, why:"Rejection trades artifacts against trial count. Both too lax and too strict make the average noisier.", link:"epochs"},
+  {q:"Condition B has far fewer trials than condition A, but the true ERPs are equal. Which measure shows a spurious difference?", o:["Mean amplitude in a fixed window","Peak amplitude","Both equally","Neither"], a:1, why:"Peak amplitude picks the largest point, and noisier averages have larger peaks. Mean amplitude in a window chosen in advance is not biased by trial count.", link:"measures"},
+  {q:"Where should filter settings, thresholds and windows live?", o:["Chosen per participant after looking at the results","In the written analysis protocol, the same for every participant","Only in the analyst's memory","In the figure captions"], a:1, why:"Fix analysis choices in advance and apply them identically. Choosing them after seeing results inflates false positives.", link:"pipeline"}
+];
+PAGES.p2=(page)=>{
+  const objs=["Order the steps of a preprocessing pipeline and explain why the order matters.","Identify bad channels from statistics and by eye, and explain their effect on the average reference.","Decide which ICA components to remove from their topography and time course.","Set epoch rejection and baseline choices and explain the trade-off with trial count.","Choose ERP and spectral measures that are not biased by differences in trial count.","Run the lab’s MNE-Python scripts on simulated and real recordings."];
+  const outline=[["pipeline","Building a pipeline","Put ten steps in order and see the script it produces."],["badchannels","Bad channels","Find noisy, flat, drifting, popping and bridged channels on 129 electrodes."],["ica","ICA for artifacts","Run ICA in the browser and choose what to remove."],["epochs","Epochs and rejection","Balance rejected artifacts against trials kept."],["measures","Choosing a measure","Why mean amplitude beats peak amplitude, and spectral measures."],["p2-code","Python scripts","The pipeline in MNE-Python, tested and ready to adapt."]];
+  page.innerHTML=`
+    <header class="head"><span class="eyebrow">Practical Track · Practical 2</span><h1>EEG analysis</h1>
+      <p class="lead" style="max-width:68ch">${esc(modOf('p2').summary)}</p>
+      <div class="meta-row"><span><b>Prerequisites</b> Modules 1 to 4, Practical 1, basic Python</span><span><b>Format</b> online labs, then analysis of a practice recording with a supervisor</span></div></header>
+    <section class="panel"><h3>Learning objectives</h3><div class="obj" id="objs">${objs.map((o,i)=>`<label><input type="checkbox" data-i="${i}" ${store.data.obj[keyFor('p2',i)]?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></section>
+    <section class="panel"><h3>Outline</h3><div class="outline">${outline.map(([id,t,d],i)=>`<a href="#${id}" data-go="${id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${t}</b><span class="d">${d}</span></span><span class="tag">${esc(SEC(id).kind)}</span></a>`).join('')}</div></section>
+    <section class="panel"><h3>Reading and reference</h3>
+      <div class="reading"><span class="eyebrow">Core</span><i>MEG and EEG data analysis with MNE-Python</i><span>Gramfort et al. (2013), Frontiers in Neuroscience. <a href="https://doi.org/10.3389/fnins.2013.00267" target="_blank" rel="noopener">doi.org/10.3389/fnins.2013.00267</a></span></div>
+      <div class="reading"><span class="eyebrow">Core</span><i>MNE-Python tutorials</i><span>Work through the preprocessing, epoching and evoked tutorials. <a href="https://mne.tools/stable/auto_tutorials/index.html" target="_blank" rel="noopener">mne.tools</a></span></div>
+      <div class="reading"><span class="eyebrow">Reporting</span><i>Issues and recommendations from the OHBM COBIDAS MEEG committee for reproducible EEG and MEG research</i><span>Pernet et al. (2020), Nature Neuroscience. Use it as a checklist for what to report. <a href="https://doi.org/10.1038/s41593-020-00709-0" target="_blank" rel="noopener">doi.org/10.1038/s41593-020-00709-0</a></span></div>
+      <div class="reading"><span class="eyebrow">Reporting</span><i>Publication guidelines and recommendations for studies using EEG and MEG</i><span>Keil et al. (2014), Psychophysiology. <a href="https://doi.org/10.1111/psyp.12147" target="_blank" rel="noopener">doi.org/10.1111/psyp.12147</a></span></div></section>
+    <section class="related" id="related" hidden></section>`;
+  $('#objs',page).addEventListener('change',e=>{ store.data.obj[keyFor('p2',e.target.dataset.i)]=e.target.checked; store.save(); updateProgress(); });
+  return renderRelated($('#related',page),'p2','p2');
+};
+PAGES.pipeline=labPage(SEC('pipeline'),`<p class="lead">A pipeline is a fixed sequence of steps applied the same way to every participant. Some orders are a matter of convention; others change the result. Arrange the steps, read why each rule exists, and see the script your order would produce.</p>`,labPipeline,
+  ["Shuffle, then fix the order using only the problem list.","Move Mark bad channels after Re-reference to the average and read the problem it creates.","Compare the generated script with Script 1 on the Python scripts page."],
+  "Order matters where one step depends on another: bad channels before ICA and the average reference, filtering before epoching, rejection before averaging. Write the order into the protocol.");
+PAGES.badchannels=labPage(SEC('badchannels'),`<p class="lead">Six channels in this simulated 129-electrode recording are bad, each in a different way. Two automatic checks help: channel variability compared with the rest, and correlation with neighbors. Use them, inspect channels yourself, and build your bad list.</p>`,labBadChannels,
+  ["Click Mark all flagged as bad, then Check against the answer. Which channel did the checks miss, and why?","Click the missed channel and look at its trace. Click it again to mark it.","Watch the bottom panel as you mark channels: what does each bad channel do to the others under the average reference?"],
+  "Statistics catch channels that are bad all the time; your eyes and the run sheet catch brief problems. Mark bad channels before ICA and re-referencing, interpolate them, and report how many per participant.");
+PAGES.ica=labPage(SEC('ica'),`<p class="lead">ICA unmixes the channels into components that are statistically independent over time. Eye blinks, eye movements, heartbeat and muscle often become separate components that can be removed without discarding data. This lab runs ICA in your browser on a simulated 21-channel recording.</p>`,labICA,
+  ["Find the blink component from its topography alone, remove it, and watch Fp1 and Fp2.","Remove the posterior alpha component by mistake and watch the Alpha kept readout.","Remove every component you think is an artifact, then click Check my choices."],
+  "Remove only components you can name from topography, time course and spectrum together. Removing brain activity is harder to notice than leaving an artifact in, and it biases results silently.");
+PAGES.epochs=labPage(SEC('epochs'),`<p class="lead">After cleaning, the recording is cut into epochs around events and averaged. Two choices shape the result: the baseline, which removes slow offsets, and the rejection limit, which drops trials with remaining artifacts. Both trade one kind of noise for another.</p>`,labEpochs,
+  ["With rejection off, switch baseline from None to −200 to 0 ms and watch the noise readout.","Lower the rejection limit slowly. Find where the noise in the target average is smallest.","Push the limit to 40 µV and see how many targets remain."],
+  "Use a baseline, reject what is clearly artifact, and keep enough trials. Choose the limits before analysis, report trials kept per condition, and check that conditions do not differ much in trial count.");
+PAGES.measures=labPage(SEC('measures'),`<p class="lead">The final number you analyze is as important as the cleaning before it. Here two conditions have exactly the same true ERP, but condition B kept fewer trials. Compare how mean amplitude and peak amplitude respond.</p>`,labMeasures,
+  ["Set B to 20 trials and compare the two bars. Then set B to 160.","Step through example participants and watch where the B peak lands.","Switch to the narrow window. Does the peak bias go away?"],
+  "Mean amplitude in a window chosen in advance is not biased by trial count; peak amplitude is. Choose windows from prior studies or from data collapsed across conditions, never from the condition difference itself.");
+PAGES['p2-code']=p2CodePage;
+PAGES['p2-check']=quizPage('p2', QUIZP2, "Eight questions on pipelines, bad channels, ICA, rejection and measures.");
+PAGES['p2-discussion']=discussionPage('p2', [
+  ["Walk through your pipeline for one of our recordings. Which steps did you change from Script 1, and why?","pipeline","Lab 1"],
+  ["How many channels did you mark bad, how, and how would you report it?","badchannels","Lab 2"],
+  ["Show one component you removed and one you kept despite doubts. What decided it?","ica","Lab 3"],
+  ["What rejection limit and baseline did you choose, and how many trials remained per condition?","epochs","Lab 4"],
+  ["Which measure will you report for your ERP or spectral question, and how was the window chosen?","measures","Lab 5"]]);
+
 function plannedPage(mod){
   return (page)=>{
     page.innerHTML=`
@@ -3318,24 +4131,24 @@ COURSE.modules.filter(m=>m.status!=='live').forEach(m=>PAGES[m.id]=plannedPage(m
    NAVIGATION
    ========================================================================= */
 const ORDER=[...LIVE().flatMap(m=>m.sections.map(s=>s.id)),'media'];
-const QUIZZES={m1:QUIZ, m2:QUIZ2, m3:QUIZ3, m4:QUIZ4};
-const NOBJ={m1:5, m2:6, m3:6, m4:6};
-function titleOf(id){ const s=SEC(id); if(s){ const m=modOf(id); return s.title==='Overview'?'Module '+m.n+' · '+m.title:s.title; } if(id==='media') return 'Slides and videos'; const m=COURSE.modules.find(x=>x.id===id); return m?m.title:''; }
+const QUIZZES={m1:QUIZ, m2:QUIZ2, m3:QUIZ3, m4:QUIZ4, p1:QUIZP1, p2:QUIZP2};
+const NOBJ={m1:5, m2:6, m3:6, m4:6, p1:6, p2:6};
+function titleOf(id){ const s=SEC(id); if(s){ const m=modOf(id); return s.title==='Overview'?modName(m)+' · '+shortT(m):s.title; } if(id==='media') return 'Slides and videos'; const m=COURSE.modules.find(x=>x.id===id); return m?m.title:''; }
 let navMod='m1';
 function renderNav(cur){
   const v=store.data.visited; const cm=modOf(cur); if(cm&&cm.status==='live') navMod=cm.id;
   const cur_=id=>cur===id?'aria-current="page"':'';
-  const theory=COURSE.modules.filter(m=>typeof m.n==='number').map(m=>{
-    if(m.status!=='live') return `<a class="mod" href="#${m.id}" data-go="${m.id}" ${cur_(m.id)}><span class="tick"></span><span>Module ${m.n} · ${esc(m.title)}</span><span class="lock">soon</span></a>`;
+  const block=m=>{ const label=typeof m.n==='number'?`Module ${m.n} · ${esc(m.title)}`:esc(shortT(m));
+    if(m.status!=='live') return `<a class="mod" href="#${m.id}" data-go="${m.id}" ${cur_(m.id)}><span class="tick"></span><span>${label}</span><span class="lock">soon</span></a>`;
     const first=m.sections[0].id; const done=m.sections.every(s=>v[s.id]);
-    let h=`<a class="mod" href="#${first}" data-go="${first}" ${cur_(first)}><span class="tick ${done?'done':''}"></span><span>Module ${m.n} · ${esc(m.title)}</span></a>`;
+    let h=`<a class="mod" href="#${first}" data-go="${first}" ${cur_(first)}><span class="tick ${done?'done':''}"></span><span>${label}</span></a>`;
     if(m.id===navMod) h+=m.sections.slice(1).map(s=>`<a class="sub" href="#${s.id}" data-go="${s.id}" ${cur_(s.id)}><span class="tick ${v[s.id]?'done':''}"></span>${esc(s.title)}</a>`).join('');
-    return h; }).join('');
+    return h; };
   $('#nav').innerHTML=`
     <span class="eyebrow">Theory Track</span>
-    ${theory}
+    ${COURSE.modules.filter(m=>typeof m.n==='number').map(block).join('')}
     <span class="eyebrow" style="margin-top:14px">Practical Track</span>
-    ${COURSE.modules.filter(m=>typeof m.n!=='number').map(m=>`<a class="mod" href="#${m.id}" data-go="${m.id}" ${cur_(m.id)}><span class="tick"></span><span>${esc(m.title.replace('Practical: ',''))}</span><span class="lock">soon</span></a>`).join('')}
+    ${COURSE.modules.filter(m=>typeof m.n!=='number').map(block).join('')}
     <span class="eyebrow" style="margin-top:14px">Library</span>
     <a class="mod" href="#media" data-go="media" ${cur_('media')}><span class="tick"></span>Slides and videos</a>`;
 }
@@ -3344,7 +4157,7 @@ function updateProgress(){
   const visited=secs.filter(s=>v[s]).length; let objs=0; for(let i=0;i<NOBJ[m.id];i++) if(store.data.obj[keyFor(m.id,i)]) objs++;
   const QZ=QUIZZES[m.id]||[]; const q=Object.keys(quizStore(m.id)).length;
   const pct=Math.round(((visited/secs.length)*0.5 + (objs/NOBJ[m.id])*0.3 + (QZ.length?(q/QZ.length):0)*0.2)*100);
-  $('#progBar').style.width=pct+'%'; $('#progTxt').textContent=pct+'%'; $('#progLbl').textContent='Module '+m.n+' progress';
+  $('#progBar').style.width=pct+'%'; $('#progTxt').textContent=pct+'%'; $('#progLbl').textContent=modName(m)+' progress';
 }
 let unmount=null, current=null;
 function go(id, push){
@@ -3354,7 +4167,7 @@ function go(id, push){
   unmount=PAGES[id](page)||null;
   const i=ORDER.indexOf(id);
   if(i>=0){ const prev=ORDER[i-1], next=ORDER[i+1]; const pg=document.createElement('nav'); pg.className='pager'; pg.setAttribute('aria-label','Section navigation');
-    const lbl=x=>{ const a=modOf(x), b=modOf(id); const t=titleOf(x); return (a&&b&&a!==b&&!t.startsWith('Module'))?'Module '+a.n+' · '+t:t; };
+    const lbl=x=>{ const a=modOf(x), b=modOf(id); const t=titleOf(x); return (a&&b&&a!==b&&!t.startsWith('Module')&&!t.startsWith('Practical'))?modName(a)+' · '+t:t; };
     pg.innerHTML=(prev?`<a href="#${prev}" data-go="${prev}"><span class="eyebrow">Previous</span><b>${esc(lbl(prev))}</b></a>`:'')+(next?`<a class="next" href="#${next}" data-go="${next}"><span class="eyebrow">Next</span><b>${esc(lbl(next))}</b></a>`:'');
     page.appendChild(pg); }
   if(SEC(id)){ store.data.visited[id]=true; store.save(); }

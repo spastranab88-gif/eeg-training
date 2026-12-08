@@ -2,6 +2,7 @@
 
 Open-source interactive training platform for the lab's EEG fellows program.
 Theory Track, Modules 1 to 4: Origin of the EEG signal; Volume conduction, source problems, reference and montage; Applications; Signal fundamentals.
+Practical Track: Practical 1, EEG data collection; Practical 2, EEG analysis with MNE-Python.
 
 The whole site is one file, `index.html`, with no build step and no dependencies
 beyond Google Fonts and (for PDF slides only) pdf.js from cdnjs.
@@ -64,10 +65,42 @@ beyond Google Fonts and (for PDF slides only) pdf.js from cdnjs.
 | Misconceptions check | 8-question quiz |
 | Discussion | Four seminar questions and the check-for-understanding prompt |
 
-The scripts in `python/` need `pip install mne` and were tested with MNE-Python 1.13.
+The Module 4 scripts in `python/` need `pip install mne` and were tested with MNE-Python 1.13.
+
+## What is in Practical 1: EEG data collection
+
+| Section | What it does |
+|---|---|
+| Overview | Objectives, supervision notice, outline, readings |
+| Lab 1: Session timeline | Seven phases from preparation to backup, each a checklist (saved in the browser) with common problems; adjustable recording length |
+| Lab 2: Measuring the head | Nasion-inion and preauricular measurements, vertex marks, net size from circumference, consistency warnings |
+| Lab 3: Impedance check | 129-electrode map with five scenarios (first check, hair, drying, salt bridges, lifted electrodes), a threshold set to the lab SOP, and click-to-fix |
+| Lab 4: Reading the live signal | Ten artifacts (blinks, eye movements, muscle, line noise, pops, drift, bridges, flat channel, ECG, movement) in a quiz and an explorer, with what to do now and offline |
+| Lab 5: Tasks and event markers | How constant marker delay and jitter change an ERP; resting, ERP and active task notes; timing-test checklist |
+| Session run sheet | Form with study ID only, copy-to-clipboard text, local draft |
+| Knowledge check | 8-question quiz |
+| Debrief | Four questions for after supervised sessions |
+
+Values that depend on equipment (impedance threshold, electrolyte, soak and disinfection steps) are left to the net manual and the lab SOP.
+
+## What is in Practical 2: EEG analysis
+
+| Section | What it does |
+|---|---|
+| Overview | Objectives, outline, readings (Gramfort et al. 2013, MNE tutorials, COBIDAS MEEG, Keil et al. 2014) |
+| Lab 1: Building a pipeline | Order ten preprocessing steps against eleven rules and see the script the order produces |
+| Lab 2: Bad channels | Simulated 129-channel recording with noisy, flat, drifting, popping and bridged channels; variability and neighbor-correlation checks; spline interpolation; effect on the average reference |
+| Lab 3: ICA for artifacts | FastICA run in the browser on a 21-channel simulation (blinks, eye movements, alpha, theta, ECG, muscle); remove components and check choices |
+| Lab 4: Epochs and rejection | Baseline and peak-to-peak rejection versus trials kept and noise in the average |
+| Lab 5: Choosing a measure | Mean versus peak amplitude when trial counts differ; spectral measures table |
+| Python scripts | The scripts in `python/practical2/`, with expected output |
+| Knowledge check | 8-question quiz |
+| Debrief | Five questions for the analysis review |
+
+`python/practical2/` holds `01_preprocess.py`, `02_erp.py`, `03_resting_spectra.py` and the helper `eeg_sim.py`. Run them in order from that folder. With `RAW_FILE = None` they use a simulated HydroCel GSN 129 recording; set it to an `.mff` file for real data. The 10-20 equivalents in `eeg_sim.py` are approximate; check them against the net documentation.
 
 Models are deliberately simple (point sources and dipoles in a uniform medium,
-relative units). Module 1 leaves out the skull. Module 2 approximates it as a spatial blur plus attenuation and uses spherical splines (Perrin et al., m = 4) for maps and the surface Laplacian. Geodesic layouts are illustrative; use the net's sensor file for analysis.
+relative units). Module 1 leaves out the skull. Module 2 approximates it as a spatial blur plus attenuation and uses spherical splines (Perrin et al., m = 4) for maps and the surface Laplacian. Geodesic layouts (Module 2, Practical 1 and 2 labs) are illustrative; use the net's sensor file for analysis.
 
 ## Running it
 
@@ -90,7 +123,7 @@ const STATIC_MEDIA = [
 
 ## Adding a module
 
-1. In `COURSE.modules`, change the module's `status` to `"live"` and give it `sections` (id, title, kind). The first section is the module's overview.
+1. In `COURSE.modules`, add the module (or change its `status` to `"live"`) and give it `sections` (id, title, kind). The first section is the module's overview.
 2. Write a renderer for each section in `PAGES` (see `labPage(...)`, `quizPage(...)` and `discussionPage(...)`, and the Module 2 code for the pattern).
 3. Add the module's quiz to `QUIZZES` and its objective count to `NOBJ`. The sidebar, pager and progress bar pick up the rest automatically.
 
